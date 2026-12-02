@@ -46,20 +46,6 @@ export async function POST(request: Request) {
     const { data: existing } = await supabase.from('payment_orchestrations').select('id,order_id,amount,currency,method_type,provider,status,provider_reference,client_reference,metadata,expires_at,created_at').eq('idempotency_key', key).maybeSingle()
     if (existing) return json({ ok: true, idempotent: true, payment: existing })
 
-    if (method === 'stripe') {
-      const { data: items, error } = await supabase.from('order_items').select('product_title,quantity,unit_price,subtotal').eq('order_id', order.id).order('created_at', { ascending: true })
-      if (error || !items?.length) return json({ error: 'ORDER_ITEMS_LOOKUP_FAILED' }, 500)
-      const total = items.reduce((sum, item) => sum + Number(item.subtotal), 0)
-      if (minor(total) !== minor(order.amount)) return json({ error: 'ORDER_TOTAL_MISMATCH' }, 409)
-      if (order.currency !== 'USD') return json({ error: 'STRIPE_CURRENCY_NOT_SUPPORTED' }, 422)
-      const { data: payment, error: insertError } = await supabase.from('payment_orchestrations').insert({ user_id: user.id, order_id: order.id, amount: order.amount, currency: order.currency, method_type: 'stripe', provider: 'stripe', status: 'created', client_reference: order.id, idempotency_key: key, metadata: paymentMetadata('stripe', order.id), expires_at: new Date(Date.now() + 30 * 60 * 1000).toISOString() }).select('id').single()
-      if (insertError || !payment) return json({ error: 'PAYMENT_INTENT_CREATE_FAILED' }, 500)
-      const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || new URL(request.url).origin).replace(/\/$/, '')
-      const session = await createStripeCheckoutSession({ orderId: order.id, userId: user.id, customerEmail: user.email, currency: order.currency, amountMinor: minor(order.amount), lineItems: items.map(item => ({ name: String(item.product_title || 'Producto Credi Marketplace'), quantity: Number(item.quantity), unitAmountMinor: minor(Number(item.unit_price)) })), successUrl: `${siteUrl}/checkout/success?order_id=${encodeURIComponent(order.id)}&session_id={CHECKOUT_SESSION_ID}`, cancelUrl: `${siteUrl}/checkout?order_id=${encodeURIComponent(order.id)}`, idempotencyKey: key })
-      const { data: updated } = await supabase.from('payment_orchestrations').update({ status: 'pending', provider_reference: session.id, metadata: { ...paymentMetadata('stripe', order.id), checkout_url: session.url } }).eq('id', payment.id).select('id,order_id,amount,currency,method_type,provider,status,provider_reference,client_reference,metadata,expires_at,created_at').single()
-      return json({ ok: true, payment: updated, next_action: 'redirect_to_provider', checkout: { url: session.url, session_id: session.id } }, 201)
-    }
-
     if (method === 'crypto') {
       if (!['USD', 'USDC'].includes(order.currency)) return json({ error: 'CRYPTO_CURRENCY_NOT_SUPPORTED' }, 422)
       const { data: payment, error: insertError } = await supabase.from('payment_orchestrations').insert({ user_id: user.id, order_id: order.id, amount: order.amount, currency: 'USDC', method_type: 'crypto', provider: 'coinbase_business', status: 'created', client_reference: order.id, idempotency_key: key, metadata: { ...paymentMetadata('crypto', order.id), order_currency: order.currency, settlement_currency: 'USDC' }, expires_at: new Date(Date.now() + 30 * 60 * 1000).toISOString() }).select('id').single()
