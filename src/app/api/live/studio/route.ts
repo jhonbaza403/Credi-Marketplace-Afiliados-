@@ -26,6 +26,7 @@ const actionSchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("scene.create"), roomId: z.string().uuid(), name: z.string().trim().min(1).max(120) }),
   z.object({ action: z.literal("scene.activate"), roomId: z.string().uuid(), sceneId: z.string().uuid() }),
   z.object({ action: z.literal("scene.source.add"), roomId: z.string().uuid(), sceneId: z.string().uuid(), sourceType: z.enum(["camera","screen","image","video","browser","text","guest"]), label: z.string().trim().min(1).max(120), config: z.record(z.string(), z.unknown()).default({}) }),
+  z.object({ action: z.literal("moderation.apply"), roomId: z.string().uuid(), actionType: z.enum(["timeout","ban","unban","delete_message","block_keyword","unblock_keyword"]), targetUserId: z.string().uuid().optional(), messageId: z.string().uuid().optional(), keyword: z.string().trim().min(1).max(80).optional(), reason: z.string().max(1000).optional(), durationSeconds: z.number().int().min(1).max(604800).optional() }).refine(v => v.actionType === "delete_message" ? !!v.messageId : ["block_keyword","unblock_keyword"].includes(v.actionType) ? !!v.keyword : !!v.targetUserId),
   z.object({ action: z.literal("moderation.audit"), roomId: z.string().uuid(), targetUserId: z.string().uuid().optional(), actionType: z.enum(["timeout","ban","unban","delete_message","approve_question","hide_question","remove_guest","admit_guest","block_keyword","unblock_keyword"]), reason: z.string().max(1000).optional(), durationSeconds: z.number().int().min(1).max(604800).optional(), metadata: z.record(z.string(), z.unknown()).default({}) }),
   z.object({ action: z.literal("metric.track"), roomId: z.string().uuid(), eventType: z.enum(["viewer_joined","viewer_left","reaction","message","product_click","question","poll_vote","guest_joined","stream_started","stream_ended"]), eventKey: z.string().max(200).optional(), value: z.number().finite().optional(), metadata: z.record(z.string(), z.unknown()).default({}) }),
   z.object({ action: z.literal("recording.start"), roomId: z.string().uuid() }),
@@ -147,6 +148,18 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true, result: data }, { headers: { "Cache-Control": "no-store" } });
     }
     const publicAction = input.action === "poll.vote" || input.action === "question.ask" || input.action === "metric.track";
+    if (publicAction) {
+      const { data: restriction, error: restrictionError } = await supabase
+        .from("chat_live_moderation_restrictions")
+        .select("restriction_type,expires_at")
+        .eq("room_id", input.roomId)
+        .eq("user_id", user.id)
+        .maybeSingle();
+      if (restrictionError) throw new Error("MODERATION_STATUS_UNAVAILABLE");
+      const restricted = restriction?.restriction_type === "ban"
+        || (restriction?.restriction_type === "timeout" && restriction.expires_at && new Date(restriction.expires_at).getTime() > Date.now());
+      if (restricted) return fail("Tu participación está temporalmente restringida por la moderación de esta sala.", 403, "LIVE_PARTICIPATION_RESTRICTED");
+    }
     const room = publicAction
       ? await (async () => {
           const { data, error: roomError } = await supabase.from("chat_live_rooms").select("id,host_user_id,status,viewer_count,viewer_peak,started_at,ended_at,title").eq("id", input.roomId).maybeSingle();
@@ -245,6 +258,64 @@ export async function POST(request: Request) {
         const { data, error: insertError } = await supabase.from("chat_live_scene_sources").insert({ scene_id: input.sceneId, source_type: input.sourceType, label: input.label, config: input.config }).select("*").single();
         if (insertError) throw new Error("SCENE_SOURCE_CREATE_FAILED");
         result = data; break;
+      }
+      case "moderation.apply": {
+        if (input.targetUserId === user.id) throw new Error("MODERATION_CANNOT_TARGET_HOST");
+        const action = input.actionType;
+        if (action === "timeout" || action === "ban") {
+          const expiresAt = action === "timeout"
+            ? new Date(Date.now() + (input.durationSeconds ?? 300) * 1000).toISOString()
+            : null;
+          const { data: restriction, error: restrictionError } = await supabase
+            .from("chat_live_moderation_restrictions")
+            .upsert({
+              room_id: input.roomId,
+              user_id: input.targetUserId,
+              restriction_type: action,
+              expires_at: expiresAt,
+              reason: input.reason ?? null,
+              created_by: user.id,
+            }, { onConflict: "room_id,user_id" })
+            .select("*")
+            .single();
+          if (restrictionError || !restriction) throw new Error("MODERATION_RESTRICTION_SAVE_FAILED");
+          const { removeLiveKitParticipantsForUser } = await import("@/lib/livekit/server");
+          const removedParticipants = await removeLiveKitParticipantsForUser("credi-live-" + input.roomId, input.targetUserId!);
+          result = { restriction, removedParticipants };
+        } else if (action === "unban") {
+          const { error: deleteError } = await supabase.from("chat_live_moderation_restrictions")
+            .delete().eq("room_id", input.roomId).eq("user_id", input.targetUserId!);
+          if (deleteError) throw new Error("MODERATION_UNBAN_FAILED");
+          result = { userId: input.targetUserId, restriction: "cleared" };
+        } else if (action === "delete_message") {
+          const { data: deleted, error: deleteError } = await supabase.from("chat_live_messages")
+            .delete().eq("room_id", input.roomId).eq("id", input.messageId!).select("id").maybeSingle();
+          if (deleteError || !deleted) throw new Error("MODERATION_DELETE_MESSAGE_FAILED");
+          result = deleted;
+        } else if (action === "block_keyword") {
+          const { error: keywordError } = await supabase.from("chat_live_blocked_keywords")
+            .upsert({ room_id: input.roomId, keyword: input.keyword! }, { onConflict: "room_id,keyword", ignoreDuplicates: true });
+          if (keywordError) throw new Error("MODERATION_BLOCK_KEYWORD_FAILED");
+          result = { keyword: input.keyword, blocked: true };
+        } else {
+          const { error: keywordError } = await supabase.from("chat_live_blocked_keywords")
+            .delete().eq("room_id", input.roomId).eq("keyword", input.keyword!);
+          if (keywordError) throw new Error("MODERATION_UNBLOCK_KEYWORD_FAILED");
+          result = { keyword: input.keyword, blocked: false };
+        }
+        const { data: audit, error: auditError } = await supabase.from("chat_live_moderation_actions").insert({
+          room_id: input.roomId,
+          actor_id: user.id,
+          target_user_id: input.targetUserId ?? null,
+          target_message_id: input.messageId ?? null,
+          action,
+          reason: input.reason ?? null,
+          duration_seconds: input.durationSeconds ?? null,
+          metadata: { keyword: input.keyword ?? null },
+        }).select("id,action,created_at").single();
+        if (auditError) throw new Error("MODERATION_AUDIT_FAILED");
+        result = { ...(typeof result === "object" && result !== null ? result : { value: result }), audit };
+        break;
       }
       case "moderation.audit": {
         const { data, error: insertError } = await supabase.from("chat_live_moderation_actions").insert({ room_id: input.roomId, actor_id: user.id, target_user_id: input.targetUserId ?? null, action: input.actionType, reason: input.reason ?? null, duration_seconds: input.durationSeconds ?? null, metadata: input.metadata }).select("*").single();
