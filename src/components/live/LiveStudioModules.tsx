@@ -3,7 +3,7 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 
 type AnyRow = Record<string, any>;
-type StudioData = { room: AnyRow; invites: AnyRow[]; guests: AnyRow[]; polls: AnyRow[]; pollResults: AnyRow[]; questions: AnyRow[]; scenes: AnyRow[]; sources: AnyRow[]; recordings: AnyRow[]; metrics: AnyRow[]; moderation: AnyRow[] };
+type StudioData = { room: AnyRow; invites: AnyRow[]; guests: AnyRow[]; polls: AnyRow[]; pollResults: AnyRow[]; questions: AnyRow[]; scenes: AnyRow[]; sources: AnyRow[]; recordings: AnyRow[]; metrics: AnyRow[]; moderation: AnyRow[]; chatMessages: AnyRow[]; blockedKeywords: AnyRow[]; restrictions: AnyRow[] };
 
 export function LiveStudioModules() {
   const [roomId, setRoomId] = useState("");
@@ -18,6 +18,8 @@ export function LiveStudioModules() {
   const [sceneName, setSceneName] = useState("");
   const [sourceLabel, setSourceLabel] = useState("");
   const [selectedScene, setSelectedScene] = useState("");
+  const [moderationKeyword, setModerationKeyword] = useState("");
+  const [moderationReason, setModerationReason] = useState("");
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(async (id: string) => {
@@ -105,10 +107,23 @@ export function LiveStudioModules() {
       </article>
 
       <article className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5">
-        <h3 className="text-lg font-black">Moderación y auditoría</h3>
-        <p className="mt-1 text-xs text-[var(--muted)]">Registro persistente de actuaciones del anfitrión. Los bloqueos y silencios efectivos requieren sincronizar restricciones con LiveKit y el chat.</p>
-        <div className="mt-3 space-y-2">{(data?.moderation ?? []).slice(0,8).map(item=><div key={item.id} className="rounded-lg bg-[var(--surface-secondary)] p-3 text-xs">{item.action} · {item.reason ?? "Sin motivo"} · {new Date(item.created_at).toLocaleString()}</div>)}</div>
-        <button disabled={busy} onClick={()=>void act({action:"moderation.audit",actionType:"block_keyword",reason:"Prueba de auditoría desde Studio",metadata:{source:"studio-ui"}})} className="mt-3 rounded-xl border border-[var(--border)] px-3 py-2 text-xs font-bold">Registrar evento de auditoría</button>
+        <h3 className="text-lg font-black">Moderación efectiva y auditoría</h3>
+        <p className="mt-1 text-xs text-[var(--muted)]">Los bloqueos se guardan en Supabase, se aplican al chat y las restricciones revocan la conexión LiveKit activa del participante.</p>
+        <form className="mt-3 flex gap-2" onSubmit={e=>submit(e,()=>{void act({action:"moderation.apply",actionType:"block_keyword",keyword:moderationKeyword,reason:moderationReason});setModerationKeyword("");})}>
+          <input required maxLength={80} value={moderationKeyword} onChange={e=>setModerationKeyword(e.target.value)} placeholder="Palabra o frase bloqueada" className="min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-transparent px-3 py-2 text-sm"/>
+          <button disabled={busy} className="rounded-xl bg-[var(--primary)] px-3 py-2 text-xs font-bold text-white">Bloquear</button>
+        </form>
+        <div className="mt-2 flex flex-wrap gap-2">{(data?.blockedKeywords ?? []).map(item=><span key={item.keyword} className="inline-flex items-center gap-2 rounded-full bg-[var(--surface-secondary)] px-3 py-1 text-xs">{item.keyword}<button aria-label={"Desbloquear "+item.keyword} onClick={()=>void act({action:"moderation.apply",actionType:"unblock_keyword",keyword:item.keyword})} className="font-black text-rose-600">×</button></span>)}</div>
+        <div className="mt-4 space-y-2">
+          <h4 className="text-sm font-bold">Mensajes recientes</h4>
+          {(data?.chatMessages ?? []).map(item=><div key={item.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[var(--surface-secondary)] p-3 text-xs"><span className="min-w-0 flex-1"><strong>{String(item.sender_id).slice(0,8)}</strong> · {item.body}</span><div className="flex gap-2"><button disabled={busy} onClick={()=>void act({action:"moderation.apply",actionType:"timeout",targetUserId:item.sender_id,durationSeconds:300,reason:moderationReason||"Timeout de 5 minutos"})} className="font-bold text-amber-700">Silenciar 5 min</button><button disabled={busy} onClick={()=>void act({action:"moderation.apply",actionType:"ban",targetUserId:item.sender_id,reason:moderationReason||"Bloqueo del anfitrión"})} className="font-bold text-rose-600">Bloquear usuario</button><button disabled={busy} onClick={()=>void act({action:"moderation.apply",actionType:"delete_message",messageId:item.id,reason:"Mensaje retirado por moderación"})} className="font-bold">Eliminar</button></div></div>)}
+          {!data?.chatMessages?.length&&<p className="text-xs text-[var(--muted)]">No hay mensajes recientes para moderar.</p>}
+        </div>
+        <div className="mt-4 space-y-2">
+          <h4 className="text-sm font-bold">Restricciones activas</h4>
+          {(data?.restrictions ?? []).map(item=><div key={item.id} className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] p-3 text-xs"><span>{String(item.user_id).slice(0,8)} · {item.restriction_type}{item.expires_at? " hasta "+new Date(item.expires_at).toLocaleString():" · permanente"}</span><button disabled={busy} onClick={()=>void act({action:"moderation.apply",actionType:"unban",targetUserId:item.user_id,reason:"Restricción retirada por anfitrión"})} className="font-bold text-[var(--primary)]">Levantar</button></div>)}
+        </div>
+        <div className="mt-4 space-y-2">{(data?.moderation ?? []).slice(0,8).map(item=><div key={item.id} className="rounded-lg bg-[var(--surface-secondary)] p-3 text-xs">{item.action} · {item.reason ?? "Sin motivo"} · {new Date(item.created_at).toLocaleString()}</div>)}</div>
       </article>
 
       <article className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5">
