@@ -132,6 +132,9 @@ jobs:
           }
           NODE
 
+      - name: Regenerate npm lockfile from pinned manifest
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
       - name: Validate committed npm lockfile
         shell: bash
         run: |
