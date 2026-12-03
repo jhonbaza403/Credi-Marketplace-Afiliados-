@@ -4,6 +4,7 @@ const mocks = vi.hoisted(() => ({
   createAdminClient: vi.fn(),
   verifyLiveKitWebhook: vi.fn(),
   updatePayloads: [] as Array<Record<string, unknown>>,
+  updateMatched: true,
 }));
 
 vi.mock("@/lib/supabase/admin", () => ({
@@ -45,8 +46,13 @@ function configureRoom(overrides: Record<string, unknown> = {}) {
   query.contains = vi.fn(() => query);
   query.maybeSingle = vi.fn(async () => ({ data: room, error: null }));
 
-  const updateQuery = {
-    eq: vi.fn(async () => ({ error: null })),
+  const updateQuery: any = {
+    eq: vi.fn(() => updateQuery),
+    select: vi.fn(() => updateQuery),
+    maybeSingle: vi.fn(async () => ({
+      data: mocks.updateMatched ? { id: roomId } : null,
+      error: null,
+    })),
   };
   const table = {
     ...query,
@@ -58,7 +64,7 @@ function configureRoom(overrides: Record<string, unknown> = {}) {
   const supabase = { from: vi.fn(() => table) };
   mocks.createAdminClient.mockReturnValue(supabase);
 
-  return { room, supabase, table };
+  return { room, supabase, table, updateQuery };
 }
 
 function request() {
@@ -82,6 +88,7 @@ describe("LiveKit webhook endpoint", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.updatePayloads.length = 0;
+    mocks.updateMatched = true;
   });
 
   it("rejects a missing or invalid signature with 401 before database access", async () => {
@@ -120,6 +127,7 @@ describe("LiveKit webhook endpoint", () => {
 
     expect(response.status).toBe(200);
     expect(mocks.updatePayloads).toHaveLength(1);
+    expect(mocks.updateQuery.eq).toHaveBeenCalledWith("status", "scheduled");
     const update = mocks.updatePayloads[0];
     expect(update.status).toBeUndefined();
     expect((update.metadata as Record<string, unknown>).livekit_room_state).toBe("started");
@@ -178,5 +186,21 @@ describe("LiveKit webhook endpoint", () => {
 
     expect(response.status).toBe(200);
     expect(mocks.updatePayloads[0].status).toBeUndefined();
+  });
+
+  it("does not overwrite a host End transition that wins the compare-and-set race", async () => {
+    configureRoom();
+    mocks.updateMatched = false;
+    mocks.verifyLiveKitWebhook.mockResolvedValue(event({
+      id: "evt-late-source",
+      event: "track_published",
+      participant: { identity: "credi-host-owner" },
+    }));
+
+    const response = await POST(request());
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toMatchObject({ success: true, ignored: true });
+    expect(mocks.updateQuery.eq).toHaveBeenCalledWith("status", "scheduled");
   });
 });
