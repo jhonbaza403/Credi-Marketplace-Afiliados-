@@ -54,8 +54,17 @@ export async function GET(request: Request) {
     const roomId = new URL(request.url).searchParams.get("roomId");
     if (!roomId || !z.string().uuid().safeParse(roomId).success) return fail("roomId no válido.", 400, "INVALID_ROOM");
     const room = await ownedRoom(supabase, roomId, user.id);
-    const tables = ["chat_live_guest_invites","chat_live_guests","chat_live_polls","chat_live_questions","chat_live_scenes","chat_live_recordings","chat_live_metric_snapshots","chat_live_moderation_actions"] as const;
-    const results = await Promise.all(tables.map(table => supabase.from(table).select("*").eq("room_id", roomId).order("created_at", { ascending: false }).limit(100)));
+    const queries = [
+      supabase.from("chat_live_guest_invites").select("*").eq("room_id", roomId).order("created_at", { ascending: false }).limit(100),
+      supabase.from("chat_live_guests").select("*").eq("room_id", roomId).order("created_at", { ascending: false }).limit(100),
+      supabase.from("chat_live_polls").select("*").eq("room_id", roomId).order("created_at", { ascending: false }).limit(100),
+      supabase.from("chat_live_questions").select("*").eq("room_id", roomId).order("created_at", { ascending: false }).limit(100),
+      supabase.from("chat_live_scenes").select("*").eq("room_id", roomId).order("position").limit(100),
+      supabase.from("chat_live_recordings").select("*").eq("room_id", roomId).order("created_at", { ascending: false }).limit(100),
+      supabase.from("chat_live_metric_snapshots").select("*").eq("room_id", roomId).order("captured_at", { ascending: false }).limit(100),
+      supabase.from("chat_live_moderation_actions").select("*").eq("room_id", roomId).order("created_at", { ascending: false }).limit(100),
+    ];
+    const results = await Promise.all(queries);
     const failed = results.find(result => result.error);
     if (failed?.error) return fail("No fue posible cargar los módulos LIVE. Comprueba que la migración de Studio esté aplicada en el entorno de desarrollo.", 503, "STUDIO_SCHEMA_UNAVAILABLE");
     const [invites, guests, polls, questions, scenes, recordings, metrics, moderation] = results.map(result => result.data ?? []);
@@ -90,7 +99,15 @@ export async function POST(request: Request) {
       if (acceptError || !data) return fail("La invitación no existe, expiró o no corresponde a tu cuenta.", 403, "GUEST_INVITE_INVALID");
       return NextResponse.json({ success: true, result: data }, { headers: { "Cache-Control": "no-store" } });
     }
-    const room = await ownedRoom(supabase, input.roomId, user.id);
+    const publicAction = input.action === "poll.vote" || input.action === "question.ask" || input.action === "metric.track";
+    const room = publicAction
+      ? await (async () => {
+          const { data, error: roomError } = await supabase.from("chat_live_rooms").select("id,host_user_id,status,viewer_count,viewer_peak,started_at,ended_at,title").eq("id", input.roomId).maybeSingle();
+          if (roomError || !data) throw new Error("LIVE_ROOM_LOOKUP_FAILED");
+          if (data.status !== "live") throw new Error("LIVE_ROOM_NOT_LIVE");
+          return data;
+        })()
+      : await ownedRoom(supabase, input.roomId, user.id);
     let result: unknown = null;
 
     switch (input.action) {
@@ -111,6 +128,10 @@ export async function POST(request: Request) {
       case "guest.admit": {
         const { data, error: updateError } = await supabase.from("chat_live_guests").update({ stage_status: input.admitted ? "admitted" : "removed", admitted_at: input.admitted ? new Date().toISOString() : null, left_at: input.admitted ? null : new Date().toISOString() }).eq("id", input.guestId).eq("room_id", input.roomId).select("*").maybeSingle();
         if (updateError || !data) throw new Error("GUEST_ADMISSION_FAILED");
+        if (!input.admitted) {
+          const { removeLiveKitParticipant } = await import("@/lib/livekit/server");
+          await removeLiveKitParticipant("credi-live-" + input.roomId, "credi-guest-" + data.user_id).catch(() => undefined);
+        }
         result = data; break;
       }
       case "poll.create": {
