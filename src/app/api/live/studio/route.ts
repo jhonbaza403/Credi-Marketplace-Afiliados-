@@ -1,0 +1,184 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { createClient, createBearerClient } from "@/lib/supabase/server";
+import { isSameOrigin } from "@/lib/security/csrf";
+import { requireApiAccountAccess } from "@/lib/auth/api-account-access";
+import { distributedRateLimit } from "@/lib/security/rate-limit";
+import { getRequestIp } from "@/lib/security/auth";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const actionSchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("guest.invite"), roomId: z.string().uuid(), email: z.string().email().max(320).optional(), userId: z.string().uuid().optional() }).refine(v => !!v.email || !!v.userId),
+  z.object({ action: z.literal("guest.revoke"), roomId: z.string().uuid(), inviteId: z.string().uuid() }),
+  z.object({ action: z.literal("guest.admit"), roomId: z.string().uuid(), guestId: z.string().uuid(), admitted: z.boolean() }),
+  z.object({ action: z.literal("poll.create"), roomId: z.string().uuid(), question: z.string().trim().min(3).max(500), options: z.array(z.string().trim().min(1).max(200)).min(2).max(12), allowMultiple: z.boolean().default(false) }),
+  z.object({ action: z.literal("poll.publish"), roomId: z.string().uuid(), pollId: z.string().uuid() }),
+  z.object({ action: z.literal("poll.close"), roomId: z.string().uuid(), pollId: z.string().uuid() }),
+  z.object({ action: z.literal("poll.vote"), roomId: z.string().uuid(), pollId: z.string().uuid(), optionId: z.string().uuid() }),
+  z.object({ action: z.literal("question.ask"), roomId: z.string().uuid(), question: z.string().trim().min(3).max(1200) }),
+  z.object({ action: z.literal("question.moderate"), roomId: z.string().uuid(), questionId: z.string().uuid(), status: z.enum(["approved","hidden"]), pinned: z.boolean().optional() }),
+  z.object({ action: z.literal("question.answer"), roomId: z.string().uuid(), questionId: z.string().uuid(), answer: z.string().trim().min(1).max(2000) }),
+  z.object({ action: z.literal("scene.create"), roomId: z.string().uuid(), name: z.string().trim().min(1).max(120) }),
+  z.object({ action: z.literal("scene.activate"), roomId: z.string().uuid(), sceneId: z.string().uuid() }),
+  z.object({ action: z.literal("scene.source.add"), roomId: z.string().uuid(), sceneId: z.string().uuid(), sourceType: z.enum(["camera","screen","image","video","browser","text","guest"]), label: z.string().trim().min(1).max(120), config: z.record(z.string(), z.unknown()).default({}) }),
+  z.object({ action: z.literal("moderation.audit"), roomId: z.string().uuid(), targetUserId: z.string().uuid().optional(), actionType: z.enum(["timeout","ban","unban","delete_message","approve_question","hide_question","remove_guest","admit_guest","block_keyword","unblock_keyword"]), reason: z.string().max(1000).optional(), durationSeconds: z.number().int().min(1).max(604800).optional(), metadata: z.record(z.string(), z.unknown()).default({}) }),
+  z.object({ action: z.literal("metric.track"), roomId: z.string().uuid(), eventType: z.enum(["viewer_joined","viewer_left","reaction","message","product_click","question","poll_vote","guest_joined","stream_started","stream_ended"]), eventKey: z.string().max(200).optional(), value: z.number().finite().optional(), metadata: z.record(z.string(), z.unknown()).default({}) }),
+]);
+
+const fail = (error: string, status: number, code: string) =>
+  NextResponse.json({ success: false, error, code }, { status, headers: { "Cache-Control": "no-store" } });
+
+async function auth(request: Request) {
+  const bearer = request.headers.get("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1]?.trim();
+  const supabase = bearer ? createBearerClient(bearer) : await createClient();
+  const { data: { user }, error } = bearer ? await supabase.auth.getUser(bearer) : await supabase.auth.getUser();
+  return { supabase, user, error, bearer };
+}
+
+async function ownedRoom(supabase: Awaited<ReturnType<typeof createClient>>, roomId: string, userId: string) {
+  const { data, error } = await supabase.from("chat_live_rooms").select("id,host_user_id,status,viewer_count,viewer_peak,started_at,ended_at,title").eq("id", roomId).eq("host_user_id", userId).maybeSingle();
+  if (error) throw new Error("LIVE_ROOM_LOOKUP_FAILED");
+  if (!data) throw new Error("LIVE_ROOM_FORBIDDEN");
+  return data;
+}
+
+export async function GET(request: Request) {
+  try {
+    const { supabase, user, error } = await auth(request);
+    if (error || !user) return fail("Debes iniciar sesión.", 401, "UNAUTHENTICATED");
+    const access = await requireApiAccountAccess(supabase, user.id);
+    if (!access.ok) return fail("La cuenta no cumple los requisitos de seguridad.", access.status, access.code);
+    const roomId = new URL(request.url).searchParams.get("roomId");
+    if (!roomId || !z.string().uuid().safeParse(roomId).success) return fail("roomId no válido.", 400, "INVALID_ROOM");
+    const room = await ownedRoom(supabase, roomId, user.id);
+    const tables = ["chat_live_guest_invites","chat_live_guests","chat_live_polls","chat_live_questions","chat_live_scenes","chat_live_recordings","chat_live_metric_snapshots","chat_live_moderation_actions"] as const;
+    const results = await Promise.all(tables.map(table => supabase.from(table).select("*").eq("room_id", roomId).order("created_at", { ascending: false }).limit(100)));
+    const failed = results.find(result => result.error);
+    if (failed?.error) return fail("No fue posible cargar los módulos LIVE. Comprueba que la migración de Studio esté aplicada en el entorno de desarrollo.", 503, "STUDIO_SCHEMA_UNAVAILABLE");
+    const [invites, guests, polls, questions, scenes, recordings, metrics, moderation] = results.map(result => result.data ?? []);
+    const sceneIds = scenes.map((scene: { id: string }) => scene.id);
+    const { data: sources, error: sourceError } = sceneIds.length
+      ? await supabase.from("chat_live_scene_sources").select("*").in("scene_id", sceneIds).order("position")
+      : { data: [], error: null };
+    if (sourceError) return fail("No fue posible cargar las fuentes de producción.", 503, "SCENE_SOURCES_UNAVAILABLE");
+    return NextResponse.json({ success: true, room, invites, guests, polls, questions, scenes, sources: sources ?? [], recordings, metrics, moderation }, { headers: { "Cache-Control": "private, no-store" } });
+  } catch (error) {
+    const code = error instanceof Error ? error.message : "STUDIO_LOAD_FAILED";
+    return fail(code === "LIVE_ROOM_FORBIDDEN" ? "No tienes acceso de anfitrión a esta sala." : "No fue posible cargar Credi LIVE Studio.", code === "LIVE_ROOM_FORBIDDEN" ? 403 : 500, code);
+  }
+}
+
+export async function POST(request: Request) {
+  try {
+    const { supabase, user, error, bearer } = await auth(request);
+    if (!bearer && !isSameOrigin(request)) return fail("Origen no autorizado.", 403, "CSRF_VALIDATION_FAILED");
+    if (error || !user) return fail("Debes iniciar sesión.", 401, "UNAUTHENTICATED");
+    const access = await requireApiAccountAccess(supabase, user.id);
+    if (!access.ok) return fail("La cuenta no cumple los requisitos de seguridad.", access.status, access.code);
+    const rate = await distributedRateLimit(supabase, "live-studio:" + user.id + ":" + getRequestIp(request), { limit: 60, windowMs: 60_000 });
+    if (!rate.success) return fail("Demasiadas solicitudes.", 429, "RATE_LIMITED");
+    const parsed = actionSchema.safeParse(await request.json().catch(() => null));
+    if (!parsed.success) return fail("La operación o sus datos no son válidos.", 400, "INVALID_STUDIO_ACTION");
+    const input = parsed.data;
+    const room = await ownedRoom(supabase, input.roomId, user.id);
+    let result: unknown = null;
+
+    switch (input.action) {
+      case "guest.invite": {
+        const token = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, "0")).join("");
+        const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+        const tokenHash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+        const { data, error: insertError } = await supabase.from("chat_live_guest_invites").insert({ room_id: input.roomId, inviter_id: user.id, invitee_email: input.email ?? null, invitee_user_id: input.userId ?? null, token_hash: tokenHash }).select("id,status,expires_at").single();
+        if (insertError) throw new Error("GUEST_INVITE_CREATE_FAILED");
+        result = { invite: data, inviteToken: token, inviteUrl: new URL("/live/guest?invite=" + token, request.url).toString() };
+        break;
+      }
+      case "guest.revoke": {
+        const { data, error: updateError } = await supabase.from("chat_live_guest_invites").update({ status: "revoked", responded_at: new Date().toISOString() }).eq("id", input.inviteId).eq("room_id", input.roomId).eq("status", "pending").select("id,status").maybeSingle();
+        if (updateError || !data) throw new Error("GUEST_INVITE_REVOKE_FAILED");
+        result = data; break;
+      }
+      case "guest.admit": {
+        const { data, error: updateError } = await supabase.from("chat_live_guests").update({ stage_status: input.admitted ? "admitted" : "removed", admitted_at: input.admitted ? new Date().toISOString() : null, left_at: input.admitted ? null : new Date().toISOString() }).eq("id", input.guestId).eq("room_id", input.roomId).select("*").maybeSingle();
+        if (updateError || !data) throw new Error("GUEST_ADMISSION_FAILED");
+        result = data; break;
+      }
+      case "poll.create": {
+        const { data: poll, error: pollError } = await supabase.from("chat_live_polls").insert({ room_id: input.roomId, created_by: user.id, question: input.question, allow_multiple: input.allowMultiple }).select("*").single();
+        if (pollError || !poll) throw new Error("POLL_CREATE_FAILED");
+        const { data: options, error: optionsError } = await supabase.from("chat_live_poll_options").insert(input.options.map((label, position) => ({ poll_id: poll.id, label, position }))).select("*");
+        if (optionsError) throw new Error("POLL_OPTIONS_CREATE_FAILED");
+        result = { ...poll, options }; break;
+      }
+      case "poll.publish": {
+        const { data, error: updateError } = await supabase.from("chat_live_polls").update({ status: "open", opened_at: new Date().toISOString(), closed_at: null }).eq("id", input.pollId).eq("room_id", input.roomId).eq("status", "draft").select("*").maybeSingle();
+        if (updateError || !data) throw new Error("POLL_PUBLISH_FAILED");
+        result = data; break;
+      }
+      case "poll.close": {
+        const { data, error: updateError } = await supabase.from("chat_live_polls").update({ status: "closed", closed_at: new Date().toISOString() }).eq("id", input.pollId).eq("room_id", input.roomId).eq("status", "open").select("*").maybeSingle();
+        if (updateError || !data) throw new Error("POLL_CLOSE_FAILED");
+        result = data; break;
+      }
+      case "poll.vote": {
+        if (room.status !== "live") throw new Error("POLL_ROOM_NOT_LIVE");
+        const { data, error: insertError } = await supabase.from("chat_live_poll_votes").insert({ poll_id: input.pollId, option_id: input.optionId, user_id: user.id }).select("id,poll_id,option_id,created_at").single();
+        if (insertError) throw new Error("POLL_VOTE_FAILED");
+        result = data; break;
+      }
+      case "question.ask": {
+        if (room.status !== "live") throw new Error("QNA_ROOM_NOT_LIVE");
+        const { data, error: insertError } = await supabase.from("chat_live_questions").insert({ room_id: input.roomId, user_id: user.id, question: input.question }).select("*").single();
+        if (insertError) throw new Error("QUESTION_CREATE_FAILED");
+        result = data; break;
+      }
+      case "question.moderate": {
+        const { data, error: updateError } = await supabase.from("chat_live_questions").update({ status: input.status, ...(input.pinned === undefined ? {} : { pinned: input.pinned }) }).eq("id", input.questionId).eq("room_id", input.roomId).select("*").maybeSingle();
+        if (updateError || !data) throw new Error("QUESTION_MODERATION_FAILED");
+        result = data; break;
+      }
+      case "question.answer": {
+        const { data, error: updateError } = await supabase.from("chat_live_questions").update({ status: "answered", answer: input.answer, answered_by: user.id, answered_at: new Date().toISOString() }).eq("id", input.questionId).eq("room_id", input.roomId).select("*").maybeSingle();
+        if (updateError || !data) throw new Error("QUESTION_ANSWER_FAILED");
+        result = data; break;
+      }
+      case "scene.create": {
+        const { count } = await supabase.from("chat_live_scenes").select("id", { count: "exact", head: true }).eq("room_id", input.roomId);
+        const { data, error: insertError } = await supabase.from("chat_live_scenes").insert({ room_id: input.roomId, name: input.name, position: count ?? 0 }).select("*").single();
+        if (insertError) throw new Error("SCENE_CREATE_FAILED");
+        result = data; break;
+      }
+      case "scene.activate": {
+        const { data: target, error: targetError } = await supabase.from("chat_live_scenes").select("id").eq("id", input.sceneId).eq("room_id", input.roomId).maybeSingle();
+        if (targetError || !target) throw new Error("SCENE_NOT_FOUND");
+        const { error: clearError } = await supabase.from("chat_live_scenes").update({ is_active: false }).eq("room_id", input.roomId);
+        if (clearError) throw new Error("SCENE_DEACTIVATE_FAILED");
+        const { data, error: activateError } = await supabase.from("chat_live_scenes").update({ is_active: true, updated_at: new Date().toISOString() }).eq("id", input.sceneId).select("*").single();
+        if (activateError) throw new Error("SCENE_ACTIVATE_FAILED");
+        result = data; break;
+      }
+      case "scene.source.add": {
+        const { data, error: insertError } = await supabase.from("chat_live_scene_sources").insert({ scene_id: input.sceneId, source_type: input.sourceType, label: input.label, config: input.config }).select("*").single();
+        if (insertError) throw new Error("SCENE_SOURCE_CREATE_FAILED");
+        result = data; break;
+      }
+      case "moderation.audit": {
+        const { data, error: insertError } = await supabase.from("chat_live_moderation_actions").insert({ room_id: input.roomId, actor_id: user.id, target_user_id: input.targetUserId ?? null, action: input.actionType, reason: input.reason ?? null, duration_seconds: input.durationSeconds ?? null, metadata: input.metadata }).select("*").single();
+        if (insertError) throw new Error("MODERATION_AUDIT_FAILED");
+        result = data; break;
+      }
+      case "metric.track": {
+        const { data, error: insertError } = await supabase.from("chat_live_metric_events").insert({ room_id: input.roomId, event_type: input.eventType, actor_id: user.id, event_key: input.eventKey ?? null, value: input.value ?? null, metadata: input.metadata }).select("*").single();
+        if (insertError) throw new Error("METRIC_EVENT_CREATE_FAILED");
+        result = data; break;
+      }
+    }
+    return NextResponse.json({ success: true, result }, { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    const code = error instanceof Error ? error.message : "STUDIO_ACTION_FAILED";
+    const status = code.includes("FORBIDDEN") ? 403 : code.includes("NOT_LIVE") ? 409 : code.endsWith("_FAILED") ? 503 : 400;
+    return fail("No se pudo completar la operación LIVE (" + code + ").", status, code);
+  }
+}
