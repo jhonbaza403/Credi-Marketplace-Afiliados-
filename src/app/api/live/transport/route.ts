@@ -69,6 +69,22 @@ export async function POST(request: Request) {
     : await roomQuery.eq("host_user_id", auth.user.id).maybeSingle();
 
   if (roomError || !room) return responseError("Sala LIVE no encontrada o sin acceso.", 404, "LIVE_ROOM_NOT_FOUND");
+  if (mode === "viewer" || mode === "guest") {
+    const { data: restriction, error: restrictionError } = await supabase
+      .from("chat_live_moderation_restrictions")
+      .select("restriction_type,expires_at")
+      .eq("room_id", room.id)
+      .eq("user_id", auth.user.id)
+      .maybeSingle();
+    if (restrictionError) return responseError("No fue posible comprobar las restricciones de esta sala.", 503, "LIVE_MODERATION_STATUS_UNAVAILABLE");
+    const banActive = restriction?.restriction_type === "ban";
+    const timeoutActive = restriction?.restriction_type === "timeout"
+      && restriction.expires_at
+      && new Date(restriction.expires_at).getTime() > Date.now();
+    if (banActive || (mode === "guest" && timeoutActive)) {
+      return responseError("Tu acceso de publicación está restringido por la moderación de esta sala.", 403, "LIVE_PARTICIPATION_RESTRICTED");
+    }
+  }
   if ((mode === "viewer" || mode === "guest") && room.status !== "live") {
     return responseError("La transmisión todavía no está activa.", 409, "LIVE_SOURCE_NOT_ACTIVE");
   }
