@@ -117,6 +117,30 @@ export async function POST(request: Request) {
     nextMetadata.livekit_egress_ended_at = receivedAt;
   }
 
+  if (egressId && ["egress_started", "egress_updated", "egress_ended"].includes(eventType)) {
+    const egressInfo = event.egressInfo as Record<string, unknown> | undefined;
+    const fileResults = Array.isArray(egressInfo?.fileResults) ? egressInfo.fileResults as Array<Record<string, unknown>> : [];
+    const firstFile = fileResults[0];
+    const fileName = typeof firstFile?.filename === "string" ? firstFile.filename : null;
+    const egressFailed = Boolean(egressInfo?.error);
+    const recordingStatus = eventType === "egress_started" ? "recording"
+      : eventType === "egress_updated" ? "processing"
+      : egressFailed ? "failed" : fileName ? "ready" : "failed";
+    const recordingUpdate: Record<string, unknown> = {
+      status: recordingStatus,
+      metadata: { egress_status: egressInfo?.status ?? null, egress_error: egressInfo?.error ?? null },
+    };
+    if (fileName) recordingUpdate.storage_path = fileName.replace(/^s3:\/\/[^/]+\//, "");
+    if (eventType === "egress_ended") recordingUpdate.finished_at = receivedAt;
+    if (typeof firstFile?.duration === "number") recordingUpdate.duration_seconds = Math.floor(firstFile.duration);
+    if (typeof firstFile?.size === "number") recordingUpdate.size_bytes = firstFile.size;
+    const { error: recordingError } = await supabase.from("chat_live_recordings").update(recordingUpdate).eq("room_id", room.id).eq("egress_id", egressId);
+    if (recordingError) {
+      console.error("[credi-livekit-webhook] recording sync failed", { eventType, egressId, roomId: room.id });
+      return NextResponse.json({ success: false, error: "No fue posible sincronizar la grabación." }, { status: 500 });
+    }
+  }
+
   const sourceStarted =
     (eventType === "ingress_started" && isExpectedIngress) ||
     (eventType === "track_published" && isExpectedHost);
