@@ -212,4 +212,48 @@ describe("LiveKit webhook endpoint", () => {
     await expect(response.json()).resolves.toMatchObject({ success: true, ignored: true });
     expect(mocks.updateQuery.eq).toHaveBeenCalledWith("status", "scheduled");
   });
+
+  it("stores provider-confirmed concurrent viewer metrics on participant presence events", async () => {
+    configureRoom({ viewer_peak: 1 });
+    mocks.getLiveKitViewerStats.mockResolvedValue({ concurrentViewers: 2, participants: 3 });
+    mocks.verifyLiveKitWebhook.mockResolvedValue(event({
+      id: "evt-viewer-joined",
+      event: "participant_joined",
+      participant: { identity: "credi-viewer-user-2-session" },
+    }));
+
+    const response = await POST(request());
+
+    expect(response.status).toBe(200);
+    expect(mocks.getLiveKitViewerStats).toHaveBeenCalledWith(roomName);
+    expect(mocks.updatePayloads[0].viewer_count).toBe(2);
+    expect(mocks.updatePayloads[0].viewer_peak).toBe(2);
+    expect(mocks.insertPayloads).toContainEqual(expect.objectContaining({
+      room_id: roomId,
+      concurrent_viewers: 2,
+      viewer_peak: 2,
+    }));
+    expect(mocks.insertPayloads).toContainEqual(expect.objectContaining({
+      room_id: roomId,
+      event_type: "viewer_joined",
+      event_key: "evt-viewer-joined",
+    }));
+  });
+
+  it("does not count hosts or guests as concurrent viewers", async () => {
+    configureRoom();
+    mocks.getLiveKitViewerStats.mockResolvedValue({ concurrentViewers: 0, participants: 2 });
+    mocks.verifyLiveKitWebhook.mockResolvedValue(event({
+      id: "evt-guest-joined",
+      event: "participant_joined",
+      participant: { identity: "credi-guest-user-2" },
+    }));
+
+    const response = await POST(request());
+
+    expect(response.status).toBe(200);
+    expect(mocks.updatePayloads[0].viewer_count).toBe(0);
+    expect(mocks.insertPayloads.some(payload => payload.event_type === "viewer_joined")).toBe(false);
+  });
+
 });
