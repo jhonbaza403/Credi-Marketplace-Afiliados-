@@ -194,7 +194,31 @@ export async function verifyLiveKitWebhook(rawBody: string, authorization: strin
 export async function removeLiveKitParticipant(roomName: string, identity: string): Promise<void> {
   const { apiHost, apiKey, apiSecret } = getConfig();
   const roomService = new RoomServiceClient(apiHost, apiKey, apiSecret);
-  await roomService.removeParticipant(roomName, identity);
+  await roomService.removeParticipant(roomName, identity, { revokeTokenTs: Math.floor(Date.now() / 1000) });
+}
+
+export async function removeLiveKitParticipantsForUser(roomName: string, userId: string): Promise<number> {
+  const { apiHost, apiKey, apiSecret } = getConfig();
+  const roomService = new RoomServiceClient(apiHost, apiKey, apiSecret);
+  const participants = await roomService.listParticipants(roomName);
+  const identities = participants
+    .map(participant => participant.identity)
+    .filter(identity => identity === `credi-guest-${userId}` || identity.startsWith(`credi-viewer-${userId}-`));
+  const revokedAt = Math.floor(Date.now() / 1000);
+  await Promise.all(identities.map(identity =>
+    roomService.removeParticipant(roomName, identity, { revokeTokenTs: revokedAt }),
+  ));
+  return identities.length;
+}
+
+export async function getLiveKitViewerStats(roomName: string): Promise<{ concurrentViewers: number; participants: number }> {
+  const { apiHost, apiKey, apiSecret } = getConfig();
+  const roomService = new RoomServiceClient(apiHost, apiKey, apiSecret);
+  const participants = await roomService.listParticipants(roomName);
+  return {
+    concurrentViewers: participants.filter(participant => participant.identity.startsWith("credi-viewer-")).length,
+    participants: participants.length,
+  };
 }
 
 
