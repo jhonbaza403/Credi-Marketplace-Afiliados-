@@ -26,6 +26,8 @@ const actionSchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("scene.create"), roomId: z.string().uuid(), name: z.string().trim().min(1).max(120) }),
   z.object({ action: z.literal("scene.activate"), roomId: z.string().uuid(), sceneId: z.string().uuid() }),
   z.object({ action: z.literal("scene.source.add"), roomId: z.string().uuid(), sceneId: z.string().uuid(), sourceType: z.enum(["camera","screen","image","video","browser","text","guest"]), label: z.string().trim().min(1).max(120), config: z.record(z.string(), z.unknown()).default({}) }),
+  z.object({ action: z.literal("scene.source.toggle"), roomId: z.string().uuid(), sourceId: z.string().uuid(), enabled: z.boolean() }),
+  z.object({ action: z.literal("scene.source.remove"), roomId: z.string().uuid(), sourceId: z.string().uuid() }),
   z.object({ action: z.literal("moderation.apply"), roomId: z.string().uuid(), actionType: z.enum(["timeout","ban","unban","delete_message","block_keyword","unblock_keyword"]), targetUserId: z.string().uuid().optional(), messageId: z.string().uuid().optional(), keyword: z.string().trim().min(1).max(80).optional(), reason: z.string().max(1000).optional(), durationSeconds: z.number().int().min(1).max(604800).optional() }).refine(v => v.actionType === "delete_message" ? !!v.messageId : ["block_keyword","unblock_keyword"].includes(v.actionType) ? !!v.keyword : !!v.targetUserId),
   z.object({ action: z.literal("moderation.audit"), roomId: z.string().uuid(), targetUserId: z.string().uuid().optional(), actionType: z.enum(["timeout","ban","unban","delete_message","approve_question","hide_question","remove_guest","admit_guest","block_keyword","unblock_keyword"]), reason: z.string().max(1000).optional(), durationSeconds: z.number().int().min(1).max(604800).optional(), metadata: z.record(z.string(), z.unknown()).default({}) }),
   z.object({ action: z.literal("metric.track"), roomId: z.string().uuid(), eventType: z.enum(["viewer_joined","viewer_left","reaction","message","product_click","question","poll_vote","guest_joined","stream_started","stream_ended"]), eventKey: z.string().max(200).optional(), value: z.number().finite().optional(), metadata: z.record(z.string(), z.unknown()).default({}) }),
@@ -274,6 +276,26 @@ export async function POST(request: Request) {
       case "scene.source.add": {
         const { data, error: insertError } = await supabase.from("chat_live_scene_sources").insert({ scene_id: input.sceneId, source_type: input.sourceType, label: input.label, config: input.config }).select("*").single();
         if (insertError) throw new Error("SCENE_SOURCE_CREATE_FAILED");
+        result = data; break;
+      }
+      case "scene.source.toggle": {
+        const { data, error: updateError } = await supabase
+          .from("chat_live_scene_sources")
+          .update({ enabled: input.enabled })
+          .eq("id", input.sourceId)
+          .in("scene_id", (await supabase.from("chat_live_scenes").select("id").eq("room_id", input.roomId)).data?.map(scene => scene.id) ?? [])
+          .select("*")
+          .maybeSingle();
+        if (updateError || !data) throw new Error("SCENE_SOURCE_UPDATE_FAILED");
+        result = data; break;
+      }
+      case "scene.source.remove": {
+        const { data: roomScenes, error: sceneError } = await supabase.from("chat_live_scenes").select("id").eq("room_id", input.roomId);
+        if (sceneError) throw new Error("SCENE_LOOKUP_FAILED");
+        const sceneIds = (roomScenes ?? []).map(scene => scene.id);
+        const { data, error: deleteError } = await supabase.from("chat_live_scene_sources")
+          .delete().eq("id", input.sourceId).in("scene_id", sceneIds).select("id").maybeSingle();
+        if (deleteError || !data) throw new Error("SCENE_SOURCE_DELETE_FAILED");
         result = data; break;
       }
       case "moderation.apply": {
