@@ -1,6 +1,6 @@
 import "server-only";
 
-import { IngressClient, AccessToken, RoomServiceClient, WebhookReceiver, EgressClient, EncodedFileOutput, EncodedFileType, S3Upload } from "livekit-server-sdk";
+import { IngressClient, AccessToken, RoomServiceClient, WebhookReceiver, EgressClient, EncodedFileType, FileOutput, Output, StartEgressRequest, StorageConfig, S3Upload, TemplateSource } from "livekit-server-sdk";
 import { IngressInput } from "@livekit/protocol";
 
 type LiveKitConfig = {
@@ -220,22 +220,34 @@ export async function startLiveKitRoomRecording(roomName: string, roomId: string
   const { apiHost, apiKey, apiSecret } = getConfig();
   const storage = getR2RecordingConfig();
   const client = new EgressClient(apiHost, apiKey, apiSecret);
-  const file = new EncodedFileOutput({
-    filepath: `credi-live/${roomId}/${crypto.randomUUID()}.mp4`,
-    fileType: EncodedFileType.MP4,
-    output: {
-      case: "s3",
-      value: new S3Upload({
-        accessKey: storage.accessKey,
-        secret: storage.secret,
-        bucket: storage.bucket,
-        region: storage.region,
-        endpoint: storage.endpoint,
-        forcePathStyle: true,
-      }),
-    },
+  const filepath = `credi-live/${roomId}/${crypto.randomUUID()}.mp4`;
+  const s3 = new S3Upload({
+    accessKey: storage.accessKey,
+    secret: storage.secret,
+    bucket: storage.bucket,
+    region: storage.region,
+    endpoint: storage.endpoint,
+    forcePathStyle: true,
   });
-  return client.startRoomCompositeEgress(roomName, { file });
+  const request = new StartEgressRequest({
+    roomName,
+    source: {
+      case: "template",
+      value: new TemplateSource({ layout: "grid" }),
+    },
+    outputs: [
+      new Output({
+        config: {
+          case: "file",
+          value: new FileOutput({ fileType: EncodedFileType.MP4, filepath }),
+        },
+      }),
+    ],
+    storage: new StorageConfig({
+      provider: { case: "s3", value: s3 },
+    }),
+  });
+  return client.startEgress(request);
 }
 
 export async function stopLiveKitRecording(egressId: string) {
