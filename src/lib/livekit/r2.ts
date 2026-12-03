@@ -42,7 +42,7 @@ async function createPresignedObjectUrl(
   const host = accountId + ".r2.cloudflarestorage.com";
   const uri = "/" + awsEncode(bucket) + "/" + objectKey.split("/").map(awsEncode).join("/");
   const now = new Date();
-  const amzDate = now.toISOString().replace(/[:-]|\\.\\d{3}/g, "");
+  const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, "");
   const dateStamp = amzDate.slice(0, 8);
   const scope = dateStamp + "/auto/s3/aws4_request";
   const expiresSeconds = Math.max(60, Math.min(options.expiresSeconds ?? 900, 3600));
@@ -59,11 +59,11 @@ async function createPresignedObjectUrl(
     .sort()
     .join("&");
   const canonicalHeaders = method === "PUT"
-    ? "content-type:" + options.contentType!.trim() + "\\nhost:" + host + "\\n"
-    : "host:" + host + "\\n";
-  const canonicalRequest = [method, uri, canonicalQuery, canonicalHeaders, signedHeaders, "UNSIGNED-PAYLOAD"].join("\\n");
+    ? "content-type:" + options.contentType!.trim() + "\nhost:" + host + "\n"
+    : "host:" + host + "\n";
+  const canonicalRequest = [method, uri, canonicalQuery, canonicalHeaders, signedHeaders, "UNSIGNED-PAYLOAD"].join("\n");
   const requestHash = hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonicalRequest)));
-  const stringToSign = ["AWS4-HMAC-SHA256", amzDate, scope, requestHash].join("\\n");
+  const stringToSign = ["AWS4-HMAC-SHA256", amzDate, scope, requestHash].join("\n");
   const kDate = await hmac(new TextEncoder().encode("AWS4" + secret), dateStamp);
   const kRegion = await hmac(kDate, "auto");
   const kService = await hmac(kRegion, "s3");
