@@ -4,7 +4,8 @@ const mocks = vi.hoisted(() => ({
   createAdminClient: vi.fn(),
   verifyLiveKitWebhook: vi.fn(),
   getLiveKitViewerStats: vi.fn(),
-  updatePayloads: [] as Array<Record<string, unknown>>,\n  insertPayloads: [] as Array<Record<string, unknown>>,
+  updatePayloads: [] as Array<Record<string, unknown>>,
+  insertPayloads: [] as Array<Record<string, unknown>>,
   updateMatched: true,
 }));
 
@@ -95,7 +96,8 @@ function event(overrides: Record<string, unknown> = {}) {
 describe("LiveKit webhook endpoint", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.updatePayloads.length = 0;\n    mocks.insertPayloads.length = 0;
+    mocks.updatePayloads.length = 0;
+    mocks.insertPayloads.length = 0;
     mocks.updateMatched = true;
     mocks.getLiveKitViewerStats.mockResolvedValue({ concurrentViewers: 0, participants: 1 });
   });
