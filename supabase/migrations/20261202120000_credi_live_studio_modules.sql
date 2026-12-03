@@ -165,14 +165,30 @@ with check (created_by=auth.uid() and exists(select 1 from public.chat_live_room
 create policy "live_poll_options_host_all" on public.chat_live_poll_options for all to authenticated
 using (exists(select 1 from public.chat_live_polls p join public.chat_live_rooms r on r.id=p.room_id where p.id=poll_id and r.host_user_id=auth.uid()))
 with check (exists(select 1 from public.chat_live_polls p join public.chat_live_rooms r on r.id=p.room_id where p.id=poll_id and r.host_user_id=auth.uid()));
+create policy "live_polls_live_read" on public.chat_live_polls for select to authenticated
+using (status='open' and exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.status='live'));
+create policy "live_poll_options_live_read" on public.chat_live_poll_options for select to authenticated
+using (exists(select 1 from public.chat_live_polls p join public.chat_live_rooms r on r.id=p.room_id where p.id=poll_id and p.status='open' and r.status='live'));
 create policy "live_poll_votes_self_insert" on public.chat_live_poll_votes for insert to authenticated
-with check (user_id=auth.uid() and exists(select 1 from public.chat_live_polls p where p.id=poll_id and p.status='open') and exists(select 1 from public.chat_live_poll_options o where o.id=option_id and o.poll_id=poll_id));
+with check (
+  user_id=auth.uid()
+  and exists(
+    select 1 from public.chat_live_polls p
+    join public.chat_live_rooms r on r.id=p.room_id
+    where p.id=poll_id and p.status='open' and r.status='live'
+  )
+  and exists(select 1 from public.chat_live_poll_options o where o.id=option_id and o.poll_id=poll_id)
+);
 create policy "live_poll_votes_host_read" on public.chat_live_poll_votes for select to authenticated
 using (exists(select 1 from public.chat_live_polls p join public.chat_live_rooms r on r.id=p.room_id where p.id=poll_id and r.host_user_id=auth.uid()));
 create policy "live_questions_insert_self" on public.chat_live_questions for insert to authenticated
 with check (user_id=auth.uid() and exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.status='live'));
 create policy "live_questions_read_public_or_host" on public.chat_live_questions for select to authenticated
-using (status in ('approved','answered') or exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.host_user_id=auth.uid()));
+using (
+  user_id=auth.uid()
+  or (status in ('approved','answered') and exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.status='live'))
+  or exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.host_user_id=auth.uid())
+);
 create policy "live_questions_host_update" on public.chat_live_questions for update to authenticated
 using (exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.host_user_id=auth.uid()))
 with check (exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.host_user_id=auth.uid()));
