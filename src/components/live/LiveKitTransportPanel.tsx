@@ -20,6 +20,12 @@ export function LiveKitTransportPanel({ roomId }: { roomId: string }) {
   const roomRef = useRef<Room | null>(null)
   const tracksRef = useRef<Awaited<ReturnType<typeof createLocalTracks>>>([])
   const previewRef = useRef<HTMLVideoElement>(null)
+  const cameraVideoRef = useRef<HTMLVideoElement | null>(null)
+  const screenVideoRef = useRef<HTMLVideoElement | null>(null)
+  const screenStreamRef = useRef<MediaStream | null>(null)
+  const compositeTrackRef = useRef<MediaStreamTrack | null>(null)
+  const animationFrameRef = useRef<number | null>(null)
+  const guestVideosRef = useRef<Map<string, HTMLVideoElement>>(new Map())
 
   useEffect(() => {
     return () => {
@@ -74,6 +80,22 @@ export function LiveKitTransportPanel({ roomId }: { roomId: string }) {
           setPublisherStatus('WebRTC conectado')
         }
       })
+      room.on(RoomEvent.TrackSubscribed, (track, _publication, participant) => {
+        if (track.kind !== Track.Kind.Video) return
+        const video = document.createElement('video')
+        video.autoplay = true
+        video.muted = true
+        video.playsInline = true
+        track.attach(video)
+        void video.play().catch(() => undefined)
+        guestVideosRef.current.set(participant.identity, video)
+      })
+      room.on(RoomEvent.TrackUnsubscribed, (_track, _publication, participant) => {
+        const video = guestVideosRef.current.get(participant.identity)
+        video?.pause()
+        if (video) video.srcObject = null
+        guestVideosRef.current.delete(participant.identity)
+      })
       room.on(RoomEvent.Reconnecting, () => setPublisherStatus('Recuperando conexión e ICE…'))
       room.on(RoomEvent.Reconnected, () => setPublisherStatus('Conexión WebRTC recuperada'))
       room.on(RoomEvent.Disconnected, () => {
@@ -93,16 +115,56 @@ export function LiveKitTransportPanel({ roomId }: { roomId: string }) {
       const videoTrack = tracks.find((track) => track.kind === Track.Kind.Video)
       if (videoTrack && previewRef.current) videoTrack.attach(previewRef.current)
 
-      for (const track of tracks) {
-        if (track.kind === Track.Kind.Video) {
-          await room.localParticipant.publishTrack(track, {
-            source: Track.Source.Camera,
-            simulcast: true,
-            videoSimulcastLayers: [VideoPresets.h180, VideoPresets.h360],
+      const cameraTrack = tracks.find(track => track.kind === Track.Kind.Video)
+      if (cameraTrack) {
+        const cameraVideo = document.createElement('video')
+        cameraVideo.autoplay = true
+        cameraVideo.muted = true
+        cameraVideo.playsInline = true
+        cameraTrack.attach(cameraVideo)
+        cameraVideoRef.current = cameraVideo
+        await cameraVideo.play().catch(() => undefined)
+        const canvas = document.createElement('canvas')
+        canvas.width = 1280
+        canvas.height = 720
+        const context = canvas.getContext('2d')
+        if (!context) throw new Error('LIVE_COMPOSITOR_CANVAS_UNAVAILABLE')
+        const draw = () => {
+          context.fillStyle = '#080d18'
+          context.fillRect(0, 0, canvas.width, canvas.height)
+          const screen = screenVideoRef.current
+          const camera = cameraVideoRef.current
+          const hasScreen = !!screen && screen.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA
+          if (hasScreen) context.drawImage(screen!, 0, 0, canvas.width, canvas.height)
+          else if (camera && camera.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) context.drawImage(camera, 0, 0, canvas.width, canvas.height)
+          if (hasScreen && camera && camera.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+            context.fillStyle = '#fff'
+            context.fillRect(966, 34, 280, 164)
+            context.drawImage(camera, 972, 40, 268, 152)
+          }
+          const guests = [...guestVideosRef.current.entries()].filter(([identity, video]) => identity.startsWith('credi-guest-') && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA)
+          const tileWidth = guests.length ? Math.min(280, (canvas.width - 48) / Math.min(guests.length, 4)) : 0
+          guests.slice(0, 4).forEach(([, video], index) => {
+            const x = 24 + index * (tileWidth + 12)
+            const y = hasScreen ? 520 : 24
+            context.fillStyle = '#fff'
+            context.fillRect(x - 3, y - 3, tileWidth + 6, 162)
+            context.drawImage(video, x, y, tileWidth, 156)
           })
-        } else {
-          await room.localParticipant.publishTrack(track, { source: Track.Source.Microphone })
+          animationFrameRef.current = requestAnimationFrame(draw)
         }
+        draw()
+        const outputTrack = canvas.captureStream(30).getVideoTracks()[0]
+        if (!outputTrack) throw new Error('LIVE_COMPOSITOR_TRACK_UNAVAILABLE')
+        compositeTrackRef.current = outputTrack
+        await room.localParticipant.publishTrack(outputTrack, {
+          source: Track.Source.Camera,
+          simulcast: true,
+          videoSimulcastLayers: [VideoPresets.h180, VideoPresets.h360],
+        })
+      }
+      for (const track of tracks) {
+        if (track.kind === Track.Kind.Audio) await room.localParticipant.publishTrack(track, { source: Track.Source.Microphone })
       }
 
       setPublishing(true)
@@ -115,6 +177,14 @@ export function LiveKitTransportPanel({ roomId }: { roomId: string }) {
       const room = roomRef.current
       roomRef.current = null
       await room?.disconnect()
+      if (animationFrameRef.current !== null) cancelAnimationFrame(animationFrameRef.current)
+      animationFrameRef.current = null
+      compositeTrackRef.current?.stop()
+      compositeTrackRef.current = null
+      screenStreamRef.current?.getTracks().forEach(track => track.stop())
+      screenStreamRef.current = null
+      guestVideosRef.current.forEach(video => { video.pause(); video.srcObject = null })
+      guestVideosRef.current.clear()
       for (const track of tracksRef.current) {
         track.detach()
         track.stop()
@@ -137,6 +207,14 @@ export function LiveKitTransportPanel({ roomId }: { roomId: string }) {
       const room = roomRef.current
       roomRef.current = null
       await room?.disconnect()
+      if (animationFrameRef.current !== null) cancelAnimationFrame(animationFrameRef.current)
+      animationFrameRef.current = null
+      compositeTrackRef.current?.stop()
+      compositeTrackRef.current = null
+      screenStreamRef.current?.getTracks().forEach(track => track.stop())
+      screenStreamRef.current = null
+      guestVideosRef.current.forEach(video => { video.pause(); video.srcObject = null })
+      guestVideosRef.current.clear()
       for (const track of tracksRef.current) {
         track.detach()
         track.stop()
@@ -159,8 +237,9 @@ export function LiveKitTransportPanel({ roomId }: { roomId: string }) {
     if (!room || !publishing || busy) return
     setBusy(true)
     try {
-      await room.localParticipant.setCameraEnabled(!cameraEnabled)
-      setCameraEnabled((value) => !value)
+      const camera = tracksRef.current.find(track => track.kind === Track.Kind.Video)
+      if (camera) camera.mediaStreamTrack.enabled = !cameraEnabled
+      setCameraEnabled(value => !value)
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'No fue posible cambiar la cámara.')
     } finally {
@@ -187,8 +266,29 @@ export function LiveKitTransportPanel({ roomId }: { roomId: string }) {
     if (!room || !publishing || busy) return
     setBusy(true)
     try {
-      await room.localParticipant.setScreenShareEnabled(!screenSharing)
-      setScreenSharing((value) => !value)
+      if (screenSharing) {
+        screenStreamRef.current?.getTracks().forEach(track => track.stop())
+        screenStreamRef.current = null
+        screenVideoRef.current?.pause()
+        screenVideoRef.current = null
+        setScreenSharing(false)
+      } else {
+        const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: false })
+        const video = document.createElement('video')
+        video.autoplay = true
+        video.muted = true
+        video.playsInline = true
+        video.srcObject = stream
+        await video.play()
+        screenStreamRef.current = stream
+        screenVideoRef.current = video
+        stream.getVideoTracks()[0]?.addEventListener('ended', () => {
+          screenStreamRef.current = null
+          screenVideoRef.current = null
+          setScreenSharing(false)
+        }, { once: true })
+        setScreenSharing(true)
+      }
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'No fue posible compartir la pantalla.')
     } finally {
