@@ -11,6 +11,7 @@ export const dynamic = "force-dynamic";
 
 const actionSchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("guest.invite"), roomId: z.string().uuid(), email: z.string().email().max(320).optional(), userId: z.string().uuid().optional() }).refine(v => !!v.email || !!v.userId),
+  z.object({ action: z.literal("guest.accept"), inviteToken: z.string().regex(/^[a-f0-9]{64}$/i) }),
   z.object({ action: z.literal("guest.revoke"), roomId: z.string().uuid(), inviteId: z.string().uuid() }),
   z.object({ action: z.literal("guest.admit"), roomId: z.string().uuid(), guestId: z.string().uuid(), admitted: z.boolean() }),
   z.object({ action: z.literal("poll.create"), roomId: z.string().uuid(), question: z.string().trim().min(3).max(500), options: z.array(z.string().trim().min(1).max(200)).min(2).max(12), allowMultiple: z.boolean().default(false) }),
@@ -82,6 +83,13 @@ export async function POST(request: Request) {
     const parsed = actionSchema.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return fail("La operación o sus datos no son válidos.", 400, "INVALID_STUDIO_ACTION");
     const input = parsed.data;
+    if (input.action === "guest.accept") {
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input.inviteToken));
+      const tokenHash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+      const { data, error: acceptError } = await supabase.rpc("credi_live_accept_guest_invite", { p_token_hash: tokenHash });
+      if (acceptError || !data) return fail("La invitación no existe, expiró o no corresponde a tu cuenta.", 403, "GUEST_INVITE_INVALID");
+      return NextResponse.json({ success: true, result: data }, { headers: { "Cache-Control": "no-store" } });
+    }
     const room = await ownedRoom(supabase, input.roomId, user.id);
     let result: unknown = null;
 
