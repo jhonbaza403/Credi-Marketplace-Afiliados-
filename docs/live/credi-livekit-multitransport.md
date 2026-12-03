@@ -146,3 +146,19 @@ Content-Type: application/json
 Para PC/Electron se usa `"mode":"desktop"`; para visualizar una sala activa, `"mode":"viewer"`. El backend valida el access token Supabase con Auth, comprueba el estado de seguridad/cuenta y emite un JWT LiveKit con los grants mínimos. No enviar `LIVEKIT_API_KEY` ni `LIVEKIT_API_SECRET` desde ningún cliente.
 
 Para cerrar una sesión, el anfitrión llama `PATCH /api/live` con su mismo bearer token y `{"roomId":"<UUID>","action":"end"}`. Credi elimina la sala LiveKit y el Ingress WHIP asociados antes de confirmar el estado final.
+
+
+## Grabación Egress y replay privado
+
+La ruta autenticada `POST /api/live/studio` admite `recording.start` y `recording.stop`. Solo el anfitrión de una sala LiveKit en estado `live` puede iniciar una grabación compuesta de sala. El servidor utiliza LiveKit Egress y envía el MP4 a un bucket privado R2 mediante el endpoint S3-compatible; las claves nunca llegan al navegador.
+
+Variables privadas requeridas en Vercel Preview:
+- `CLOUDFLARE_R2_ACCOUNT_ID`
+- `CLOUDFLARE_R2_ACCESS_KEY_ID`
+- `CLOUDFLARE_R2_SECRET_ACCESS_KEY`
+- `CLOUDFLARE_R2_BUCKET`
+- `CLOUDFLARE_R2_REGION=auto`
+
+Los webhooks firmados `egress_started`, `egress_updated` y `egress_ended` sincronizan el estado y el nombre del objeto en `chat_live_recordings`. Cuando Egress confirma un archivo, Studio genera una URL S3 SigV4 de corta duración para reproducir el objeto privado. No se marca un replay como listo si el webhook no informa un archivo.
+
+**Límites de esta entrega:** el archivo MP4 completo puede reproducirse con URL temporal; el editor de clips con recorte y exportación de segmentos independientes aún no está implementado. El acceso a los objetos requiere que el bucket R2 permanezca privado. Configura y prueba primero en Preview, no en Production.
