@@ -10,6 +10,7 @@ export function LiveStudioModules() {
   const [data, setData] = useState<StudioData | null>(null);
   const [message, setMessage] = useState("");
   const [email, setEmail] = useState("");
+  const [inviteUrl, setInviteUrl] = useState("");
   const [pollQuestion, setPollQuestion] = useState("");
   const [pollOptions, setPollOptions] = useState("Sí\nNo");
   const [question, setQuestion] = useState("");
@@ -68,12 +69,13 @@ export function LiveStudioModules() {
     <div className="grid gap-5 lg:grid-cols-2">
       <article className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5">
         <h3 className="text-lg font-black">Invitados y sala de espera</h3>
-        <form className="mt-4 flex gap-2" onSubmit={e => submit(e, () => { void act({ action: "guest.invite", email }); setEmail(""); })}>
+        <form className="mt-4 flex gap-2" onSubmit={e => submit(e, () => { void act({ action: "guest.invite", email }).then(result => { if (result?.inviteUrl) setInviteUrl(result.inviteUrl); }); setEmail(""); })}>
           <input aria-label="Correo del invitado" type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="correo@ejemplo.com" className="min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-transparent px-3 py-2 text-sm"/>
           <button disabled={busy} className="rounded-xl bg-[var(--primary)] px-4 py-2 text-sm font-bold text-white">Invitar</button>
         </form>
+        {inviteUrl && <div className="mt-3 rounded-xl border border-[var(--primary)]/30 bg-[var(--surface-secondary)] p-3"><p className="text-xs font-bold">Enlace de invitación de un solo uso</p><a href={inviteUrl} target="_blank" rel="noreferrer" className="mt-1 block break-all text-xs text-[var(--primary)] underline">{inviteUrl}</a><button type="button" onClick={() => { void navigator.clipboard.writeText(inviteUrl).then(() => setMessage("Enlace de invitación copiado.")); }} className="mt-2 text-xs font-bold">Copiar enlace</button></div>}
         <div className="mt-4 space-y-2">{(data?.invites ?? []).map(invite=><div key={invite.id} className="flex items-center justify-between gap-2 rounded-xl bg-[var(--surface-secondary)] p-3 text-sm"><span className="min-w-0 truncate">{invite.invitee_email ?? invite.invitee_user_id} · {invite.status}</span>{invite.status==="pending"&&<button onClick={()=>void act({action:"guest.revoke",inviteId:invite.id})} className="text-xs font-bold text-rose-600">Revocar</button>}</div>)}</div>
-        <div className="mt-3 space-y-2">{(data?.guests ?? []).map(guest=><div key={guest.id} className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] p-3 text-sm"><span>{guest.user_id.slice(0,8)} · {guest.stage_status}</span>{guest.stage_status==="waiting"&&<button onClick={()=>void act({action:"guest.admit",guestId:guest.id,admitted:true})} className="font-bold text-[var(--primary)]">Admitir</button>}</div>)}</div>
+        <div className="mt-3 space-y-2">{(data?.guests ?? []).map(guest=><div key={guest.id} className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] p-3 text-sm"><span>{guest.user_id.slice(0,8)} · {guest.stage_status}</span>{guest.stage_status==="waiting"&&<button onClick={()=>void act({action:"guest.admit",guestId:guest.id,admitted:true})} className="font-bold text-[var(--primary)]">Admitir</button>}{["admitted","on_stage"].includes(guest.stage_status)&&<button onClick={()=>void act({action:"guest.admit",guestId:guest.id,admitted:false})} className="font-bold text-rose-600">Retirar</button>}</div>)}</div>
       </article>
 
       <article className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5">
