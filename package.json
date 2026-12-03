@@ -27,8 +27,7 @@
     "audit:env": "node scripts/audit-env.mjs",
     "audit:platform": "node scripts/audit-platform-config.mjs",
     "audit:api": "node scripts/audit-api-security.mjs",
-    "audit:menu": "node scripts/audit-menu-routes.mjs",
-    "sync:lockfile": "npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
+    "audit:menu": "node scripts/audit-menu-routes.mjs"
   },
   "dependencies": {
     "@google/genai": "2.24.0",
