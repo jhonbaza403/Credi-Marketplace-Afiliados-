@@ -201,9 +201,11 @@ export async function removeLiveKitParticipantsForUser(roomName: string, userId:
   const { apiHost, apiKey, apiSecret } = getConfig();
   const roomService = new RoomServiceClient(apiHost, apiKey, apiSecret);
   const participants = await roomService.listParticipants(roomName);
-  const identities = participants
+  const guestIdentity = `credi-guest-${userId}`;
+  const activeViewerIdentities = participants
     .map(participant => participant.identity)
-    .filter(identity => identity === `credi-guest-${userId}` || identity.startsWith(`credi-viewer-${userId}-`));
+    .filter(identity => identity.startsWith(`credi-viewer-${userId}-`));
+  const identities = [...new Set([guestIdentity, ...activeViewerIdentities])];
   const revokedAt = Math.floor(Date.now() / 1000);
   await Promise.all(identities.map(identity =>
     roomService.removeParticipant(roomName, identity, { revokeTokenTs: revokedAt }),
