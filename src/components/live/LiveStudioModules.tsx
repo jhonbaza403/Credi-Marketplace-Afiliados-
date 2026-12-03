@@ -2,6 +2,8 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 
+// API payloads are runtime-validated by the Studio route; keep this UI boundary intentionally dynamic.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyRow = Record<string, any>;
 type StudioData = { room: AnyRow; invites: AnyRow[]; guests: AnyRow[]; polls: AnyRow[]; pollResults: AnyRow[]; questions: AnyRow[]; scenes: AnyRow[]; sources: AnyRow[]; recordings: AnyRow[]; metrics: AnyRow[]; moderation: AnyRow[]; chatMessages: AnyRow[]; blockedKeywords: AnyRow[]; restrictions: AnyRow[] };
 
@@ -21,7 +23,7 @@ export function LiveStudioModules() {
   const [sourceType, setSourceType] = useState<"camera" | "screen" | "image" | "video" | "browser" | "text" | "guest">("text");
   const [sourceUrl, setSourceUrl] = useState("");
   const [moderationKeyword, setModerationKeyword] = useState("");
-  const [moderationReason, setModerationReason] = useState("");
+  const [moderationReason] = useState("");
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(async (id: string) => {
