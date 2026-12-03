@@ -31,7 +31,7 @@ function validateObjectKey(objectKey: string) {
 async function createPresignedObjectUrl(
   method: "GET" | "PUT",
   objectKey: string,
-  options: { expiresSeconds?: number; contentType?: string } = {},
+  options: { expiresSeconds?: number; contentType?: string; storageClass?: "STANDARD" | "STANDARD_IA" } = {},
 ): Promise<string> {
   const { accountId, accessKey, secret, bucket } = getR2Config();
   validateObjectKey(objectKey);
@@ -46,7 +46,10 @@ async function createPresignedObjectUrl(
   const dateStamp = amzDate.slice(0, 8);
   const scope = dateStamp + "/auto/s3/aws4_request";
   const expiresSeconds = Math.max(60, Math.min(options.expiresSeconds ?? 900, 3600));
-  const signedHeaders = method === "PUT" ? "content-type;host" : "host";
+  const storageClass = options.storageClass ?? "STANDARD";
+  const signedHeaders = method === "PUT"
+    ? storageClass === "STANDARD_IA" ? "content-type;host;x-amz-storage-class" : "content-type;host"
+    : "host";
   const params: Array<[string, string]> = [
     ["X-Amz-Algorithm", "AWS4-HMAC-SHA256"],
     ["X-Amz-Credential", accessKey + "/" + scope],
@@ -59,7 +62,7 @@ async function createPresignedObjectUrl(
     .sort()
     .join("&");
   const canonicalHeaders = method === "PUT"
-    ? "content-type:" + options.contentType!.trim() + "\nhost:" + host + "\n"
+    ? "content-type:" + options.contentType!.trim() + "\nhost:" + host + "\n" + (storageClass === "STANDARD_IA" ? "x-amz-storage-class:STANDARD_IA\n" : "")
     : "host:" + host + "\n";
   const canonicalRequest = [method, uri, canonicalQuery, canonicalHeaders, signedHeaders, "UNSIGNED-PAYLOAD"].join("\n");
   const requestHash = hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonicalRequest)));
@@ -82,6 +85,7 @@ export async function createPrivateR2UploadUrl(
   objectKey: string,
   contentType: string,
   expiresSeconds = 900,
+  storageClass: "STANDARD" | "STANDARD_IA" = "STANDARD",
 ): Promise<string> {
-  return createPresignedObjectUrl("PUT", objectKey, { contentType, expiresSeconds });
+  return createPresignedObjectUrl("PUT", objectKey, { contentType, expiresSeconds, storageClass });
 }
