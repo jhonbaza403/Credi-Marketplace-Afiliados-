@@ -115,4 +115,49 @@ describe("LiveKit transport connection-quality UI", () => {
     expect(screen.getByRole("button", { name: "Dejar de compartir" })).toBeInTheDocument();
   });
 
+
+  it("publishes one canvas-composited video track instead of separate source videos", async () => {
+    const outputTrack = { stop: vi.fn() };
+    const cameraTrack = {
+      kind: "video",
+      attach: vi.fn((element: HTMLVideoElement) => element),
+      detach: vi.fn(),
+      stop: vi.fn(),
+      mediaStreamTrack: { enabled: true },
+    };
+    const audioTrack = {
+      kind: "audio",
+      attach: vi.fn(),
+      detach: vi.fn(),
+      stop: vi.fn(),
+    };
+    liveKit.createLocalTracks.mockResolvedValue([cameraTrack, audioTrack]);
+    const context = {
+      fillStyle: "",
+      font: "",
+      fillRect: vi.fn(),
+      drawImage: vi.fn(),
+      fillText: vi.fn(),
+      measureText: vi.fn(() => ({ width: 80 })),
+    };
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(context as unknown as CanvasRenderingContext2D);
+    vi.spyOn(HTMLCanvasElement.prototype, "captureStream").mockReturnValue({
+      getVideoTracks: () => [outputTrack],
+    } as unknown as MediaStream);
+
+    render(<LiveKitTransportPanel roomId="11111111-1111-4111-8111-111111111111" />);
+    fireEvent.click(screen.getByRole("button", { name: "Probar cliente móvil web" }));
+
+    await waitFor(() => expect(liveKit.room.localParticipant.publishTrack).toHaveBeenCalled());
+    expect(liveKit.room.localParticipant.publishTrack).toHaveBeenCalledWith(
+      outputTrack,
+      expect.objectContaining({ source: "camera", simulcast: true }),
+    );
+    expect(context.fillRect).toHaveBeenCalled();
+    expect(liveKit.room.localParticipant.publishTrack).toHaveBeenCalledWith(
+      audioTrack,
+      expect.objectContaining({ source: "microphone" }),
+    );
+  });
+
 });
