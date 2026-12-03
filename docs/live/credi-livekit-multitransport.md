@@ -99,7 +99,16 @@ Usar un teléfono físico con el panel web/PWA de esta rama. El proyecto todaví
 
 ### 5. Egress y replays
 
-La suscripción a `egress_started`, `egress_updated` y `egress_ended` deja preparada la observabilidad futura. Esta rama todavía no crea trabajos Egress ni configura un bucket; por eso `record_replay` permanece desactivado y un `egress_ended` solo actualiza metadata de estado. No declarar un replay disponible hasta que el objeto exista, sea accesible por autorización y se reproduzca de principio a fin.
+La rama incorpora operaciones autenticadas para iniciar y detener Egress, guardar el registro de grabación, sincronizar el ciclo de vida mediante webhooks firmados y reproducir MP4 privados con URL temporal. La implementación utiliza la API unificada `StartEgress` con `TemplateSource`, `FileOutput` y almacenamiento S3-compatible R2; las API source-specific antiguas de Egress están obsoletas en LiveKit.
+
+Antes de certificar:
+1. Configurar las variables R2 exclusivamente en Vercel Preview.
+2. Aplicar la migración Studio solo después de autorización expresa.
+3. Iniciar una sala LiveKit real y comenzar Egress desde Studio.
+4. Confirmar `egress_started`, `egress_ended`, objeto MP4 en el bucket privado y metadatos de tamaño/duración.
+5. Obtener la URL firmada desde Studio y reproducir el archivo completo en navegador.
+
+El código y el flujo están preparados, pero no se ha ejecutado una grabación real ni validado la reproducción en este entorno. No declarar replay listo sin evidencia del objeto y reproducción completa.
 
 
 ## OBS
@@ -129,7 +138,7 @@ Credi ofrece una acción autenticada para eliminar el Ingress anterior y rotar l
 
 El endpoint de token ya está separado del cliente web para permitir clientes LiveKit nativos. La aplicación iOS/Android y el binario Electron requieren proyectos/targets propios y pruebas en dispositivos/entornos reales; su ausencia no se presenta como entrega completada. El panel web de esta rama es una implementación verificable del mismo contrato backend.
 
-La grabación Egress permanece desactivada en salas nuevas hasta disponer de un destino de almacenamiento y completar su ciclo de vida. Los LIVE ya históricos de Cloudflare conservan su webhook separado; no se eliminan sus metadatos ni sus replays históricos.
+La grabación automática no se activa en salas nuevas por defecto. El anfitrión puede solicitar Egress manual desde Studio cuando estén configuradas las variables privadas de almacenamiento y la migración correspondiente. Los LIVE ya históricos de Cloudflare conservan su webhook separado; no se eliminan sus metadatos ni sus replays históricos.
 
 ## Contrato para clientes nativos
 
