@@ -11,7 +11,7 @@ import { LiveKitViewer } from '@/components/live/LiveKitViewer'
 import { LiveStudioAudience } from '@/components/live/LiveStudioAudience'
 
 type Room={id:string;host_user_id:string;title:string;status:string;viewer_count:number;started_at:string|null;ended_at?:string|null;description:string;cover_media:unknown;scheduled_at:string|null;replay_url:string|null;playback_url:string|null;stream_provider:string;viewer_peak:number;likes_count:number;shares_count:number;settings:Record<string,unknown>}
-type Product={room_id:string;product_id:string;position:number;is_pinned:boolean;pinned_at:string|null;products?:{id:string;title:string;price:number;image_url:string|null}|null}
+type Product={room_id:string;product_id:string;position:number;is_pinned:boolean;pinned_at:string|null;products?:{id:string;title:string;price:number;image_url:string|null}|null}\ntype StudioSource={id:string;scene_id:string;source_type:'camera'|'screen'|'image'|'video'|'browser'|'text'|'guest';label:string;enabled:boolean;config:Record<string,unknown>}
 
 export default function LivePage(){
   const [rooms,setRooms]=useState<Room[]>([])
@@ -22,7 +22,7 @@ export default function LivePage(){
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
   const [selected,setSelected]=useState<Room|null>(null)
-  const [products,setProducts]=useState<Product[]>([])
+  const [products,setProducts]=useState<Product[]>([])\n  const [sceneSources,setSceneSources]=useState<StudioSource[]>([])
   const [productId,setProductId]=useState('')
   const [cameraOn,setCameraOn]=useState(false)
   const [mediaReady,setMediaReady]=useState(false)
@@ -64,7 +64,7 @@ export default function LivePage(){
       .subscribe()
     return()=>{active=false;void supabase.removeChannel(channel)}
   },[supabase,selected?.id])
-  useEffect(()=>{if(selected)void loadProducts(selected.id)},[selected?.id])
+  useEffect(()=>{if(selected)void loadProducts(selected.id)},[selected?.id])\n  useEffect(()=>{\n    let active=true\n    setSceneSources([])\n    if(!selected?.id)return()=>{active=false}\n    void fetch('/api/live/studio?roomId='+encodeURIComponent(selected.id),{cache:'no-store'})\n      .then(async response=>response.ok?response.json():null)\n      .then(data=>{if(!active||!data)return;const activeScene=data.scenes?.find((scene:{is_active?:boolean})=>scene.is_active);setSceneSources(activeScene?(data.sources||[]).filter((source:StudioSource)=>source.scene_id===activeScene.id&&source.enabled):[])})\n      .catch(()=>{if(active)setSceneSources([])})\n    return()=>{active=false}\n  },[selected?.id])
 
   async function preflight(){
     if(cameraOn){
@@ -187,7 +187,7 @@ export default function LivePage(){
             {selected.status==='scheduled'&&!selected.started_at&&<button type="button" onClick={()=>void updateRoom(selected.id,'cancel')} disabled={busy} className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] px-4 py-2.5 text-xs font-black">Cancelar</button>}
           </div>}
 
-          {selected&&<div className="mt-6"><LiveKitTransportPanel roomId={selected.id}/></div>}
+          {selected&&<div className="mt-6"><LiveKitTransportPanel roomId={selected.id} sources={sceneSources}/></div>}
 
           {selected&&<div className="mt-6 grid gap-3 sm:grid-cols-4">{([
             [Users,selected.viewer_count,'Espectadores'],
