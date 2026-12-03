@@ -15,7 +15,6 @@ export default function LiveGuestInvitePage() {
   const [stageStatus, setStageStatus] = useState<"waiting" | "admitted" | "on_stage" | "removed" | "left" | "unknown">("unknown");
 
   useEffect(() => {
-    let active = true;
     if (!/^[a-f0-9]{64}$/i.test(token)) {
       setStatus("error");
       setMessage("El enlace de invitación no es válido.");
@@ -35,21 +34,16 @@ export default function LiveGuestInvitePage() {
       }
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "No se pudo aceptar la invitación.");
-      if (active) {
-        const nextRoomId = data.result?.room_id;
-        if (!nextRoomId) throw new Error("La invitación fue aceptada, pero no se recibió la sala.");
-        setRoomId(nextRoomId);
-        setStatus("accepted");
-        setMessage("Invitación aceptada. Consultando la sala de espera…");
-      }
+      const nextRoomId = data.result?.room_id;
+      if (!nextRoomId) throw new Error("La invitación fue aceptada, pero no se recibió la sala.");
+      setRoomId(nextRoomId);
+      setStatus("accepted");
+      setMessage("Invitación aceptada. Consultando la sala de espera…");
       return data;
     }).catch(error => {
-      if (active) {
-        setStatus("error");
-        setMessage(error instanceof Error ? error.message : "No se pudo aceptar la invitación.");
-      }
+      setStatus("error");
+      setMessage(error instanceof Error ? error.message : "No se pudo aceptar la invitación.");
     });
-    return () => { active = false; };
   }, [token]);
 
   useEffect(() => {
