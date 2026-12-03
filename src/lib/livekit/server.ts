@@ -170,7 +170,7 @@ export async function endLiveKitSession(input: {
       await roomService.removeParticipant(input.roomName, participant.identity, { revokeTokenTs: BigInt(revokeAt) });
     }
     if (input.hostIdentity && !participants.some((item) => item.identity === input.hostIdentity)) {
-      await roomService.removeParticipant(input.roomName, input.hostIdentity, { revokeTokenTs: revokeAt });
+      await roomService.removeParticipant(input.roomName, input.hostIdentity, { revokeTokenTs: BigInt(revokeAt) });
     }
     await roomService.deleteRoom(input.roomName);
   } else if (input.hostIdentity) {
