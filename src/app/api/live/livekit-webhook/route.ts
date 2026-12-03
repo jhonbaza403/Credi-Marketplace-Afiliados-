@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { verifyLiveKitWebhook } from "@/lib/livekit/server";
+import { getLiveKitViewerStats, verifyLiveKitWebhook } from "@/lib/livekit/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
   const supabase = createAdminClient();
   const roomQuery = supabase
     .from("chat_live_rooms")
-    .select("id,status,started_at,metadata")
+    .select("id,status,started_at,metadata,viewer_count,viewer_peak")
     .limit(1);
 
   const { data: room, error: readError } = roomId
@@ -88,6 +88,16 @@ export async function POST(request: Request) {
     && metadata.livekit_host_identity === participantIdentity;
 
   const receivedAt = new Date().toISOString();
+  const isParticipantPresenceEvent = ["participant_joined", "participant_left", "participant_connection_aborted"].includes(eventType);
+  let viewerStats: { concurrentViewers: number; participants: number } | null = null;
+  if (isParticipantPresenceEvent) {
+    try {
+      viewerStats = await getLiveKitViewerStats(expectedRoomName);
+    } catch {
+      console.error("[credi-livekit-webhook] participant telemetry unavailable", { eventType, eventId, roomId: room.id });
+      return NextResponse.json({ success: false, error: "No fue posible consultar la telemetría de participantes." }, { status: 503 });
+    }
+  }
   const nextMetadata: Record<string, unknown> = {
     ...metadata,
     livekit_last_event: eventType,
@@ -147,6 +157,10 @@ export async function POST(request: Request) {
   if (sourceStarted) nextMetadata.livekit_transport_state = "publishing";
 
   const updates: Record<string, unknown> = { metadata: nextMetadata };
+  if (viewerStats) {
+    updates.viewer_count = viewerStats.concurrentViewers;
+    updates.viewer_peak = Math.max(Number(room.viewer_peak ?? 0), viewerStats.concurrentViewers);
+  }
   if (sourceStarted) {
     updates.status = "live";
     if (!room.started_at) updates.started_at = receivedAt;
@@ -179,6 +193,31 @@ export async function POST(request: Request) {
   if (!updatedRoom) {
     console.info("[credi-livekit-webhook] stale event ignored after concurrent room transition", { eventType, eventId, roomId: room.id });
     return ignored();
+  }
+
+  if (viewerStats) {
+    const { error: snapshotError } = await supabase.from("chat_live_metric_snapshots").insert({
+      room_id: room.id,
+      captured_at: receivedAt,
+      concurrent_viewers: viewerStats.concurrentViewers,
+      viewer_peak: Math.max(Number(room.viewer_peak ?? 0), viewerStats.concurrentViewers),
+    });
+    if (snapshotError) {
+      console.error("[credi-livekit-webhook] metric snapshot write failed", { eventType, eventId, roomId: room.id });
+      return NextResponse.json({ success: false, error: "No fue posible guardar la métrica LIVE." }, { status: 503 });
+    }
+    if (eventId && participantIdentity?.startsWith("credi-viewer-")) {
+      const { error: metricEventError } = await supabase.from("chat_live_metric_events").upsert({
+        room_id: room.id,
+        event_type: eventType === "participant_joined" ? "viewer_joined" : "viewer_left",
+        event_key: eventId,
+        metadata: { participant_identity: participantIdentity },
+      }, { onConflict: "room_id,event_key", ignoreDuplicates: true });
+      if (metricEventError) {
+        console.error("[credi-livekit-webhook] metric event write failed", { eventType, eventId, roomId: room.id });
+        return NextResponse.json({ success: false, error: "No fue posible guardar el evento de audiencia." }, { status: 503 });
+      }
+    }
   }
 
   console.info("[credi-livekit-webhook] accepted", { eventType, eventId, roomId: room.id });
