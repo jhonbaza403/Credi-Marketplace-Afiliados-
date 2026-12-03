@@ -57,6 +57,29 @@ export async function GET(request: Request) {
     if (!access.ok) return fail("La cuenta no cumple los requisitos de seguridad.", access.status, access.code);
     const roomId = new URL(request.url).searchParams.get("roomId");
     if (!roomId || !z.string().uuid().safeParse(roomId).success) return fail("roomId no válido.", 400, "INVALID_ROOM");
+    if (new URL(request.url).searchParams.get("audience") === "1") {
+      const { data: audienceRoom, error: audienceRoomError } = await supabase
+        .from("chat_live_rooms")
+        .select("id,title,status,viewer_count,viewer_peak,stream_provider")
+        .eq("id", roomId)
+        .eq("status", "live")
+        .maybeSingle();
+      if (audienceRoomError || !audienceRoom) return fail("La sala no está disponible para espectadores.", 404, "LIVE_AUDIENCE_ROOM_UNAVAILABLE");
+      const [{ data: audiencePolls, error: pollsError }, { data: audienceQuestions, error: questionsError }] = await Promise.all([
+        supabase.from("chat_live_polls").select("id,question,status,allow_multiple,opened_at").eq("room_id", roomId).eq("status", "open").order("opened_at", { ascending: false }),
+        supabase.from("chat_live_questions").select("id,question,status,answer,answered_at,created_at").eq("room_id", roomId).in("status", ["approved", "answered"]).order("created_at", { ascending: false }).limit(50),
+      ]);
+      if (pollsError || questionsError) return fail("No fue posible cargar la participación LIVE.", 503, "LIVE_AUDIENCE_DATA_UNAVAILABLE");
+      const pollIds = (audiencePolls ?? []).map(poll => poll.id);
+      const [{ data: audienceOptions, error: optionsError }, { data: myVotes, error: votesError }] = pollIds.length
+        ? await Promise.all([
+            supabase.from("chat_live_poll_options").select("id,poll_id,label,position").in("poll_id", pollIds).order("position"),
+            supabase.from("chat_live_poll_votes").select("poll_id,option_id").eq("user_id", user.id).in("poll_id", pollIds),
+          ])
+        : [{ data: [], error: null }, { data: [], error: null }];
+      if (optionsError || votesError) return fail("No fue posible cargar las opciones de participación.", 503, "LIVE_AUDIENCE_OPTIONS_UNAVAILABLE");
+      return NextResponse.json({ success: true, audience: true, room: audienceRoom, polls: audiencePolls ?? [], options: audienceOptions ?? [], myVotes: myVotes ?? [], questions: audienceQuestions ?? [] }, { headers: { "Cache-Control": "private, no-store" } });
+    }
     const room = await ownedRoom(supabase, roomId, user.id);
     const queries = [
       supabase.from("chat_live_guest_invites").select("*").eq("room_id", roomId).order("created_at", { ascending: false }).limit(100),
