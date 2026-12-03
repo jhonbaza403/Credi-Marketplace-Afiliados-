@@ -80,6 +80,20 @@ create table if not exists public.chat_live_moderation_actions (
   created_at timestamptz not null default now()
 );
 create index if not exists chat_live_moderation_actions_room_idx on public.chat_live_moderation_actions(room_id,created_at desc);
+create table if not exists public.chat_live_moderation_restrictions (
+  id uuid primary key default gen_random_uuid(),
+  room_id uuid not null references public.chat_live_rooms(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  restriction_type text not null check (restriction_type in ('timeout','ban')),
+  expires_at timestamptz,
+  reason text,
+  created_by uuid not null references auth.users(id),
+  created_at timestamptz not null default now(),
+  unique(room_id,user_id),
+  check (restriction_type <> 'timeout' or expires_at is not null)
+);
+create index if not exists chat_live_moderation_restrictions_active_idx
+  on public.chat_live_moderation_restrictions(room_id,user_id,expires_at);
 create table if not exists public.chat_live_scenes (
   id uuid primary key default gen_random_uuid(),
   room_id uuid not null references public.chat_live_rooms(id) on delete cascade,
@@ -145,7 +159,7 @@ declare t text;
 begin
   foreach t in array array[
     'chat_live_guest_invites','chat_live_guests','chat_live_polls','chat_live_poll_options',
-    'chat_live_poll_votes','chat_live_questions','chat_live_moderation_actions',
+    'chat_live_poll_votes','chat_live_questions','chat_live_moderation_actions','chat_live_moderation_restrictions',
     'chat_live_scenes','chat_live_scene_sources','chat_live_recordings',
     'chat_live_metric_events','chat_live_metric_snapshots'
   ] loop
@@ -186,12 +200,14 @@ using (exists(select 1 from public.chat_live_polls p join public.chat_live_rooms
 
 -- Serialize single-choice votes per poll/user so concurrent requests cannot
 -- create more than one active choice when allow_multiple is false.
-create or replace function public.cast_live_poll_vote(p_poll_id uuid, p_option_id uuid)
+-- Keep SECURITY DEFINER helpers outside the exposed public schema. Public RPC wrappers
+-- run as invokers and delegate only to authenticated, identity-bound private functions.
+create or replace function private.cast_live_poll_vote(p_poll_id uuid, p_option_id uuid)
 returns void
 language plpgsql
 security definer
-set search_path = pg_catalog
-as $
+set search_path = ''
+as $$
 declare
   v_user_id uuid := auth.uid();
   v_allow_multiple boolean;
@@ -229,10 +245,23 @@ begin
   values (p_poll_id, p_option_id, v_user_id)
   on conflict (poll_id, option_id, user_id) do nothing;
 end;
-$;
+$$;
+revoke all on function private.cast_live_poll_vote(uuid, uuid) from public, anon, authenticated;
+grant execute on function private.cast_live_poll_vote(uuid, uuid) to authenticated;
 
-revoke all on function public.cast_live_poll_vote(uuid, uuid) from public, anon, authenticated;
+create or replace function public.cast_live_poll_vote(p_poll_id uuid, p_option_id uuid)
+returns void
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+begin
+  perform private.cast_live_poll_vote(p_poll_id, p_option_id);
+end;
+$$;
+revoke all on function public.cast_live_poll_vote(uuid, uuid) from public, anon;
 grant execute on function public.cast_live_poll_vote(uuid, uuid) to authenticated;
+
 create policy "live_questions_insert_self" on public.chat_live_questions for insert to authenticated
 with check (user_id=auth.uid() and exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.status='live'));
 create policy "live_questions_read_public_or_host" on public.chat_live_questions for select to authenticated
@@ -265,15 +294,23 @@ grant select,insert,update,delete on public.chat_live_guest_invites, public.chat
   public.chat_live_questions, public.chat_live_moderation_actions, public.chat_live_scenes,
   public.chat_live_scene_sources to authenticated;
 grant select on public.chat_live_recordings, public.chat_live_metric_events, public.chat_live_metric_snapshots to authenticated;
+grant select,insert,update,delete on public.chat_live_moderation_restrictions to authenticated;
+create policy "live_moderation_restrictions_host_all" on public.chat_live_moderation_restrictions for all to authenticated
+using (exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.host_user_id=auth.uid()))
+with check (created_by=auth.uid() and exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.host_user_id=auth.uid()));
+create policy "live_moderation_restrictions_self_read" on public.chat_live_moderation_restrictions for select to authenticated
+using (user_id=auth.uid());
 
 
 -- Secure invite acceptance: only the invited authenticated user may consume a token.
 -- The API hashes the one-time 256-bit token before calling this function.
-create or replace function public.credi_live_accept_guest_invite(p_token_hash text)
+-- Invite acceptance must bypass host-only RLS, but the privileged implementation
+-- stays in the non-exposed private schema and is bound to auth.uid().
+create or replace function private.credi_live_accept_guest_invite(p_token_hash text)
 returns jsonb
 language plpgsql
 security definer
-set search_path = public, auth
+set search_path = ''
 as $$
 declare
   v_invite public.chat_live_guest_invites%rowtype;
@@ -312,9 +349,21 @@ begin
   return jsonb_build_object('guest_id', v_guest.id, 'room_id', v_guest.room_id, 'stage_status', v_guest.stage_status);
 end;
 $$;
-revoke all on function public.credi_live_accept_guest_invite(text) from public;
-grant execute on function public.credi_live_accept_guest_invite(text) to authenticated;
+revoke all on function private.credi_live_accept_guest_invite(text) from public, anon, authenticated;
+grant execute on function private.credi_live_accept_guest_invite(text) to authenticated;
 
+create or replace function public.credi_live_accept_guest_invite(p_token_hash text)
+returns jsonb
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+begin
+  return private.credi_live_accept_guest_invite(p_token_hash);
+end;
+$$;
+revoke all on function public.credi_live_accept_guest_invite(text) from public, anon;
+grant execute on function public.credi_live_accept_guest_invite(text) to authenticated;
 
 -- Viewers may submit engagement events; identity is always bound to auth.uid().
 create policy "live_metric_events_authenticated_insert" on public.chat_live_metric_events
@@ -325,11 +374,11 @@ with check (
 );
 
 -- Enforce single-choice polls server-side even when a client bypasses the UI.
-create or replace function public.credi_live_enforce_poll_vote_mode()
+create or replace function private.credi_live_enforce_poll_vote_mode()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   v_allow_multiple boolean;
@@ -349,10 +398,11 @@ begin
   return new;
 end;
 $$;
+revoke all on function private.credi_live_enforce_poll_vote_mode() from public, anon, authenticated;
 drop trigger if exists credi_live_poll_vote_mode on public.chat_live_poll_votes;
 create trigger credi_live_poll_vote_mode
 before insert on public.chat_live_poll_votes
-for each row execute function public.credi_live_enforce_poll_vote_mode();
+for each row execute function private.credi_live_enforce_poll_vote_mode();
 
 
 -- Hosts can create and advance recording records; only signed webhook/server logic updates lifecycle fields.
