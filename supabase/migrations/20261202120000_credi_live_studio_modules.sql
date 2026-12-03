@@ -314,3 +314,42 @@ end;
 $$;
 revoke all on function public.credi_live_accept_guest_invite(text) from public;
 grant execute on function public.credi_live_accept_guest_invite(text) to authenticated;
+
+
+-- Viewers may submit engagement events; identity is always bound to auth.uid().
+create policy "live_metric_events_authenticated_insert" on public.chat_live_metric_events
+for insert to authenticated
+with check (
+  actor_id = auth.uid()
+  and exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.status='live')
+);
+
+-- Enforce single-choice polls server-side even when a client bypasses the UI.
+create or replace function public.credi_live_enforce_poll_vote_mode()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_allow_multiple boolean;
+begin
+  select allow_multiple into v_allow_multiple
+    from public.chat_live_polls
+   where id = new.poll_id and status = 'open';
+  if not found then
+    raise exception 'poll_not_open' using errcode = '23514';
+  end if;
+  if not v_allow_multiple and exists(
+    select 1 from public.chat_live_poll_votes
+     where poll_id = new.poll_id and user_id = new.user_id
+  ) then
+    raise exception 'single_choice_vote_already_cast' using errcode = '23505';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists credi_live_poll_vote_mode on public.chat_live_poll_votes;
+create trigger credi_live_poll_vote_mode
+before insert on public.chat_live_poll_votes
+for each row execute function public.credi_live_enforce_poll_vote_mode();
