@@ -22,6 +22,7 @@ export default function LivePage(){
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
   const [selected,setSelected]=useState<Room|null>(null)
+  const [currentUserId,setCurrentUserId]=useState<string|null>(null)
   const [products,setProducts]=useState<Product[]>([])\n  const [sceneSources,setSceneSources]=useState<StudioSource[]>([])
   const [productId,setProductId]=useState('')
   const [cameraOn,setCameraOn]=useState(false)
@@ -49,6 +50,11 @@ export default function LivePage(){
     setProducts(data.products||[])
   }
 
+  useEffect(()=>{
+    let active=true
+    void supabase.auth.getUser().then(({data})=>{if(active)setCurrentUserId(data.user?.id??null)})
+    return()=>{active=false}
+  },[supabase])
   useEffect(()=>{void load().catch(e=>setMessage(e instanceof Error?e.message:'No fue posible cargar Credi LIVE.'))},[])
   useEffect(()=>{
     let active=true
@@ -169,8 +175,10 @@ export default function LivePage(){
           <div className="flex items-center justify-between gap-3"><div><p className="text-xs font-black uppercase tracking-[.16em] text-[var(--primary)]">Control Room</p><h2 className="mt-1 text-2xl font-black">{selected?.title||'Selecciona o crea un LIVE'}</h2></div>{selected&&<span className="rounded-full bg-[var(--primary)]/10 px-3 py-1.5 text-xs font-black uppercase text-[var(--primary)]">{selected.status}</span>}</div>
 
           <div className="mt-5 aspect-video overflow-hidden rounded-[1.5rem] bg-slate-950">
-            {selected?.status==='live'&&selected.stream_provider==='livekit'
+            {selected?.status==='live'&&selected.stream_provider==='livekit'&&selected.host_user_id!==currentUserId
               ? <LiveKitViewer roomId={selected.id}/>
+              : selected?.status==='live'&&selected.stream_provider==='livekit'&&selected.host_user_id===currentUserId
+                ? <div className="flex h-full flex-col items-center justify-center p-8 text-center text-white"><Radio className="size-10 text-emerald-400"/><p className="mt-3 font-black">Tu emisión está activa</p><p className="mt-1 text-xs text-slate-300">La vista de audiencia no se abre en la cuenta anfitriona para no inflar las métricas de espectadores.</p></div>
               : selected?.playback_url?<video src={selected.playback_url} controls playsInline className="h-full w-full object-cover"/>:
               <div className="relative flex h-full flex-col items-center justify-center p-8 text-center text-white">
                 {cameraOn&&<video ref={previewRef} muted playsInline className="absolute inset-0 h-full w-full object-cover"/>}
