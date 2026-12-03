@@ -181,7 +181,7 @@ export async function POST(request: Request) {
     }
     const room = publicAction
       ? await (async () => {
-          const { data, error: roomError } = await supabase.from("chat_live_rooms").select("id,host_user_id,status,viewer_count,viewer_peak,started_at,ended_at,title").eq("id", input.roomId).maybeSingle();
+          const { data, error: roomError } = await supabase.from("chat_live_rooms").select("id,host_user_id,status,viewer_count,viewer_peak,started_at,ended_at,title,stream_provider").eq("id", input.roomId).maybeSingle();
           if (roomError || !data) throw new Error("LIVE_ROOM_LOOKUP_FAILED");
           if (data.status !== "live") throw new Error("LIVE_ROOM_NOT_LIVE");
           return data;
