@@ -104,6 +104,12 @@ export async function GET(request: Request) {
         return { ...recording, signed_playback_url: null };
       }
     }));
+    const [{ data: chatMessages, error: chatMessagesError }, { data: blockedKeywords, error: blockedKeywordsError }, { data: restrictions, error: restrictionsError }] = await Promise.all([
+      supabase.from("chat_live_messages").select("id,sender_id,body,created_at").eq("room_id", roomId).is("deleted_at", null).order("created_at", { ascending: false }).limit(40),
+      supabase.from("chat_live_blocked_keywords").select("keyword").eq("room_id", roomId).order("keyword"),
+      supabase.from("chat_live_moderation_restrictions").select("id,user_id,restriction_type,expires_at,reason,created_at").eq("room_id", roomId).order("created_at", { ascending: false }).limit(100),
+    ]);
+    if (chatMessagesError || blockedKeywordsError || restrictionsError) return fail("No fue posible cargar los controles de moderación.", 503, "MODERATION_DATA_UNAVAILABLE");
     const pollIds = polls.map((poll: { id: string }) => poll.id);
     const [{ data: pollOptions, error: pollOptionsError }, { data: pollVotes, error: pollVotesError }] = pollIds.length
       ? await Promise.all([
@@ -121,7 +127,7 @@ export async function GET(request: Request) {
       ? await supabase.from("chat_live_scene_sources").select("*").in("scene_id", sceneIds).order("position")
       : { data: [], error: null };
     if (sourceError) return fail("No fue posible cargar las fuentes de producción.", 503, "SCENE_SOURCES_UNAVAILABLE");
-    return NextResponse.json({ success: true, room, invites, guests, polls, pollResults, questions, scenes, sources: sources ?? [], recordings, metrics, moderation }, { headers: { "Cache-Control": "private, no-store" } });
+    return NextResponse.json({ success: true, room, invites, guests, polls, pollResults, questions, scenes, sources: sources ?? [], recordings, metrics, moderation, chatMessages: chatMessages ?? [], blockedKeywords: blockedKeywords ?? [], restrictions: restrictions ?? [] }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     const code = error instanceof Error ? error.message : "STUDIO_LOAD_FAILED";
     return fail(code === "LIVE_ROOM_FORBIDDEN" ? "No tienes acceso de anfitrión a esta sala." : "No fue posible cargar Credi LIVE Studio.", code === "LIVE_ROOM_FORBIDDEN" ? 403 : 500, code);
