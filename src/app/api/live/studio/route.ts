@@ -309,7 +309,7 @@ export async function POST(request: Request) {
             .from("chat_live_moderation_restrictions")
             .upsert({
               room_id: input.roomId,
-              user_id: input.targetUserId,
+              user_id: input.targetUserId!,
               restriction_type: action,
               expires_at: expiresAt,
               reason: input.reason ?? null,
