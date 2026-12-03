@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   createAdminClient: vi.fn(),
   verifyLiveKitWebhook: vi.fn(),
+  getLiveKitViewerStats: vi.fn(),
   updatePayloads: [] as Array<Record<string, unknown>>,
   updateMatched: true,
 }));
@@ -13,6 +14,7 @@ vi.mock("@/lib/supabase/admin", () => ({
 
 vi.mock("@/lib/livekit/server", () => ({
   verifyLiveKitWebhook: mocks.verifyLiveKitWebhook,
+  getLiveKitViewerStats: mocks.getLiveKitViewerStats,
 }));
 
 import { POST } from "@/app/api/live/livekit-webhook/route";
@@ -56,6 +58,8 @@ function configureRoom(overrides: Record<string, unknown> = {}) {
   };
   const table = {
     ...query,
+    insert: vi.fn(async () => ({ error: null })),
+    upsert: vi.fn(async () => ({ error: null })),
     update: vi.fn((payload: Record<string, unknown>) => {
       mocks.updatePayloads.push(payload);
       return updateQuery;
@@ -89,6 +93,7 @@ describe("LiveKit webhook endpoint", () => {
     vi.clearAllMocks();
     mocks.updatePayloads.length = 0;
     mocks.updateMatched = true;
+    mocks.getLiveKitViewerStats.mockResolvedValue({ concurrentViewers: 0, participants: 1 });
   });
 
   it("rejects a missing or invalid signature with 401 before database access", async () => {
