@@ -77,7 +77,8 @@ export async function POST(request: Request) {
   if (metadata.livekit_room_name !== expectedRoomName) return ignored();
   if (roomName && roomName !== expectedRoomName) return ignored();
 
-  // Late deliveries must never resurrect an explicitly closed session.
+  // Terminal sessions are immutable. The conditional UPDATE below also protects
+  // against a host ending the room after this read but before the webhook write.
   if ((room.status === "ended" || room.status === "cancelled") && eventType !== "room_finished") {
     return ignored();
   }
@@ -95,11 +96,8 @@ export async function POST(request: Request) {
     livekit_recent_event_ids: eventId ? [...recentEventIds, eventId].slice(-50) : recentEventIds,
   };
 
-  if (eventType === "room_started") {
-    nextMetadata.livekit_room_state = "started";
-  } else if (eventType === "room_finished") {
-    nextMetadata.livekit_room_state = "finished";
-  }
+  if (eventType === "room_started") nextMetadata.livekit_room_state = "started";
+  else if (eventType === "room_finished") nextMetadata.livekit_room_state = "finished";
 
   if (eventType === "participant_joined") {
     nextMetadata.livekit_last_participant_event = "joined";
@@ -112,31 +110,26 @@ export async function POST(request: Request) {
     nextMetadata.livekit_last_participant_event_at = receivedAt;
   }
 
-  if (eventType === "egress_started") {
-    nextMetadata.livekit_egress_state = "recording";
-  } else if (eventType === "egress_updated") {
-    nextMetadata.livekit_egress_state = "updating";
-  } else if (eventType === "egress_ended") {
+  if (eventType === "egress_started") nextMetadata.livekit_egress_state = "recording";
+  else if (eventType === "egress_updated") nextMetadata.livekit_egress_state = "updating";
+  else if (eventType === "egress_ended") {
     nextMetadata.livekit_egress_state = "ended";
     nextMetadata.livekit_egress_ended_at = receivedAt;
   }
 
-  if ((eventType === "ingress_started" && isExpectedIngress) || (eventType === "track_published" && isExpectedHost)) {
-    nextMetadata.livekit_transport_state = "publishing";
-  }
+  const sourceStarted =
+    (eventType === "ingress_started" && isExpectedIngress) ||
+    (eventType === "track_published" && isExpectedHost);
+  if (sourceStarted) nextMetadata.livekit_transport_state = "publishing";
 
   const updates: Record<string, unknown> = { metadata: nextMetadata };
-
-  if ((eventType === "ingress_started" && isExpectedIngress) || (eventType === "track_published" && isExpectedHost)) {
+  if (sourceStarted) {
     updates.status = "live";
-    if (!room.started_at) updates.started_at = new Date().toISOString();
-    nextMetadata.livekit_transport_state = "publishing";
+    if (!room.started_at) updates.started_at = receivedAt;
   } else if (
     (eventType === "ingress_ended" && isExpectedIngress) ||
     ((eventType === "participant_left" || eventType === "participant_connection_aborted") && isExpectedHost)
   ) {
-    // A source can reconnect after a short network interruption. Keep the session
-    // recoverable; only room_finished (or the host's explicit End action) closes it.
     if (room.status === "live") updates.status = "scheduled";
     nextMetadata.livekit_transport_state = "awaiting-source";
   } else if (eventType === "room_finished") {
@@ -145,14 +138,23 @@ export async function POST(request: Request) {
     nextMetadata.livekit_transport_state = "ended";
   }
 
-  const { error: updateError } = await supabase
+  // Compare-and-set: a concurrent host End/Cancel changes status and makes this
+  // update affect zero rows instead of resurrecting a terminal session.
+  const { data: updatedRoom, error: updateError } = await supabase
     .from("chat_live_rooms")
     .update(updates)
-    .eq("id", room.id);
+    .eq("id", room.id)
+    .eq("status", room.status)
+    .select("id")
+    .maybeSingle();
 
   if (updateError) {
     console.error("[credi-livekit-webhook] room update failed", { eventType, eventId, roomId: room.id });
     return NextResponse.json({ success: false, error: "No fue posible sincronizar el estado LIVE." }, { status: 500 });
+  }
+  if (!updatedRoom) {
+    console.info("[credi-livekit-webhook] stale event ignored after concurrent room transition", { eventType, eventId, roomId: room.id });
+    return ignored();
   }
 
   console.info("[credi-livekit-webhook] accepted", { eventType, eventId, roomId: room.id });
