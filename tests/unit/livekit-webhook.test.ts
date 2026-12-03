@@ -48,14 +48,18 @@ function configureRoom(overrides: Record<string, unknown> = {}) {
   query.contains = vi.fn(() => query);
   query.maybeSingle = vi.fn(async () => ({ data: room, error: null }));
 
-  const updateQuery: any = {
-    eq: vi.fn(() => updateQuery),
-    select: vi.fn(() => updateQuery),
-    maybeSingle: vi.fn(async () => ({
-      data: mocks.updateMatched ? { id: roomId } : null,
-      error: null,
-    })),
+  type UpdateQuery = {
+    eq: (...args: unknown[]) => UpdateQuery;
+    select: (...args: unknown[]) => UpdateQuery;
+    maybeSingle: () => Promise<{ data: { id: string } | null; error: null }>;
   };
+  const updateQuery = {} as UpdateQuery;
+  updateQuery.eq = vi.fn(() => updateQuery);
+  updateQuery.select = vi.fn(() => updateQuery);
+  updateQuery.maybeSingle = vi.fn(async () => ({
+    data: mocks.updateMatched ? { id: roomId } : null,
+    error: null,
+  }));
   const table = {
     ...query,
     insert: vi.fn(async () => ({ error: null })),
