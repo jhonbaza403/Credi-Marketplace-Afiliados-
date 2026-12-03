@@ -31,6 +31,8 @@ vi.mock("livekit-client", () => ({
     Reconnecting: "reconnecting",
     Reconnected: "reconnected",
     Disconnected: "disconnected",
+    TrackSubscribed: "trackSubscribed",
+    TrackUnsubscribed: "trackUnsubscribed",
   },
   Room: vi.fn(function RoomMock() { return liveKit.room; }),
   Track: {
@@ -56,7 +58,12 @@ describe("LiveKit transport connection-quality UI", () => {
       return liveKit.room;
     });
     liveKit.room.connect.mockResolvedValue(undefined);
-    liveKit.createLocalTracks.mockResolvedValue([]);\n    vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);\n    vi.stubGlobal("requestAnimationFrame", vi.fn(() => 1));\n    vi.stubGlobal("cancelAnimationFrame", vi.fn());\n    vi.stubGlobal("navigator", { ...navigator, mediaDevices: { getDisplayMedia: vi.fn().mockResolvedValue({ getTracks: () => [{ stop: vi.fn() }], getVideoTracks: () => [{ addEventListener: vi.fn() }] }) } });
+    liveKit.createLocalTracks.mockResolvedValue([]);
+    vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
+    vi.stubGlobal("requestAnimationFrame", vi.fn(() => 1));
+    vi.stubGlobal("cancelAnimationFrame", vi.fn());
+    vi.stubGlobal("navigator", { mediaDevices: { getDisplayMedia: vi.fn().mockResolvedValue({ getTracks: () => [{ stop: vi.fn() }], getVideoTracks: () => [{ addEventListener: vi.fn() }] }) } });
+    Object.defineProperty(HTMLMediaElement.prototype, "srcObject", { configurable: true, get: () => null, set: () => undefined });
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({ serverUrl: "wss://example.livekit.cloud", token: "test-token" }),
@@ -141,9 +148,7 @@ describe("LiveKit transport connection-quality UI", () => {
       measureText: vi.fn(() => ({ width: 80 })),
     };
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(context as unknown as CanvasRenderingContext2D);
-    vi.spyOn(HTMLCanvasElement.prototype, "captureStream").mockReturnValue({
-      getVideoTracks: () => [outputTrack],
-    } as unknown as MediaStream);
+    Object.defineProperty(HTMLCanvasElement.prototype, "captureStream", { configurable: true, value: vi.fn(() => ({ getVideoTracks: () => [outputTrack] })) });
 
     render(<LiveKitTransportPanel roomId="11111111-1111-4111-8111-111111111111" />);
     fireEvent.click(screen.getByRole("button", { name: "Probar cliente móvil web" }));
