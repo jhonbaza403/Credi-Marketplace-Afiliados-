@@ -173,6 +173,8 @@ with check (exists(select 1 from public.chat_live_rooms r where r.id=room_id and
 create policy "live_guests_host_all" on public.chat_live_guests for all to authenticated
 using (exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.host_user_id=auth.uid()))
 with check (exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.host_user_id=auth.uid()));
+create policy "live_guests_self_read" on public.chat_live_guests for select to authenticated
+using (user_id=auth.uid());
 create policy "live_polls_host_all" on public.chat_live_polls for all to authenticated
 using (exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.host_user_id=auth.uid()))
 with check (created_by=auth.uid() and exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.host_user_id=auth.uid()));
