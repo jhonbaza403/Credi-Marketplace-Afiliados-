@@ -265,3 +265,52 @@ grant select,insert,update,delete on public.chat_live_guest_invites, public.chat
   public.chat_live_questions, public.chat_live_moderation_actions, public.chat_live_scenes,
   public.chat_live_scene_sources to authenticated;
 grant select on public.chat_live_recordings, public.chat_live_metric_events, public.chat_live_metric_snapshots to authenticated;
+
+
+-- Secure invite acceptance: only the invited authenticated user may consume a token.
+-- The API hashes the one-time 256-bit token before calling this function.
+create or replace function public.credi_live_accept_guest_invite(p_token_hash text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+declare
+  v_invite public.chat_live_guest_invites%rowtype;
+  v_guest public.chat_live_guests%rowtype;
+  v_email text;
+begin
+  if auth.uid() is null then
+    raise exception 'authentication_required' using errcode = '42501';
+  end if;
+  if p_token_hash is null or p_token_hash !~ '^[a-f0-9]{64}$' then
+    raise exception 'invalid_invite_token' using errcode = '22023';
+  end if;
+  select * into v_invite
+    from public.chat_live_guest_invites
+   where token_hash = p_token_hash
+     and status = 'pending'
+     and expires_at > now()
+   for update;
+  if not found then
+    raise exception 'invite_not_available' using errcode = 'P0002';
+  end if;
+  v_email := lower(coalesce(auth.jwt() ->> 'email', ''));
+  if v_invite.invitee_user_id is not null and v_invite.invitee_user_id <> auth.uid() then
+    raise exception 'invite_user_mismatch' using errcode = '42501';
+  end if;
+  if v_invite.invitee_email is not null and lower(v_invite.invitee_email) <> v_email then
+    raise exception 'invite_email_mismatch' using errcode = '42501';
+  end if;
+  update public.chat_live_guest_invites
+     set status = 'accepted', invitee_user_id = coalesce(invitee_user_id, auth.uid()), responded_at = now()
+   where id = v_invite.id;
+  insert into public.chat_live_guests(room_id, invite_id, user_id, stage_status)
+  values (v_invite.room_id, v_invite.id, auth.uid(), 'waiting')
+  on conflict (room_id, user_id) do update set invite_id = excluded.invite_id, stage_status = 'waiting'
+  returning * into v_guest;
+  return jsonb_build_object('guest_id', v_guest.id, 'room_id', v_guest.room_id, 'stage_status', v_guest.stage_status);
+end;
+$$;
+revoke all on function public.credi_live_accept_guest_invite(text) from public;
+grant execute on function public.credi_live_accept_guest_invite(text) to authenticated;
