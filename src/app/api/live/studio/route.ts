@@ -209,7 +209,7 @@ export async function POST(request: Request) {
         if (updateError || !data) throw new Error("GUEST_ADMISSION_FAILED");
         if (!input.admitted) {
           const { removeLiveKitParticipant } = await import("@/lib/livekit/server");
-          await removeLiveKitParticipant("credi-live-" + input.roomId, "credi-guest-" + data.user_id).catch(() => undefined);
+          await removeLiveKitParticipant("credi-live-" + input.roomId, "credi-guest-" + data.user_id);
         }
         result = data; break;
       }
