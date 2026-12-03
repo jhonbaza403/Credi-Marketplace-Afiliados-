@@ -23,6 +23,10 @@ export default function LiveGuestInvitePage() {
       body: JSON.stringify({ action: "guest.accept", inviteToken: token }),
       cache: "no-store",
     }).then(async response => {
+      if (response.status === 401) {
+        window.location.assign("/login?next=" + encodeURIComponent("/live/guest?invite=" + token));
+        return;
+      }
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "No se pudo aceptar la invitación.");
       if (active) {
