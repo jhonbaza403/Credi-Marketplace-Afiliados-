@@ -179,8 +179,60 @@ with check (
   )
   and exists(select 1 from public.chat_live_poll_options o where o.id=option_id and o.poll_id=poll_id)
 );
+create policy "live_poll_votes_self_read" on public.chat_live_poll_votes for select to authenticated
+using (user_id=auth.uid());
 create policy "live_poll_votes_host_read" on public.chat_live_poll_votes for select to authenticated
 using (exists(select 1 from public.chat_live_polls p join public.chat_live_rooms r on r.id=p.room_id where p.id=poll_id and r.host_user_id=auth.uid()));
+
+-- Serialize single-choice votes per poll/user so concurrent requests cannot
+-- create more than one active choice when allow_multiple is false.
+create or replace function public.cast_live_poll_vote(p_poll_id uuid, p_option_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = pg_catalog
+as $
+declare
+  v_user_id uuid := auth.uid();
+  v_allow_multiple boolean;
+  v_poll_status text;
+  v_room_status text;
+begin
+  if v_user_id is null then
+    raise exception 'authentication required' using errcode = '28000';
+  end if;
+
+  select p.allow_multiple, p.status, r.status
+    into v_allow_multiple, v_poll_status, v_room_status
+  from public.chat_live_polls p
+  join public.chat_live_rooms r on r.id = p.room_id
+  where p.id = p_poll_id
+  for update of p;
+
+  if not found or v_poll_status <> 'open' or v_room_status <> 'live' then
+    raise exception 'poll is not open for voting' using errcode = '22023';
+  end if;
+
+  if not exists (
+    select 1 from public.chat_live_poll_options o
+    where o.id = p_option_id and o.poll_id = p_poll_id
+  ) then
+    raise exception 'poll option does not belong to poll' using errcode = '22023';
+  end if;
+
+  if not v_allow_multiple then
+    delete from public.chat_live_poll_votes
+    where poll_id = p_poll_id and user_id = v_user_id;
+  end if;
+
+  insert into public.chat_live_poll_votes(poll_id, option_id, user_id)
+  values (p_poll_id, p_option_id, v_user_id)
+  on conflict (poll_id, option_id, user_id) do nothing;
+end;
+$;
+
+revoke all on function public.cast_live_poll_vote(uuid, uuid) from public, anon, authenticated;
+grant execute on function public.cast_live_poll_vote(uuid, uuid) to authenticated;
 create policy "live_questions_insert_self" on public.chat_live_questions for insert to authenticated
 with check (user_id=auth.uid() and exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.status='live'));
 create policy "live_questions_read_public_or_host" on public.chat_live_questions for select to authenticated
