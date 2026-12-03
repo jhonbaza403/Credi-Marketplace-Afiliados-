@@ -132,7 +132,7 @@ export async function POST(request: Request) {
         displayName: "Credi LIVE Viewer",
         canPublish: false,
         canSubscribe: true,
-        ttl: "45m",
+        ttl: "10m",
       });
       return NextResponse.json(
         { success: true, mode, roomName, serverUrl: liveKitServerUrl(), token },
@@ -147,7 +147,7 @@ export async function POST(request: Request) {
       displayName: "Credi LIVE Host",
       canPublish: true,
       canSubscribe: true,
-      ttl: "4h",
+      ttl: "10m",
     });
 
     const nextMetadata = {
@@ -172,7 +172,7 @@ export async function POST(request: Request) {
         roomName,
         serverUrl: liveKitServerUrl(),
         token,
-        tokenTtl: mode === "mobile" ? "4h" : "4h",
+        tokenTtl: "10m",
         transport: {
           congestionControl: "WebRTC/TWCC negociado por LiveKit",
           simulcast: true,
