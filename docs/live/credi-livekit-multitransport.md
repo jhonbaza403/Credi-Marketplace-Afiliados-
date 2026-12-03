@@ -101,14 +101,16 @@ Usar un teléfono físico con el panel web/PWA de esta rama. El proyecto todaví
 
 La rama incorpora operaciones autenticadas para iniciar y detener Egress, guardar el registro de grabación, sincronizar el ciclo de vida mediante webhooks firmados y reproducir MP4 privados con URL temporal. La implementación utiliza la API unificada `StartEgress` con `TemplateSource`, `FileOutput` y almacenamiento S3-compatible R2; las API source-specific antiguas de Egress están obsoletas en LiveKit.
 
-Antes de certificar:
+R2 está deliberadamente pendiente en esta entrega. El servidor rechaza `recording.start` mientras `CREDI_LIVE_R2_RECORDING_ENABLED` no sea exactamente `true`; la interfaz también oculta el control de inicio y muestra el estado desactivado. No se ha iniciado Egress ni se ha intentado escribir en un bucket.
+
+Cuando se autorice configurar R2, el proceso será:
 1. Configurar las variables R2 exclusivamente en Vercel Preview.
-2. Aplicar la migración Studio solo después de autorización expresa.
+2. Confirmar `CREDI_LIVE_R2_RECORDING_ENABLED=true` solo en Preview.
 3. Iniciar una sala LiveKit real y comenzar Egress desde Studio.
 4. Confirmar `egress_started`, `egress_ended`, objeto MP4 en el bucket privado y metadatos de tamaño/duración.
 5. Obtener la URL firmada desde Studio y reproducir el archivo completo en navegador.
 
-El código y el flujo están preparados, pero no se ha ejecutado una grabación real ni validado la reproducción en este entorno. No declarar replay listo sin evidencia del objeto y reproducción completa.
+El código de Egress y reproducción está preparado, pero permanece desactivado y no certificado. No declarar replay listo sin evidencia del objeto y reproducción completa.
 
 
 ## OBS
@@ -138,7 +140,7 @@ Credi ofrece una acción autenticada para eliminar el Ingress anterior y rotar l
 
 El endpoint de token ya está separado del cliente web para permitir clientes LiveKit nativos. La aplicación iOS/Android y el binario Electron requieren proyectos/targets propios y pruebas en dispositivos/entornos reales; su ausencia no se presenta como entrega completada. El panel web de esta rama es una implementación verificable del mismo contrato backend.
 
-La grabación automática no se activa en salas nuevas por defecto. El anfitrión puede solicitar Egress manual desde Studio cuando estén configuradas las variables privadas de almacenamiento y la migración correspondiente. Los LIVE ya históricos de Cloudflare conservan su webhook separado; no se eliminan sus metadatos ni sus replays históricos.
+La grabación no se activa en esta entrega. `recording.start` permanece bloqueado por servidor hasta que R2 esté configurado y se habilite expresamente la variable de control. Los LIVE ya históricos de Cloudflare conservan su webhook separado; no se eliminan sus metadatos ni sus replays históricos.
 
 ## Contrato para clientes nativos
 
@@ -161,12 +163,13 @@ Para cerrar una sesión, el anfitrión llama `PATCH /api/live` con su mismo bear
 
 La ruta autenticada `POST /api/live/studio` admite `recording.start` y `recording.stop`. Solo el anfitrión de una sala LiveKit en estado `live` puede iniciar una grabación compuesta de sala. El servidor utiliza LiveKit Egress y envía el MP4 a un bucket privado R2 mediante el endpoint S3-compatible; las claves nunca llegan al navegador.
 
-Variables privadas requeridas en Vercel Preview:
+Variables privadas requeridas en Vercel Preview cuando se retome R2:
 - `CLOUDFLARE_R2_ACCOUNT_ID`
 - `CLOUDFLARE_R2_ACCESS_KEY_ID`
 - `CLOUDFLARE_R2_SECRET_ACCESS_KEY`
 - `CLOUDFLARE_R2_BUCKET`
 - `CLOUDFLARE_R2_REGION=auto`
+- `CREDI_LIVE_R2_RECORDING_ENABLED=true` (solo después de validar el bucket y las credenciales)
 
 Los webhooks firmados `egress_started`, `egress_updated` y `egress_ended` sincronizan el estado y el nombre del objeto en `chat_live_recordings`. Cuando Egress confirma un archivo, Studio genera una URL S3 SigV4 de corta duración para reproducir el objeto privado. No se marca un replay como listo si el webhook no informa un archivo.
 
