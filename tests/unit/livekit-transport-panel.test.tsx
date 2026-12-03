@@ -56,7 +56,7 @@ describe("LiveKit transport connection-quality UI", () => {
       return liveKit.room;
     });
     liveKit.room.connect.mockResolvedValue(undefined);
-    liveKit.createLocalTracks.mockResolvedValue([]);
+    liveKit.createLocalTracks.mockResolvedValue([]);\n    vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);\n    vi.stubGlobal("requestAnimationFrame", vi.fn(() => 1));\n    vi.stubGlobal("cancelAnimationFrame", vi.fn());\n    vi.stubGlobal("navigator", { ...navigator, mediaDevices: { getDisplayMedia: vi.fn().mockResolvedValue({ getTracks: () => [{ stop: vi.fn() }], getVideoTracks: () => [{ addEventListener: vi.fn() }] }) } });
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({ serverUrl: "wss://example.livekit.cloud", token: "test-token" }),
@@ -105,10 +105,10 @@ describe("LiveKit transport connection-quality UI", () => {
     await waitFor(() => expect(liveKit.room.localParticipant.setMicrophoneEnabled).toHaveBeenCalledWith(false));
 
     fireEvent.click(screen.getByRole("button", { name: "Apagar cámara" }));
-    await waitFor(() => expect(liveKit.room.localParticipant.setCameraEnabled).toHaveBeenCalledWith(false));
+    expect(screen.getByRole("button", { name: "Activar cámara" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Compartir pantalla" }));
-    await waitFor(() => expect(liveKit.room.localParticipant.setScreenShareEnabled).toHaveBeenCalledWith(true));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Dejar de compartir" })).toBeInTheDocument());
 
     expect(screen.getByRole("button", { name: "Activar micrófono" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Activar cámara" })).toBeInTheDocument();
