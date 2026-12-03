@@ -353,3 +353,13 @@ drop trigger if exists credi_live_poll_vote_mode on public.chat_live_poll_votes;
 create trigger credi_live_poll_vote_mode
 before insert on public.chat_live_poll_votes
 for each row execute function public.credi_live_enforce_poll_vote_mode();
+
+
+-- Hosts can create and advance recording records; only signed webhook/server logic updates lifecycle fields.
+create policy "live_recordings_host_insert" on public.chat_live_recordings
+for insert to authenticated
+with check (exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.host_user_id=auth.uid()));
+create policy "live_recordings_host_update" on public.chat_live_recordings
+for update to authenticated
+using (exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.host_user_id=auth.uid()))
+with check (exists(select 1 from public.chat_live_rooms r where r.id=room_id and r.host_user_id=auth.uid()));
