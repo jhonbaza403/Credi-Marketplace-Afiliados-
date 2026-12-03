@@ -167,7 +167,7 @@ export async function endLiveKitSession(input: {
   if (activeRooms.some((room) => room.name === input.roomName)) {
     const participants = await roomService.listParticipants(input.roomName);
     for (const participant of participants) {
-      await roomService.removeParticipant(input.roomName, participant.identity, { revokeTokenTs: revokeAt });
+      await roomService.removeParticipant(input.roomName, participant.identity, { revokeTokenTs: BigInt(revokeAt) });
     }
     if (input.hostIdentity && !participants.some((item) => item.identity === input.hostIdentity)) {
       await roomService.removeParticipant(input.roomName, input.hostIdentity, { revokeTokenTs: revokeAt });
@@ -198,7 +198,7 @@ export async function verifyLiveKitWebhook(rawBody: string, authorization: strin
 export async function removeLiveKitParticipant(roomName: string, identity: string): Promise<void> {
   const { apiHost, apiKey, apiSecret } = getConfig();
   const roomService = new RoomServiceClient(apiHost, apiKey, apiSecret);
-  await roomService.removeParticipant(roomName, identity, { revokeTokenTs: Math.floor(Date.now() / 1000) });
+  await roomService.removeParticipant(roomName, identity, { revokeTokenTs: BigInt(Math.floor(Date.now() / 1000)) });
 }
 
 export async function removeLiveKitParticipantsForUser(roomName: string, userId: string): Promise<number> {
@@ -210,7 +210,7 @@ export async function removeLiveKitParticipantsForUser(roomName: string, userId:
     .map(participant => participant.identity)
     .filter(identity => identity.startsWith(`credi-viewer-${userId}-`));
   const identities = [...new Set([guestIdentity, ...activeViewerIdentities])];
-  const revokedAt = Math.floor(Date.now() / 1000);
+  const revokedAt = BigInt(Math.floor(Date.now() / 1000));
   await Promise.all(identities.map(identity =>
     roomService.removeParticipant(roomName, identity, { revokeTokenTs: revokedAt }),
   ));
