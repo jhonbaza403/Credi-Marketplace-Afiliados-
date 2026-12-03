@@ -59,7 +59,7 @@ export async function createLiveKitAccessToken(input: {
   const accessToken = new AccessToken(apiKey, apiSecret, {
     identity: input.identity,
     name: input.displayName,
-    ttl: input.ttl ?? "2h",
+    ttl: input.ttl ?? "10m",
   });
 
   accessToken.addGrant({
@@ -154,15 +154,26 @@ export async function createOrFindObsWhipIngress(
 export async function endLiveKitSession(input: {
   roomName: string;
   ingressId?: string | null;
+  hostIdentity?: string | null;
 }): Promise<void> {
   const { apiHost, apiKey, apiSecret } = getConfig();
   const roomService = new RoomServiceClient(apiHost, apiKey, apiSecret);
   const ingressClient = new IngressClient(apiHost, apiKey, apiSecret);
 
-  // DeleteRoom forcibly disconnects every participant, including viewers.
-  // A scheduled room may not have been created by LiveKit yet.
+  // Revoke active participant tokens before deleting the room. Short-lived
+  // 10-minute grants bound the lifetime of any already-issued, unused token.
   const activeRooms = await roomService.listRooms([input.roomName]);
   if (activeRooms.some((room) => room.name === input.roomName)) {
+    const participants = await roomService.listParticipants(input.roomName);
+    const revokeAt = Math.floor(Date.now() / 1000);
+    for (const participant of participants) {
+      await roomService.removeParticipant(input.roomName, participant.identity, revokeAt);
+    }
+    // Also revoke the known publisher identity when it is not in the snapshot;
+    // LiveKit Cloud accepts RemoveParticipant for a participant who has left.
+    if (input.hostIdentity && !participants.some((item) => item.identity === input.hostIdentity)) {
+      await roomService.removeParticipant(input.roomName, input.hostIdentity, revokeAt).catch(() => undefined);
+    }
     await roomService.deleteRoom(input.roomName);
   }
 
