@@ -130,8 +130,12 @@ export async function PATCH(request:Request) {
       const metadata=(existing.metadata&&typeof existing.metadata==='object'?existing.metadata:{}) as Record<string,unknown>
       const roomName=typeof metadata.livekit_room_name==='string'?metadata.livekit_room_name:`credi-live-${p.roomId}`
       const ingressId=typeof metadata.livekit_ingress_id==='string'?metadata.livekit_ingress_id:null
+      const hostIdentity=typeof metadata.livekit_host_identity==='string'?metadata.livekit_host_identity:null
+      const transportWasProvisioned=Boolean(ingressId||hostIdentity)
       try{
-        await endLiveKitSession({roomName,ingressId})
+        // A room created in Credi but never issued a LiveKit token/Ingress has
+        // no provider resources to tear down; it must remain cancellable.
+        if(transportWasProvisioned) await endLiveKitSession({roomName,ingressId,hostIdentity})
       }catch(error){
         console.error('[live:'+p.roomId+'] LiveKit teardown failed',error)
         return errorResponse('No fue posible cerrar completamente el transporte LiveKit. El estado de Credi no se marcó como finalizado.',502,'LIVEKIT_END_FAILED')
@@ -148,7 +152,7 @@ export async function PATCH(request:Request) {
     updates.ended_at=new Date().toISOString()
   }
 
-  const {data:room,error}=await supabase.from('chat_live_rooms').update(updates).eq('id',p.roomId).eq('host_user_id',user.id)
+  const {data:room,error}=await supabase.from('chat_live_rooms').update(updates).eq('id',p.roomId).eq('host_user_id',user.id).eq('status',existing.status)
     .select('id,host_user_id,title,status,viewer_count,started_at,ended_at,description,cover_media,scheduled_at,replay_url,playback_url,stream_provider,viewer_peak,likes_count,shares_count,settings,created_at').single()
   if(error||!room) return errorResponse('No fue posible actualizar la sesión LIVE.',500,'LIVE_UPDATE_FAILED')
   return NextResponse.json({success:true,room},{headers:{'Cache-Control':'no-store'}})
