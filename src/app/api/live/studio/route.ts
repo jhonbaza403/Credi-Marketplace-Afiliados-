@@ -177,9 +177,15 @@ export async function POST(request: Request) {
       }
       case "poll.vote": {
         if (room.status !== "live") throw new Error("POLL_ROOM_NOT_LIVE");
-        const { data, error: insertError } = await supabase.from("chat_live_poll_votes").insert({ poll_id: input.pollId, option_id: input.optionId, user_id: user.id }).select("id,poll_id,option_id,created_at").single();
-        if (insertError) throw new Error("POLL_VOTE_FAILED");
-        result = data; break;
+        // The SECURITY DEFINER RPC serializes votes per poll and enforces
+        // poll status, option ownership, and single/multiple-choice semantics.
+        const { error: voteError } = await supabase.rpc("cast_live_poll_vote", {
+          p_poll_id: input.pollId,
+          p_option_id: input.optionId,
+        });
+        if (voteError) throw new Error("POLL_VOTE_FAILED");
+        result = { pollId: input.pollId, optionId: input.optionId, accepted: true };
+        break;
       }
       case "question.ask": {
         if (room.status !== "live") throw new Error("QNA_ROOM_NOT_LIVE");
