@@ -1,10 +1,14 @@
 import LivePage from "../page";
 
 /**
- * Canonical creator workspace route.
- * Reuses the existing authenticated LIVE workspace, room lifecycle,
- * LiveKit publisher, OBS WHIP ingress, chat and product controls.
+ * Dedicated creator workspace URL.
+ * The underlying page owns the authenticated room lifecycle, LiveKit publisher,
+ * OBS WHIP ingress, Credi chat and product controls.
  */
 export default function LiveStudioPage() {
-  return <LivePage />;
+  return (
+    <div aria-label="Credi LIVE Studio" data-testid="credi-live-studio">
+      <LivePage />
+    </div>
+  );
 }
