@@ -80,12 +80,24 @@ export async function GET(request: Request) {
         return { ...recording, signed_playback_url: null };
       }
     }));
+    const pollIds = polls.map((poll: { id: string }) => poll.id);
+    const [{ data: pollOptions, error: pollOptionsError }, { data: pollVotes, error: pollVotesError }] = pollIds.length
+      ? await Promise.all([
+          supabase.from("chat_live_poll_options").select("*").in("poll_id", pollIds).order("position"),
+          supabase.from("chat_live_poll_votes").select("poll_id,option_id").in("poll_id", pollIds),
+        ])
+      : [{ data: [], error: null }, { data: [], error: null }];
+    if (pollOptionsError || pollVotesError) return fail("No fue posible cargar los resultados de encuestas.", 503, "POLL_RESULTS_UNAVAILABLE");
+    const pollResults = (pollOptions ?? []).map((option: { id: string; poll_id: string; label: string; position: number }) => ({
+      ...option,
+      votes: (pollVotes ?? []).filter((vote: { option_id: string }) => vote.option_id === option.id).length,
+    }));
     const sceneIds = scenes.map((scene: { id: string }) => scene.id);
     const { data: sources, error: sourceError } = sceneIds.length
       ? await supabase.from("chat_live_scene_sources").select("*").in("scene_id", sceneIds).order("position")
       : { data: [], error: null };
     if (sourceError) return fail("No fue posible cargar las fuentes de producción.", 503, "SCENE_SOURCES_UNAVAILABLE");
-    return NextResponse.json({ success: true, room, invites, guests, polls, questions, scenes, sources: sources ?? [], recordings, metrics, moderation }, { headers: { "Cache-Control": "private, no-store" } });
+    return NextResponse.json({ success: true, room, invites, guests, polls, pollResults, questions, scenes, sources: sources ?? [], recordings, metrics, moderation }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     const code = error instanceof Error ? error.message : "STUDIO_LOAD_FAILED";
     return fail(code === "LIVE_ROOM_FORBIDDEN" ? "No tienes acceso de anfitrión a esta sala." : "No fue posible cargar Credi LIVE Studio.", code === "LIVE_ROOM_FORBIDDEN" ? 403 : 500, code);
