@@ -5,6 +5,8 @@ import { isSameOrigin } from "@/lib/security/csrf";
 import { requireApiAccountAccess } from "@/lib/auth/api-account-access";
 import { distributedRateLimit } from "@/lib/security/rate-limit";
 import { getRequestIp } from "@/lib/security/auth";
+import { startLiveKitRoomRecording, stopLiveKitRecording } from "@/lib/livekit/server";
+import { createPrivateR2PlaybackUrl } from "@/lib/livekit/r2";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,6 +28,8 @@ const actionSchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("scene.source.add"), roomId: z.string().uuid(), sceneId: z.string().uuid(), sourceType: z.enum(["camera","screen","image","video","browser","text","guest"]), label: z.string().trim().min(1).max(120), config: z.record(z.string(), z.unknown()).default({}) }),
   z.object({ action: z.literal("moderation.audit"), roomId: z.string().uuid(), targetUserId: z.string().uuid().optional(), actionType: z.enum(["timeout","ban","unban","delete_message","approve_question","hide_question","remove_guest","admit_guest","block_keyword","unblock_keyword"]), reason: z.string().max(1000).optional(), durationSeconds: z.number().int().min(1).max(604800).optional(), metadata: z.record(z.string(), z.unknown()).default({}) }),
   z.object({ action: z.literal("metric.track"), roomId: z.string().uuid(), eventType: z.enum(["viewer_joined","viewer_left","reaction","message","product_click","question","poll_vote","guest_joined","stream_started","stream_ended"]), eventKey: z.string().max(200).optional(), value: z.number().finite().optional(), metadata: z.record(z.string(), z.unknown()).default({}) }),
+  z.object({ action: z.literal("recording.start"), roomId: z.string().uuid() }),
+  z.object({ action: z.literal("recording.stop"), roomId: z.string().uuid(), egressId: z.string().min(4).max(160) }),
 ]);
 
 const fail = (error: string, status: number, code: string) =>
@@ -39,7 +43,7 @@ async function auth(request: Request) {
 }
 
 async function ownedRoom(supabase: Awaited<ReturnType<typeof createClient>>, roomId: string, userId: string) {
-  const { data, error } = await supabase.from("chat_live_rooms").select("id,host_user_id,status,viewer_count,viewer_peak,started_at,ended_at,title").eq("id", roomId).eq("host_user_id", userId).maybeSingle();
+  const { data, error } = await supabase.from("chat_live_rooms").select("id,host_user_id,status,viewer_count,viewer_peak,started_at,ended_at,title,metadata,stream_provider").eq("id", roomId).eq("host_user_id", userId).maybeSingle();
   if (error) throw new Error("LIVE_ROOM_LOOKUP_FAILED");
   if (!data) throw new Error("LIVE_ROOM_FORBIDDEN");
   return data;
@@ -67,7 +71,15 @@ export async function GET(request: Request) {
     const results = await Promise.all(queries);
     const failed = results.find(result => result.error);
     if (failed?.error) return fail("No fue posible cargar los módulos LIVE. Comprueba que la migración de Studio esté aplicada en el entorno de desarrollo.", 503, "STUDIO_SCHEMA_UNAVAILABLE");
-    const [invites, guests, polls, questions, scenes, recordings, metrics, moderation] = results.map(result => result.data ?? []);
+    const [invites, guests, polls, questions, scenes, rawRecordings, metrics, moderation] = results.map(result => result.data ?? []);
+    const recordings = await Promise.all(rawRecordings.map(async (recording: Record<string, unknown>) => {
+      if (recording.status !== "ready" || typeof recording.storage_path !== "string") return recording;
+      try {
+        return { ...recording, signed_playback_url: await createPrivateR2PlaybackUrl(recording.storage_path) };
+      } catch {
+        return { ...recording, signed_playback_url: null };
+      }
+    }));
     const sceneIds = scenes.map((scene: { id: string }) => scene.id);
     const { data: sources, error: sourceError } = sceneIds.length
       ? await supabase.from("chat_live_scene_sources").select("*").in("scene_id", sceneIds).order("position")
@@ -201,6 +213,32 @@ export async function POST(request: Request) {
       case "metric.track": {
         const { data, error: insertError } = await supabase.from("chat_live_metric_events").insert({ room_id: input.roomId, event_type: input.eventType, actor_id: user.id, event_key: input.eventKey ?? null, value: input.value ?? null, metadata: input.metadata }).select("*").single();
         if (insertError) throw new Error("METRIC_EVENT_CREATE_FAILED");
+        result = data; break;
+      }
+      case "recording.start": {
+        if (room.status !== "live" || room.stream_provider !== "livekit") throw new Error("RECORDING_REQUIRES_LIVE_LIVEKIT_ROOM");
+        const info = await startLiveKitRoomRecording("credi-live-" + input.roomId, input.roomId);
+        const { data, error: insertError } = await supabase.from("chat_live_recordings").insert({
+          room_id: input.roomId,
+          egress_id: info.egressId,
+          status: "starting",
+          storage_bucket: process.env.CLOUDFLARE_R2_BUCKET ?? null,
+          started_at: new Date().toISOString(),
+          metadata: { egress_status: info.status, source: "livekit-room-composite" },
+        }).select("*").single();
+        if (insertError) {
+          await stopLiveKitRecording(info.egressId).catch(() => undefined);
+          throw new Error("RECORDING_PERSISTENCE_FAILED");
+        }
+        result = data; break;
+      }
+      case "recording.stop": {
+        const { data: existing, error: readError } = await supabase.from("chat_live_recordings").select("id,status").eq("room_id", input.roomId).eq("egress_id", input.egressId).maybeSingle();
+        if (readError || !existing) throw new Error("RECORDING_NOT_FOUND");
+        if (existing.status === "ready" || existing.status === "failed" || existing.status === "deleted") throw new Error("RECORDING_NOT_ACTIVE");
+        const info = await stopLiveKitRecording(input.egressId);
+        const { data, error: updateError } = await supabase.from("chat_live_recordings").update({ status: "processing", metadata: { egress_status: info.status, stop_requested_at: new Date().toISOString() } }).eq("id", existing.id).select("*").single();
+        if (updateError) throw new Error("RECORDING_STOP_PERSISTENCE_FAILED");
         result = data; break;
       }
     }
