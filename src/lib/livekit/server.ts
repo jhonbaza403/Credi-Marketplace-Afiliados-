@@ -160,20 +160,24 @@ export async function endLiveKitSession(input: {
   const roomService = new RoomServiceClient(apiHost, apiKey, apiSecret);
   const ingressClient = new IngressClient(apiHost, apiKey, apiSecret);
 
-  // Revoke active participant tokens before deleting the room. Short-lived
-  // 10-minute grants bound the lifetime of any already-issued, unused token.
+  // Revoke known publisher credentials and every active participant before
+  // deleting the room. LiveKit Cloud accepts revokeTokenTs for disconnected identities.
+  const revokeAt = Math.floor(Date.now() / 1000);
   const activeRooms = await roomService.listRooms([input.roomName]);
   if (activeRooms.some((room) => room.name === input.roomName)) {
     const participants = await roomService.listParticipants(input.roomName);
-    const revokeAt = Math.floor(Date.now() / 1000);
     for (const participant of participants) {
-      await roomService.removeParticipant(input.roomName, participant.identity, revokeAt);
+      await roomService.removeParticipant(input.roomName, participant.identity, { revokeTokenTs: revokeAt });
     }
-    // Also revoke the known publisher identity when it is not in the snapshot;
-    // LiveKit Cloud accepts RemoveParticipant for a participant who has left.
     if (input.hostIdentity && !participants.some((item) => item.identity === input.hostIdentity)) {
-      await roomService.removeParticipant(input.roomName, input.hostIdentity, revokeAt).catch(() => undefined);
+      await roomService.removeParticipant(input.roomName, input.hostIdentity, { revokeTokenTs: revokeAt });
     }
+    await roomService.deleteRoom(input.roomName);
+  } else if (input.hostIdentity) {
+    // A publisher token can exist before the first participant creates a room.
+    // Create an empty room briefly so LiveKit Cloud can apply the revocation cutoff.
+    await roomService.createRoom({ name: input.roomName });
+    await roomService.removeParticipant(input.roomName, input.hostIdentity, { revokeTokenTs: revokeAt });
     await roomService.deleteRoom(input.roomName);
   }
 
