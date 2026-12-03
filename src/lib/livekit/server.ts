@@ -189,3 +189,10 @@ export async function verifyLiveKitWebhook(rawBody: string, authorization: strin
   const receiver = new WebhookReceiver(apiKey, apiSecret);
   return receiver.receive(rawBody, authorization);
 }
+
+
+export async function removeLiveKitParticipant(roomName: string, identity: string): Promise<void> {
+  const { apiHost, apiKey, apiSecret } = getConfig();
+  const roomService = new RoomServiceClient(apiHost, apiKey, apiSecret);
+  await roomService.removeParticipant(roomName, identity);
+}
