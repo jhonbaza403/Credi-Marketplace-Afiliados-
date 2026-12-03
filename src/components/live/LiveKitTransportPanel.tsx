@@ -9,6 +9,9 @@ type WhipCredentials = { url: string; streamKey: string; ingressId: string }
 export function LiveKitTransportPanel({ roomId }: { roomId: string }) {
   const [busy, setBusy] = useState(false)
   const [publishing, setPublishing] = useState(false)
+  const [cameraEnabled, setCameraEnabled] = useState(true)
+  const [microphoneEnabled, setMicrophoneEnabled] = useState(true)
+  const [screenSharing, setScreenSharing] = useState(false)
   const [publisherStatus, setPublisherStatus] = useState('Sin conexión')
   const [publisherQuality, setPublisherQuality] = useState('Sin medir')
   const [message, setMessage] = useState('')
@@ -103,6 +106,9 @@ export function LiveKitTransportPanel({ roomId }: { roomId: string }) {
       }
 
       setPublishing(true)
+      setCameraEnabled(true)
+      setMicrophoneEnabled(true)
+      setScreenSharing(false)
       setPublisherStatus(nextMode === 'mobile' ? 'Móvil WebRTC · publicando' : 'PC WebRTC · publicando')
       setMessage('Señal publicada directamente en LiveKit Edge. El SDK gestiona la recuperación ICE y la adaptación de capas.')
     } catch (error) {
@@ -115,6 +121,9 @@ export function LiveKitTransportPanel({ roomId }: { roomId: string }) {
       }
       tracksRef.current = []
       setPublishing(false)
+      setCameraEnabled(false)
+      setMicrophoneEnabled(false)
+      setScreenSharing(false)
       setPublisherStatus('No conectado')
       setMessage(error instanceof Error ? error.message : 'No fue posible iniciar WebRTC.')
     } finally {
@@ -134,9 +143,54 @@ export function LiveKitTransportPanel({ roomId }: { roomId: string }) {
       }
       tracksRef.current = []
       setPublishing(false)
+      setCameraEnabled(false)
+      setMicrophoneEnabled(false)
+      setScreenSharing(false)
       setPublisherStatus('Desconectado')
       setPublisherQuality('Sin medir')
       setMessage('Publicador desconectado. La sesión LIVE finalizará cuando el host cierre la sala.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function toggleCamera() {
+    const room = roomRef.current
+    if (!room || !publishing || busy) return
+    setBusy(true)
+    try {
+      await room.localParticipant.setCameraEnabled(!cameraEnabled)
+      setCameraEnabled((value) => !value)
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'No fue posible cambiar la cámara.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function toggleMicrophone() {
+    const room = roomRef.current
+    if (!room || !publishing || busy) return
+    setBusy(true)
+    try {
+      await room.localParticipant.setMicrophoneEnabled(!microphoneEnabled)
+      setMicrophoneEnabled((value) => !value)
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'No fue posible cambiar el micrófono.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function toggleScreenShare() {
+    const room = roomRef.current
+    if (!room || !publishing || busy) return
+    setBusy(true)
+    try {
+      await room.localParticipant.setScreenShareEnabled(!screenSharing)
+      setScreenSharing((value) => !value)
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'No fue posible compartir la pantalla.')
     } finally {
       setBusy(false)
     }
@@ -207,6 +261,11 @@ export function LiveKitTransportPanel({ roomId }: { roomId: string }) {
       <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
         <span className="rounded-lg bg-[var(--surface-secondary)] px-3 py-2 font-bold">Estado: {publisherStatus}</span>
         <span className="rounded-lg bg-[var(--surface-secondary)] px-3 py-2 font-bold">Calidad de red: {publisherQuality}</span>
+        {publishing && <>
+          <button type="button" disabled={busy} aria-pressed={microphoneEnabled} onClick={() => void toggleMicrophone()} className="rounded-lg border border-[var(--border)] px-3 py-2 font-bold disabled:opacity-50">{microphoneEnabled ? 'Silenciar micrófono' : 'Activar micrófono'}</button>
+          <button type="button" disabled={busy} aria-pressed={cameraEnabled} onClick={() => void toggleCamera()} className="rounded-lg border border-[var(--border)] px-3 py-2 font-bold disabled:opacity-50">{cameraEnabled ? 'Apagar cámara' : 'Activar cámara'}</button>
+          <button type="button" disabled={busy} aria-pressed={screenSharing} onClick={() => void toggleScreenShare()} className="rounded-lg border border-[var(--border)] px-3 py-2 font-bold disabled:opacity-50">{screenSharing ? 'Dejar de compartir' : 'Compartir pantalla'}</button>
+        </>}
         {publishing && <button type="button" disabled={busy} onClick={() => void stopPublisher()} className="rounded-lg bg-rose-600 px-3 py-2 font-black text-white disabled:opacity-50">Detener publicador</button>}
       </div>
 
