@@ -345,6 +345,7 @@ export async function POST(request: Request) {
         result = data; break;
       }
       case "recording.start": {
+        if (process.env.CREDI_LIVE_R2_RECORDING_ENABLED !== "true") throw new Error("LIVE_RECORDING_DISABLED_UNTIL_R2_SETUP");
         if (room.status !== "live" || room.stream_provider !== "livekit") throw new Error("RECORDING_REQUIRES_LIVE_LIVEKIT_ROOM");
         const info = await startLiveKitRoomRecording("credi-live-" + input.roomId, input.roomId);
         const { data, error: insertError } = await supabase.from("chat_live_recordings").insert({
