@@ -58,6 +58,17 @@ export async function GET(request: Request) {
     if (!access.ok) return fail("La cuenta no cumple los requisitos de seguridad.", access.status, access.code);
     const roomId = new URL(request.url).searchParams.get("roomId");
     if (!roomId || !z.string().uuid().safeParse(roomId).success) return fail("roomId no válido.", 400, "INVALID_ROOM");
+    if (new URL(request.url).searchParams.get("guest") === "1") {
+      const { data: guest, error: guestError } = await supabase
+        .from("chat_live_guests")
+        .select("id,room_id,stage_status,admitted_at,joined_stage_at")
+        .eq("room_id", roomId)
+        .eq("user_id", user.id)
+        .maybeSingle();
+      if (guestError) return fail("No fue posible consultar tu estado de invitado.", 503, "LIVE_GUEST_STATUS_UNAVAILABLE");
+      if (!guest) return fail("No tienes una invitación aceptada para esta sala.", 404, "LIVE_GUEST_NOT_FOUND");
+      return NextResponse.json({ success: true, guest }, { headers: { "Cache-Control": "private, no-store" } });
+    }
     if (new URL(request.url).searchParams.get("audience") === "1") {
       const { data: audienceRoom, error: audienceRoomError } = await supabase
         .from("chat_live_rooms")
