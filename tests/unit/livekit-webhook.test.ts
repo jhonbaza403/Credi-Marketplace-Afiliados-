@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({
   createAdminClient: vi.fn(),
   verifyLiveKitWebhook: vi.fn(),
   getLiveKitViewerStats: vi.fn(),
-  updatePayloads: [] as Array<Record<string, unknown>>,
+  updatePayloads: [] as Array<Record<string, unknown>>,\n  insertPayloads: [] as Array<Record<string, unknown>>,
   updateMatched: true,
 }));
 
@@ -62,7 +62,7 @@ function configureRoom(overrides: Record<string, unknown> = {}) {
   }));
   const table = {
     ...query,
-    insert: vi.fn(async () => ({ error: null })),
+    insert: vi.fn(async (payload: Record<string, unknown>) => { mocks.insertPayloads.push(payload); return { error: null }; }),
     upsert: vi.fn(async () => ({ error: null })),
     update: vi.fn((payload: Record<string, unknown>) => {
       mocks.updatePayloads.push(payload);
@@ -95,7 +95,7 @@ function event(overrides: Record<string, unknown> = {}) {
 describe("LiveKit webhook endpoint", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.updatePayloads.length = 0;
+    mocks.updatePayloads.length = 0;\n    mocks.insertPayloads.length = 0;
     mocks.updateMatched = true;
     mocks.getLiveKitViewerStats.mockResolvedValue({ concurrentViewers: 0, participants: 1 });
   });
