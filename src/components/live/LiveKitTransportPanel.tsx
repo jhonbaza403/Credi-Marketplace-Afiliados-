@@ -5,8 +5,10 @@ import { ConnectionQuality, createLocalTracks, Room, RoomEvent, Track, VideoPres
 
 type PublisherMode = 'mobile' | 'desktop'
 type WhipCredentials = { url: string; streamKey: string; ingressId: string }
+type SceneSource = { id: string; source_type: 'camera' | 'screen' | 'image' | 'video' | 'browser' | 'text' | 'guest'; label: string; enabled: boolean; config: Record<string, unknown> }
+type CompositorSource = { source: SceneSource; element: HTMLImageElement | HTMLVideoElement | null }
 
-export function LiveKitTransportPanel({ roomId }: { roomId: string }) {
+export function LiveKitTransportPanel({ roomId, sources = [] }: { roomId: string; sources?: SceneSource[] }) {
   const [busy, setBusy] = useState(false)
   const [publishing, setPublishing] = useState(false)
   const [cameraEnabled, setCameraEnabled] = useState(true)
@@ -26,6 +28,36 @@ export function LiveKitTransportPanel({ roomId }: { roomId: string }) {
   const compositeTrackRef = useRef<MediaStreamTrack | null>(null)
   const animationFrameRef = useRef<number | null>(null)
   const guestVideosRef = useRef<Map<string, HTMLVideoElement>>(new Map())
+  const sourceElementsRef = useRef<CompositorSource[]>([])
+
+  useEffect(() => {
+    sourceElementsRef.current.forEach(item => { if (item.element instanceof HTMLVideoElement) item.element.pause() })
+    sourceElementsRef.current = sources.filter(source => source.enabled).map(source => {
+      const rawUrl = typeof source.config?.url === 'string' ? source.config.url : ''
+      let safeUrl = ''
+      try { const parsed = new URL(rawUrl); if (parsed.protocol === 'https:') safeUrl = parsed.toString() } catch { /* invalid URL */ }
+      if (!safeUrl || !['image', 'video'].includes(source.source_type)) return { source, element: null }
+      if (source.source_type === 'image') {
+        const image = new Image()
+        image.crossOrigin = 'anonymous'
+        image.src = safeUrl
+        return { source, element: image }
+      }
+      const video = document.createElement('video')
+      video.crossOrigin = 'anonymous'
+      video.autoplay = true
+      video.loop = true
+      video.muted = true
+      video.playsInline = true
+      video.src = safeUrl
+      void video.play().catch(() => undefined)
+      return { source, element: video }
+    })
+    return () => {
+      sourceElementsRef.current.forEach(item => { if (item.element instanceof HTMLVideoElement) { item.element.pause(); item.element.removeAttribute('src'); item.element.load() } })
+      sourceElementsRef.current = []
+    }
+  }, [sources])
 
   useEffect(() => {
     return () => {
@@ -150,6 +182,36 @@ export function LiveKitTransportPanel({ roomId }: { roomId: string }) {
             context.fillStyle = '#fff'
             context.fillRect(x - 3, y - 3, tileWidth + 6, 162)
             context.drawImage(video, x, y, tileWidth, 156)
+          })
+          const mediaSources = sourceElementsRef.current.filter(item => {
+            const element = item.element
+            if (!element) return false
+            return element instanceof HTMLVideoElement
+              ? element.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA
+              : element.complete && element.naturalWidth > 0
+          })
+          mediaSources.slice(0, 3).forEach((item, index) => {
+            const x = 24 + index * 230
+            const y = hasScreen ? 220 : 24
+            const element = item.element!
+            context.fillStyle = '#fff'
+            context.fillRect(x - 3, y - 3, 214, 142)
+            context.drawImage(element, x, y, 208, 136)
+            context.fillStyle = 'rgba(0,0,0,.72)'
+            context.fillRect(x, y + 110, 208, 26)
+            context.fillStyle = '#fff'
+            context.font = 'bold 14px sans-serif'
+            context.fillText(item.source.label.slice(0, 26), x + 8, y + 128)
+          })
+          sourceElementsRef.current.filter(item => item.source.source_type === 'text').slice(0, 2).forEach((item, index) => {
+            const text = typeof item.source.config?.text === 'string' ? item.source.config.text : item.source.label
+            const y = hasScreen ? 420 + index * 44 : 64 + index * 44
+            context.font = 'bold 28px sans-serif'
+            const width = Math.min(900, context.measureText(text).width + 32)
+            context.fillStyle = 'rgba(0,0,0,.72)'
+            context.fillRect(24, y, width, 40)
+            context.fillStyle = '#fff'
+            context.fillText(text.slice(0, 100), 40, y + 28)
           })
           animationFrameRef.current = requestAnimationFrame(draw)
         }
