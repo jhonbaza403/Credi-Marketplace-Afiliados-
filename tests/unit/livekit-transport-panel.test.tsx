@@ -11,6 +11,9 @@ const liveKit = vi.hoisted(() => ({
     localParticipant: {
       identity: "credi-host-test",
       publishTrack: vi.fn(),
+      setCameraEnabled: vi.fn().mockResolvedValue(undefined),
+      setMicrophoneEnabled: vi.fn().mockResolvedValue(undefined),
+      setScreenShareEnabled: vi.fn().mockResolvedValue(undefined),
     },
   },
 }));
@@ -92,4 +95,24 @@ describe("LiveKit transport connection-quality UI", () => {
     expect(screen.getByText(/Estado: Móvil WebRTC · publicando/)).toBeInTheDocument();
     expect(screen.getByText(/Calidad de red: Sin medir/)).toBeInTheDocument();
   });
+  it("exposes working camera, microphone and screen-share controls while publishing", async () => {
+    render(<LiveKitTransportPanel roomId="11111111-1111-4111-8111-111111111111" />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Probar cliente móvil web" }));
+    await waitFor(() => expect(screen.getByText(/Estado: Móvil WebRTC · publicando/)).toBeInTheDocument());
+
+    fireEvent.click(screen.getByRole("button", { name: "Silenciar micrófono" }));
+    await waitFor(() => expect(liveKit.room.localParticipant.setMicrophoneEnabled).toHaveBeenCalledWith(false));
+
+    fireEvent.click(screen.getByRole("button", { name: "Apagar cámara" }));
+    await waitFor(() => expect(liveKit.room.localParticipant.setCameraEnabled).toHaveBeenCalledWith(false));
+
+    fireEvent.click(screen.getByRole("button", { name: "Compartir pantalla" }));
+    await waitFor(() => expect(liveKit.room.localParticipant.setScreenShareEnabled).toHaveBeenCalledWith(true));
+
+    expect(screen.getByRole("button", { name: "Activar micrófono" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Activar cámara" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Dejar de compartir" })).toBeInTheDocument();
+  });
+
 });
