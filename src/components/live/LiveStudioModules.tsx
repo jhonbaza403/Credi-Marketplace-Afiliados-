@@ -3,7 +3,7 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 
 type AnyRow = Record<string, any>;
-type StudioData = { room: AnyRow; invites: AnyRow[]; guests: AnyRow[]; polls: AnyRow[]; questions: AnyRow[]; scenes: AnyRow[]; sources: AnyRow[]; recordings: AnyRow[]; metrics: AnyRow[]; moderation: AnyRow[] };
+type StudioData = { room: AnyRow; invites: AnyRow[]; guests: AnyRow[]; polls: AnyRow[]; pollResults: AnyRow[]; questions: AnyRow[]; scenes: AnyRow[]; sources: AnyRow[]; recordings: AnyRow[]; metrics: AnyRow[]; moderation: AnyRow[] };
 
 export function LiveStudioModules() {
   const [roomId, setRoomId] = useState("");
@@ -83,7 +83,7 @@ export function LiveStudioModules() {
           <textarea required value={pollOptions} onChange={e=>setPollOptions(e.target.value)} rows={3} placeholder="Una opción por línea" className="w-full rounded-xl border border-[var(--border)] bg-transparent px-3 py-2 text-sm"/>
           <button disabled={busy} className="rounded-xl bg-[var(--primary)] px-4 py-2 text-sm font-bold text-white">Crear encuesta</button>
         </form>
-        <div className="mt-4 space-y-2">{(data?.polls ?? []).map(poll=><div key={poll.id} className="flex items-center justify-between gap-2 rounded-xl bg-[var(--surface-secondary)] p-3 text-sm"><span>{poll.question} · {poll.status}</span>{poll.status==="draft"?<button onClick={()=>void act({action:"poll.publish",pollId:poll.id})} className="font-bold text-[var(--primary)]">Publicar</button>:poll.status==="open"?<button onClick={()=>void act({action:"poll.close",pollId:poll.id})} className="font-bold text-rose-600">Cerrar</button>:null}</div>)}</div>
+        <div className="mt-4 space-y-2">{(data?.polls ?? []).map(poll=><div key={poll.id} className="rounded-xl bg-[var(--surface-secondary)] p-3 text-sm"><div className="flex items-center justify-between gap-2"><span>{poll.question} · {poll.status}</span>{poll.status==="draft"?<button onClick={()=>void act({action:"poll.publish",pollId:poll.id})} className="font-bold text-[var(--primary)]">Publicar</button>:poll.status==="open"?<button onClick={()=>void act({action:"poll.close",pollId:poll.id})} className="font-bold text-rose-600">Cerrar</button>:null}</div><div className="mt-2 space-y-1">{(data?.pollResults ?? []).filter(option=>option.poll_id===poll.id).map(option=><div key={option.id} className="flex justify-between text-xs"><span>{option.label}</span><strong>{option.votes} votos</strong></div>)}</div></div>)}</div>
       </article>
 
       <article className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5">
@@ -113,8 +113,9 @@ export function LiveStudioModules() {
         <h3 className="text-lg font-black">LIVE Center · datos observados</h3>
         <div className="mt-3 grid grid-cols-2 gap-3"><div className="rounded-xl bg-[var(--surface-secondary)] p-4"><p className="text-xs text-[var(--muted)]">Espectadores actuales</p><p className="text-2xl font-black">{data?.room?.viewer_count ?? 0}</p></div><div className="rounded-xl bg-[var(--surface-secondary)] p-4"><p className="text-xs text-[var(--muted)]">Pico registrado</p><p className="text-2xl font-black">{data?.room?.viewer_peak ?? 0}</p></div></div>
         <p className="mt-3 text-xs text-[var(--muted)]">Son valores persistidos en la sala; no se presentan como telemetría de LiveKit en tiempo real hasta sincronizar participantes y snapshots por webhook/worker.</p>
-        <h4 className="mt-4 font-bold">Grabaciones registradas</h4>{(data?.recordings ?? []).map(rec=><div key={rec.id} className="mt-2 rounded-lg bg-[var(--surface-secondary)] p-3 text-xs">{rec.status} · {rec.egress_id ?? "Egress no asignado"}</div>)}
-        {!data?.recordings?.length&&<p className="mt-2 text-xs text-[var(--muted)]">No hay grabaciones. Egress no está habilitado en esta versión.</p>}
+        <div className="mt-4 flex flex-wrap gap-2"><button disabled={busy || data?.room?.status !== "live"} onClick={()=>void act({action:"recording.start"})} className="rounded-xl bg-[var(--primary)] px-3 py-2 text-xs font-bold text-white">Iniciar grabación Egress</button></div>
+        <h4 className="mt-4 font-bold">Grabaciones y replay privado</h4>{(data?.recordings ?? []).map(rec=><div key={rec.id} className="mt-2 rounded-lg bg-[var(--surface-secondary)] p-3 text-xs"><div className="flex flex-wrap items-center justify-between gap-2"><span>{rec.status} · {rec.egress_id ?? "Egress no asignado"}</span>{["starting","recording","processing"].includes(rec.status)&&<button onClick={()=>void act({action:"recording.stop",egressId:rec.egress_id})} className="font-bold text-rose-600">Detener</button>}</div>{rec.signed_playback_url&&<div className="mt-3 space-y-2"><video src={rec.signed_playback_url} controls playsInline className="w-full rounded-lg"/><a href={rec.signed_playback_url} target="_blank" rel="noreferrer" className="font-bold text-[var(--primary)]">Abrir replay seguro</a></div>}</div>)}
+        {!data?.recordings?.length&&<p className="mt-2 text-xs text-[var(--muted)]">Todavía no hay grabaciones registradas.</p>}
       </article>
     </div>
   </section>;
