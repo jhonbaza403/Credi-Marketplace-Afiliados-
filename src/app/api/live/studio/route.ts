@@ -302,6 +302,16 @@ export async function POST(request: Request) {
         if (input.targetUserId === user.id) throw new Error("MODERATION_CANNOT_TARGET_HOST");
         const action = input.actionType;
         if (action === "timeout" || action === "ban") {
+          const { data: currentRestriction, error: currentRestrictionError } = await supabase
+            .from("chat_live_moderation_restrictions")
+            .select("restriction_type")
+            .eq("room_id", input.roomId)
+            .eq("user_id", input.targetUserId!)
+            .maybeSingle();
+          if (currentRestrictionError) throw new Error("MODERATION_STATUS_UNAVAILABLE");
+          if (currentRestriction?.restriction_type === "ban" && action === "timeout") {
+            throw new Error("MODERATION_BAN_ALREADY_ACTIVE");
+          }
           const expiresAt = action === "timeout"
             ? new Date(Date.now() + (input.durationSeconds ?? 300) * 1000).toISOString()
             : null;
