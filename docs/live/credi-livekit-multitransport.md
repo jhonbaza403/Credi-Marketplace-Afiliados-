@@ -174,3 +174,25 @@ Variables privadas requeridas en Vercel Preview cuando se retome R2:
 Los webhooks firmados `egress_started`, `egress_updated` y `egress_ended` sincronizan el estado y el nombre del objeto en `chat_live_recordings`. Cuando Egress confirma un archivo, Studio genera una URL S3 SigV4 de corta duración para reproducir el objeto privado. No se marca un replay como listo si el webhook no informa un archivo.
 
 **Límites de esta entrega:** el archivo MP4 completo puede reproducirse con URL temporal; el editor de clips con recorte y exportación de segmentos independientes aún no está implementado. El acceso a los objetos requiere que el bucket R2 permanezca privado. Configura y prueba primero en Preview, no en Production.
+
+
+## Credi LIVE Studio · módulos persistentes
+
+- **Invitados:** enlaces de un solo uso, aceptación autenticada, sala de espera, admisión/revocación y publicación WebRTC con identidad de invitado. El webhook refleja la presencia real del invitado en el escenario.
+- **Encuestas:** creación, publicación, cierre y votos persistentes. El RPC transaccional valida sala, encuesta, opción y modalidad de voto.
+- **Preguntas y respuestas:** el público envía preguntas; el anfitrión aprueba, oculta y responde; el público ve solo preguntas aprobadas/respondidas.
+- **Moderación:** timeout y ban persistentes por sala, revocación de participantes activos, bloqueo de nuevas conexiones según la restricción, filtros de palabras, retirada de mensajes y auditoría.
+- **Escenas y fuentes:** creación/activación de escenas y alta, pausa/reanudación y eliminación de fuentes persistidas. La composición visual real de múltiples fuentes en una única salida WebRTC todavía requiere el mixer del cliente de producción.
+- **Métricas:** los eventos firmados de presencia LiveKit consultan participantes actuales, actualizan el contador/pico y guardan snapshots. No se considera certificado hasta observar eventos de una sala real.
+
+### Estado de base de datos
+
+Las migraciones Studio y hardening se aplicaron exclusivamente a Supabase Preview:
+- `20261203030943_credi_live_studio_modules`
+- `20261203031117_live_studio_advisor_hardening`
+
+Las tablas Studio tienen RLS; los helpers SECURITY DEFINER viven en `private`, mientras los wrappers públicos son SECURITY INVOKER. Production no se ha modificado.
+
+### R2 fuera de alcance temporal
+
+La grabación Egress y el replay privado permanecen desactivados. El servidor rechaza `recording.start` mientras `CREDI_LIVE_R2_RECORDING_ENABLED` no sea exactamente `true`; el valor de plantilla es `false`. No se inicia Egress ni se escribe en almacenamiento hasta que R2 se configure y se autorice.
