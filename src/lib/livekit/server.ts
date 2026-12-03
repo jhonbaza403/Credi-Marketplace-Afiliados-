@@ -1,6 +1,6 @@
 import "server-only";
 
-import { IngressClient, AccessToken, RoomServiceClient, WebhookReceiver } from "livekit-server-sdk";
+import { IngressClient, AccessToken, RoomServiceClient, WebhookReceiver, EgressClient, EncodedFileOutput, EncodedFileType, S3Upload } from "livekit-server-sdk";
 import { IngressInput } from "@livekit/protocol";
 
 type LiveKitConfig = {
@@ -195,4 +195,51 @@ export async function removeLiveKitParticipant(roomName: string, identity: strin
   const { apiHost, apiKey, apiSecret } = getConfig();
   const roomService = new RoomServiceClient(apiHost, apiKey, apiSecret);
   await roomService.removeParticipant(roomName, identity);
+}
+
+
+function getR2RecordingConfig() {
+  const accountId = process.env.CLOUDFLARE_R2_ACCOUNT_ID?.trim();
+  const accessKey = process.env.CLOUDFLARE_R2_ACCESS_KEY_ID?.trim();
+  const secret = process.env.CLOUDFLARE_R2_SECRET_ACCESS_KEY?.trim();
+  const bucket = process.env.CLOUDFLARE_R2_BUCKET?.trim();
+  const region = process.env.CLOUDFLARE_R2_REGION?.trim() || "auto";
+  if (!accountId || !accessKey || !secret || !bucket) {
+    throw new Error("LIVEKIT_EGRESS_STORAGE_NOT_CONFIGURED");
+  }
+  return {
+    accessKey,
+    secret,
+    bucket,
+    region,
+    endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
+  };
+}
+
+export async function startLiveKitRoomRecording(roomName: string, roomId: string) {
+  const { apiHost, apiKey, apiSecret } = getConfig();
+  const storage = getR2RecordingConfig();
+  const client = new EgressClient(apiHost, apiKey, apiSecret);
+  const file = new EncodedFileOutput({
+    filepath: `credi-live/${roomId}/${crypto.randomUUID()}.mp4`,
+    fileType: EncodedFileType.MP4,
+    output: {
+      case: "s3",
+      value: new S3Upload({
+        accessKey: storage.accessKey,
+        secret: storage.secret,
+        bucket: storage.bucket,
+        region: storage.region,
+        endpoint: storage.endpoint,
+        forcePathStyle: true,
+      }),
+    },
+  });
+  return client.startRoomCompositeEgress(roomName, { file });
+}
+
+export async function stopLiveKitRecording(egressId: string) {
+  const { apiHost, apiKey, apiSecret } = getConfig();
+  const client = new EgressClient(apiHost, apiKey, apiSecret);
+  return client.stopEgress(egressId);
 }
