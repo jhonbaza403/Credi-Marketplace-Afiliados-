@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 
 const schema = z.object({
   roomId: z.string().uuid(),
-  mode: z.enum(["mobile", "desktop", "viewer", "obs", "obs-rotate"]),
+  mode: z.enum(["mobile", "desktop", "viewer", "guest", "obs", "obs-rotate"]),
 });
 
 const responseError = (error: string, status: number, code: string) =>
@@ -64,12 +64,12 @@ export async function POST(request: Request) {
     .select("id,title,status,host_user_id,metadata,stream_provider")
     .eq("id", roomId);
 
-  const { data: room, error: roomError } = mode === "viewer"
+  const { data: room, error: roomError } = mode === "viewer" || mode === "guest"
     ? await roomQuery.maybeSingle()
     : await roomQuery.eq("host_user_id", auth.user.id).maybeSingle();
 
   if (roomError || !room) return responseError("Sala LIVE no encontrada o sin acceso.", 404, "LIVE_ROOM_NOT_FOUND");
-  if (mode === "viewer" && room.status !== "live") {
+  if ((mode === "viewer" || mode === "guest") && room.status !== "live") {
     return responseError("La transmisión todavía no está activa.", 409, "LIVE_SOURCE_NOT_ACTIVE");
   }
   if (mode !== "viewer" && ["ended", "cancelled"].includes(room.status)) {
@@ -120,6 +120,25 @@ export async function POST(request: Request) {
         },
         { status: mode === "obs-rotate" ? 200 : 201, headers: { "Cache-Control": "no-store" } },
       );
+    }
+
+    if (mode === "guest") {
+      const { data: guest, error: guestError } = await supabase.from("chat_live_guests")
+        .select("id,stage_status").eq("room_id", room.id).eq("user_id", auth.user.id)
+        .in("stage_status", ["admitted", "on_stage"]).maybeSingle();
+      if (guestError || !guest) return responseError("El anfitrión todavía no te ha admitido al escenario.", 403, "LIVE_GUEST_NOT_ADMITTED");
+      if (room.stream_provider !== "livekit" || metadata.livekit_room_name !== roomName) {
+        return responseError("El transporte LiveKit de esta sala no está preparado.", 409, "LIVEKIT_GUEST_UNAVAILABLE");
+      }
+      const token = await createLiveKitAccessToken({
+        roomName,
+        identity: `credi-guest-${auth.user.id}`,
+        displayName: "Credi LIVE Guest",
+        canPublish: true,
+        canSubscribe: true,
+        ttl: "10m",
+      });
+      return NextResponse.json({ success: true, mode, roomName, serverUrl: liveKitServerUrl(), token, tokenTtl: "10m" }, { headers: { "Cache-Control": "no-store" } });
     }
 
     if (mode === "viewer") {
