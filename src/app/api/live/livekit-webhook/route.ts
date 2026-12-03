@@ -119,6 +119,21 @@ export async function POST(request: Request) {
     nextMetadata.livekit_last_participant_event = "connection_aborted";
     nextMetadata.livekit_last_participant_event_at = receivedAt;
   }
+  if (participantIdentity?.startsWith("credi-guest-") && isParticipantPresenceEvent) {
+    const guestUserId = participantIdentity.slice("credi-guest-".length);
+    const joining = eventType === "participant_joined";
+    const { error: guestPresenceError } = await supabase.from("chat_live_guests")
+      .update(joining
+        ? { stage_status: "on_stage", joined_stage_at: receivedAt, left_at: null }
+        : { stage_status: "admitted", left_at: receivedAt })
+      .eq("room_id", room.id)
+      .eq("user_id", guestUserId)
+      .in("stage_status", ["admitted", "on_stage"]);
+    if (guestPresenceError) {
+      console.error("[credi-livekit-webhook] guest presence sync failed", { eventType, eventId, roomId: room.id });
+      return NextResponse.json({ success: false, error: "No fue posible sincronizar el estado del invitado." }, { status: 503 });
+    }
+  }
 
   if (eventType === "egress_started") nextMetadata.livekit_egress_state = "recording";
   else if (eventType === "egress_updated") nextMetadata.livekit_egress_state = "updating";
