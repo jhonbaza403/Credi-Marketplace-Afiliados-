@@ -7,6 +7,12 @@ import SocialPostActions from "@/features/social/components/SocialPostActions";
 
 type MediaItem = { type?: string; url?: string };
 type OperationContextRecord = Record<string, unknown>;
+type FeedPostStats = {
+  post_id: string;
+  like_count: number | string | null;
+  comment_count: number | string | null;
+  liked_by_me: boolean | null;
+};
 
 function commerceActions(context: unknown) {
   if (!context || typeof context !== "object") return null;
@@ -85,8 +91,11 @@ export default async function SocialPage() {
         p_post_ids: posts.map((post) => post.id),
       })
     : { data: [], error: null };
-  const postStatsById = new Map(
-    (postStatsResult.data ?? []).map((stat) => [stat.post_id, stat] as const),
+  const postStatsRows = Array.isArray(postStatsResult.data)
+    ? (postStatsResult.data as unknown as FeedPostStats[])
+    : [];
+  const postStatsById = new Map<string, FeedPostStats>(
+    postStatsRows.map((stat) => [stat.post_id, stat]),
   );
 
   return (
