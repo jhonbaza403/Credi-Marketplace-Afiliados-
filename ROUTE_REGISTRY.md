@@ -8,9 +8,9 @@ Este registro descubre páginas y Route Handlers de Next.js App Router. DISCOVER
 
 ## Resumen detectado
 
-- Páginas: **104**.
+- Páginas: **105**.
 - Route Handlers: **92**.
-- Entradas registradas: **196**.
+- Entradas registradas: **197**.
 - Posibles colisiones por ruta y tipo: **0** (requieren revisión; no se resuelven automáticamente).
 
 ## Estados permitidos
@@ -34,6 +34,7 @@ Este registro descubre páginas y Route Handlers de Next.js App Router. DISCOVER
 | /account | PAGE | IDENTITY / ACCOUNT | src/app/(public)/account/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | Route groups: (public) File presence only; runtime behavior and authorization are not certified. |
 | /account/verificacion | PAGE | IDENTITY / ACCOUNT | src/app/account/verificacion/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /admin | PAGE | PLATFORM ADMIN | src/app/admin/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
+| /admin/intelligence | PAGE | PLATFORM ADMIN | src/app/admin/intelligence/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /admin/compliance | PAGE | PLATFORM ADMIN | src/app/admin/compliance/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /admin/quality | PAGE | PLATFORM ADMIN | src/app/admin/quality/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /affiliate | PAGE | CREDI AFFILIATE | src/app/(public)/affiliate/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | Route groups: (public) File presence only; runtime behavior and authorization are not certified. |
