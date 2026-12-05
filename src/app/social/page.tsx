@@ -70,7 +70,16 @@ export const metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default async function SocialPage() {
+type SocialPageProps = {
+  searchParams: Promise<{ postId?: string | string[] }>;
+};
+
+export default async function SocialPage({ searchParams }: SocialPageProps) {
+  const query = await searchParams;
+  const requestedPostId = typeof query.postId === "string"
+    && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(query.postId)
+      ? query.postId
+      : null;
   const supabase = await getDatabaseServerClient();
   const now = new Date().toISOString();
 
@@ -85,10 +94,33 @@ export default async function SocialPage() {
   const reels = reelsResult.data ?? [];
   const posts = postsResult.data ?? [];
   const ads = adsResult.data ?? [];
-  const totalContent = stories.length + reels.length + posts.length;
-  const postStatsResult = posts.length
+  let feedPosts = [...posts];
+
+  // Shared links must resolve older approved posts even when they are outside
+  // the latest 20 items in the normal wall query.
+  if (requestedPostId && !feedPosts.some((post) => post.id === requestedPostId)) {
+    const { data: requestedPost, error: requestedPostError } = await supabase
+      .from("feed_posts")
+      .select("id,title,body,media,published_at,created_at,operation_context")
+      .eq("id", requestedPostId)
+      .eq("status", "published")
+      .eq("visibility", "public")
+      .eq("moderation_status", "approved")
+      .maybeSingle();
+
+    if (requestedPostError) {
+      console.error("[social] shared post lookup failed", {
+        code: requestedPostError.code,
+      });
+    } else if (requestedPost) {
+      feedPosts = [requestedPost, ...feedPosts];
+    }
+  }
+
+  const totalContent = stories.length + reels.length + feedPosts.length;
+  const postStatsResult = feedPosts.length
     ? await supabase.rpc("get_feed_post_stats", {
-        p_post_ids: posts.map((post) => post.id),
+        p_post_ids: feedPosts.map((post) => post.id),
       })
     : { data: [], error: null };
   if (postStatsResult.error) {
@@ -222,7 +254,7 @@ export default async function SocialPage() {
                   <div className="p-6"><span className="text-[11px] font-black uppercase tracking-[.14em] text-[var(--primary)]">Reel</span><h3 className="mt-2 text-xl font-black">{reel.title || "Reel de la comunidad"}</h3><p className="mt-2 text-sm leading-7 text-[var(--muted)]">{reel.body || "Contenido comercial de la comunidad Credi."}</p>{commerceActions(reel.operation_context) && <div className="mt-5 flex flex-wrap gap-2"><Link href={commerceActions(reel.operation_context)!.product} className="rounded-xl bg-[var(--primary)] px-4 py-2 text-xs font-black text-white">Ver producto</Link><Link href={commerceActions(reel.operation_context)!.chat} className="rounded-xl border border-[var(--border)] px-4 py-2 text-xs font-black">Contactar</Link><Link href={commerceActions(reel.operation_context)!.checkout} className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-xs font-black text-emerald-700">Comprar</Link></div>}</div>
                 </article>;
               })}
-              {posts.map((post) => {
+              {feedPosts.map((post) => {
                 const media = firstMedia(post.media);
                 return <article id={`post-${post.id}`} key={`post-${post.id}`} className="rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm">
                   <span className="text-[11px] font-black uppercase tracking-[.14em] text-[var(--primary)]">Publicación</span>
