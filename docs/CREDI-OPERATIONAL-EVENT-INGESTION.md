@@ -59,7 +59,7 @@ Agent telemetry uses `actorType: "agent"`, `agentId`, and `agentVersion`; CREDI 
 - HMAC comparison is constant-time and timestamps outside the 5-minute window are rejected.
 - Event IDs provide delivery idempotency. Producers should reuse the same event ID on retries.
 - The table has RLS enabled and no grants to `anon` or `authenticated`; only server-side service-role access is granted.
-- Keep attributes free of secrets, tokens, payment-card data and raw personal data.
+- Event attributes accept only flat scalar metadata (string/number/boolean/null), with key-level rejection for identifiers and sensitive content such as email, phone, password, token, card, address, prompt or message fields. Keep actor/tenant references pseudonymous; never send raw personal data.
 - The ledger is append-oriented by application convention. Retention, partitioning, per-domain quotas, replay protection with a nonce store, and per-producer signing keys are follow-up hardening tasks.
 - The migration must be reviewed, backed up and reconciled with the production/preview migration catalogs before any application. This PR does not execute it.
 
