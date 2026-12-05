@@ -63,6 +63,10 @@ Agent telemetry uses `actorType: "agent"`, `agentId`, and `agentVersion`; CREDI 
 - The ledger is append-oriented by application convention. Retention, partitioning, per-domain quotas, replay protection with a nonce store, and per-producer signing keys are follow-up hardening tasks.
 - The migration must be reviewed, backed up and reconciled with the production/preview migration catalogs before any application. This PR does not execute it.
 
+## CI and release gate
+
+This work is delivered as a stacked pull request over the repository inventory/control-center branch. The parent CI workflow is configured to validate pull requests targeting that integration branch as well as `main`; the Vercel Preview Gate remains an independent provider deployment check.
+
 ## Next increments
 
 1. Read-only admin query endpoints and live operational metrics.
