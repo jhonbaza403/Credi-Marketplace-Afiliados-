@@ -5,6 +5,7 @@ Esta carpeta contiene los documentos de arquitectura, operación, auditorías y 
 ## Inventarios y control de avance
 
 - [Inventario integral del repositorio](REPOSITORY-INVENTORY-2026-12-05.md): estructura completa, rutas, datos, pruebas, automatización, ramas y brechas detectadas.
+- [Registro de madurez de módulos](MODULE-READINESS-REGISTER-2026-12-05.md): estado y gates E2E de Social, Market, Affiliate, B2B, Chat, LIVE, Pay, Wallet, Trust, Logistics e Intelligence.
 - [Registro canónico de rutas](../ROUTE_REGISTRY.md): páginas y Route Handlers descubiertos desde src/app; los estados se mantienen sin certificar hasta enlazar evidencia.
 - [Plan de ejecución CREDI 100M](CREDI-100M-EXECUTION-PLAN.md): alcance, arquitectura, fases, modelo de capacidad y gates.
 - [Auditoría de CREDI Social](CREDI_SOCIAL_AUDIT_2026.md): composición, publicación, historias, reels y verificación pendiente.
