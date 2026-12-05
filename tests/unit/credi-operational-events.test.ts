@@ -8,6 +8,7 @@ import {
 
 const validEvent = {
   eventId: "9f1c5f6a-4b9e-4e42-8c43-65db84b68f7c",
+  operationRef: "d3ca3e1a-8f81-4c69-a59c-e621572cc201",
   eventType: "payments.payment_authorized",
   schemaVersion: "1.0.0",
   domain: "payments",
@@ -41,13 +42,23 @@ describe("CREDI operational event contract", () => {
     expect(operationalEventSchema.safeParse({ ...validEvent, attributes: { details: { raw: "payload" } } }).success).toBe(false);
   });
 
-  it("maps the envelope to the append-only ledger column names", () => {
+  it("requires operation references to be UUIDs when supplied", () => {
+    expect(operationalEventSchema.safeParse({ ...validEvent, operationRef: "not-a-uuid" }).success).toBe(false);
+  });
+
+  it("maps the envelope to the existing CREDI operation timeline columns", () => {
     const parsed = operationalEventSchema.parse(validEvent);
     const row = toOperationalEventRow(parsed);
 
     expect(row.event_id).toBe(validEvent.eventId);
+    expect(row.operation_id).toBe(validEvent.operationRef);
+    expect(row.event_type).toBe("payments.payment_authorized");
+    expect(row.source).toBe("checkout-api");
+    expect(row.status).toBe("success");
+    expect(row.severity).toBe("normal");
     expect(row.domain).toBe("payments");
     expect(row.actor_ref).toBeNull();
-    expect(row.attributes).toEqual({ currency: "EUR" });
+    expect(row.metadata).toEqual({ currency: "EUR" });
+    expect(row.data_classification).toBe("internal");
   });
 });
