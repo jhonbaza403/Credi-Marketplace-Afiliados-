@@ -57,6 +57,7 @@ function parseSqlEntities(file, source) {
 
 const files = [...walk(path.join(ROOT,"src")), ...walk(path.join(ROOT,"tests")), ...walk(path.join(ROOT,"sdk"))]
   .map(rel).sort();
+const sqlFiles = walk(path.join(ROOT,"supabase")).filter(file=>file.endsWith(".sql")).map(rel).sort();
 const absoluteFiles = new Set(files.map(file=>path.resolve(ROOT,file)));
 const tsconfigPath = path.join(ROOT,"tsconfig.json");
 let compilerOptions = { allowJs:true, jsx:ts.JsxEmit.Preserve, moduleResolution:ts.ModuleResolutionKind.Bundler };
@@ -159,7 +160,7 @@ const report = {
   repository:process.env.GITHUB_REPOSITORY || "local-checkout",
   commit:process.env.GITHUB_SHA || "local-unpinned",
   mode:"READ_ONLY_STATIC_AST_AND_SQL_DISCOVERY",
-  totals:{sourceFiles:files.length,nodes:nodes.size,edges:edges.length,parseDiagnostics:diagnostics.length,journeys:journeys.length,declaredJourneyFilesMissing:declaredMissing.length},
+  totals:{sourceFiles:files.length,sqlFiles:sqlFiles.length,nodes:nodes.size,edges:edges.length,parseDiagnostics:diagnostics.length,journeys:journeys.length,declaredJourneyFilesMissing:declaredMissing.length},
   nodeKinds:kinds,
   limitations:[
     "Import edges are statically resolved using the repository TypeScript configuration; runtime/dynamic dependency injection may not be visible.",
