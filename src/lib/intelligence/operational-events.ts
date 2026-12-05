@@ -26,7 +26,7 @@ export const operationalEventSchema = z.object({
   tenantRef: reference,
   service: slug,
   apiRoute: z.string().trim().max(300).optional(),
-  operationRef: reference,
+  operationRef: z.uuid().optional(),
   journeyRef: reference,
   correlationId: reference,
   causationId: reference,
@@ -45,29 +45,48 @@ export const operationalEventBatchSchema = z.array(operationalEventSchema).min(1
 export type OperationalEvent = z.infer<typeof operationalEventSchema>;
 
 export function toOperationalEventRow(event: OperationalEvent) {
+  const status = event.outcome === "success"
+    ? "success"
+    : event.outcome === "failure"
+      ? "error"
+      : "info";
+  const severity = event.severity === "debug"
+    ? "low"
+    : event.severity === "warning"
+      ? "high"
+      : event.severity === "error" || event.severity === "critical"
+        ? "critical"
+        : "normal";
+
   return {
     event_id: event.eventId,
+    operation_id: event.operationRef ?? null,
     event_type: event.eventType,
-    schema_version: event.schemaVersion,
-    domain: event.domain,
+    source: event.service,
+    status,
+    severity,
+    message: event.eventType,
+    error_code: typeof event.attributes.error_code === "string"
+      ? event.attributes.error_code
+      : null,
+    metadata: event.attributes,
     occurred_at: event.occurredAt,
+    domain: event.domain,
+    schema_version: event.schemaVersion,
     environment: event.environment,
     actor_type: event.actorType,
     actor_ref: event.actorRef ?? null,
     tenant_ref: event.tenantRef ?? null,
     service: event.service,
     api_route: event.apiRoute ?? null,
-    operation_ref: event.operationRef ?? null,
     journey_ref: event.journeyRef ?? null,
     correlation_id: event.correlationId ?? null,
     causation_id: event.causationId ?? null,
     release_sha: event.releaseSha ?? null,
     agent_id: event.agentId ?? null,
     agent_version: event.agentVersion ?? null,
-    severity: event.severity,
     outcome: event.outcome,
     data_classification: event.dataClassification,
     duration_ms: event.durationMs ?? null,
-    attributes: event.attributes,
   };
 }
