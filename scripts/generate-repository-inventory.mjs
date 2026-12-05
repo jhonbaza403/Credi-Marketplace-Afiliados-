@@ -4,7 +4,6 @@ import path from "node:path";
 import process from "node:process";
 
 const ROOT = process.cwd();
-const APP_ROOT = path.join(ROOT, "src", "app");
 const ROUTE_REGISTRY = path.join(ROOT, "ROUTE_REGISTRY.md");
 const INVENTORY_REPORT = path.join(ROOT, "docs", "REPOSITORY-INVENTORY-2026-12-05.md");
 const CHECK_ONLY = process.argv.includes("--check");
@@ -60,8 +59,8 @@ function routeFromFile(relativeFile) {
       slots.push(part.slice(1));
       continue;
     }
-    if (/^\(\.\.\.?\)/.test(part)) {
-      visible.push(part.replace(/^\(\.\.\.?\)/, ""));
+    if (/^\(\.{1,3}\)/.test(part)) {
+      visible.push(part.replace(/^\(\.{1,3}\)/, ""));
       continue;
     }
     if (part.startsWith("(") && part.endsWith(")")) {
