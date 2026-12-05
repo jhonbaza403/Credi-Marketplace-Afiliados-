@@ -9,8 +9,8 @@ Este registro descubre páginas y Route Handlers de Next.js App Router. DISCOVER
 ## Resumen detectado
 
 - Páginas: **105**.
-- Route Handlers: **93**.
-- Entradas registradas: **198**.
+- Route Handlers: **94**.
+- Entradas registradas: **199**.
 - Posibles colisiones por ruta y tipo: **0** (requieren revisión; no se resuelven automáticamente).
 
 ## Estados permitidos
@@ -41,6 +41,7 @@ Este registro descubre páginas y Route Handlers de Next.js App Router. DISCOVER
 | /affiliate-ai | PAGE | CREDI AFFILIATE | src/app/(public)/affiliate-ai/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | Route groups: (public) File presence only; runtime behavior and authorization are not certified. |
 | /analytics | PAGE | ANALYTICS | src/app/analytics/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /api/admin/compliance | API / ROUTE HANDLER | PLATFORM ADMIN | src/app/api/admin/compliance/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
+| /api/admin/intelligence/overview | API / ROUTE HANDLER | PLATFORM ADMIN | src/app/api/admin/intelligence/overview/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /api/affiliate | API / ROUTE HANDLER | CREDI AFFILIATE | src/app/api/affiliate/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /api/affiliate/analytics | API / ROUTE HANDLER | CREDI AFFILIATE | src/app/api/affiliate/analytics/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /api/agent/v1/catalog | API / ROUTE HANDLER | OTHER / REVIEW | src/app/api/agent/v1/catalog/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
