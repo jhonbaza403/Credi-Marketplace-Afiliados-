@@ -82,7 +82,7 @@ export async function createOrFindObsWhipIngress(
     existingIngressId?: string;
   },
   options: { rotate?: boolean } = {},
-): Promise<{ ingressId: string; participantIdentity: string; url: string; streamKey: string }> {
+): Promise<{ ingressId: string; participantIdentity: string; url: string; streamKey: string; created: boolean }> {
   const { apiHost, apiKey, apiSecret } = getConfig();
   const client = new IngressClient(apiHost, apiKey, apiSecret);
   const baseIdentity = `credi-obs-${input.roomId}`;
@@ -94,6 +94,7 @@ export async function createOrFindObsWhipIngress(
     existingItems.find((item) => item.participantIdentity === baseIdentity);
 
   let ingress = existing;
+  let created = false;
   let participantIdentity = existing?.participantIdentity || baseIdentity;
 
   if (options.rotate) {
@@ -123,6 +124,7 @@ export async function createOrFindObsWhipIngress(
       }
     }
     ingress = nextIngress;
+    created = true;
   } else if (!ingress) {
     ingress = await client.createIngress(IngressInput.WHIP_INPUT, {
       name: `Credi LIVE OBS · ${input.roomTitle.slice(0, 80)}`,
@@ -137,6 +139,7 @@ export async function createOrFindObsWhipIngress(
       }),
       enableTranscoding: true,
     });
+    created = true;
   }
 
   if (!ingress.ingressId || !ingress.url || !ingress.streamKey) {
@@ -148,6 +151,7 @@ export async function createOrFindObsWhipIngress(
     participantIdentity,
     url: ingress.url,
     streamKey: ingress.streamKey,
+    created,
   };
 }
 
