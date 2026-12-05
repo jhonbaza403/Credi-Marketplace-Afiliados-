@@ -76,7 +76,11 @@ export default function SocialPostActions({
   }
 
   function openShare() {
-    setShareUrl(window.location.origin + "/social#post-" + encodeURIComponent(postId));
+    setShareUrl(
+      window.location.origin +
+      "/social?postId=" + encodeURIComponent(postId) +
+      "#post-" + encodeURIComponent(postId),
+    );
     setShareOpen(true);
   }
 
