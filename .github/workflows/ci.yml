@@ -188,13 +188,15 @@ jobs:
         run: npm run traceability:audit
 
       - name: Build CREDI Intelligence dependency and impact graph
+        env:
+          CREDI_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node scripts/build-credi-intelligence-graph.mjs --summary --out "$RUNNER_TEMP/credi-intelligence-graph.json"
 
       - name: Archive CREDI Intelligence graph evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: credi-intelligence-graph-${{ github.sha }}
+          name: credi-intelligence-graph-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/credi-intelligence-graph.json
           if-no-files-found: ignore
           retention-days: 30
