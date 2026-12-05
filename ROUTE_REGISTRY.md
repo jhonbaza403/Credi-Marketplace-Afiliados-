@@ -9,8 +9,8 @@ Este registro descubre páginas y Route Handlers de Next.js App Router. DISCOVER
 ## Resumen detectado
 
 - Páginas: **105**.
-- Route Handlers: **92**.
-- Entradas registradas: **197**.
+- Route Handlers: **93**.
+- Entradas registradas: **198**.
 - Posibles colisiones por ruta y tipo: **0** (requieren revisión; no se resuelven automáticamente).
 
 ## Estados permitidos
@@ -91,6 +91,7 @@ Este registro descubre páginas y Route Handlers de Next.js App Router. DISCOVER
 | /api/disputes/[id]/resolve | API / ROUTE HANDLER | TRUST / DISPUTES | src/app/api/disputes/[id]/resolve/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /api/escrow | API / ROUTE HANDLER | CREDI ESCROW | src/app/api/escrow/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /api/health | API / ROUTE HANDLER | OTHER / REVIEW | src/app/api/health/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
+| /api/intelligence/events | API / ROUTE HANDLER | CREDI INTELLIGENCE | src/app/api/intelligence/events/route.ts | SIGNED SERVER-TO-SERVER | SERVICE PRODUCERS | INTERNAL / CONFIDENTIAL | DISCOVERED | NOT LINKED | HMAC-SHA256 ingestion; persistence requires the accompanying migration to be reviewed and applied. |
 | /api/intelligence/overview | API / ROUTE HANDLER | CREDI INTELLIGENCE | src/app/api/intelligence/overview/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /api/inventory/forecast | API / ROUTE HANDLER | INVENTORY / SUPPLY | src/app/api/inventory/forecast/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /api/live | API / ROUTE HANDLER | CREDI LIVE | src/app/api/live/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
