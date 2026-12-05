@@ -6,10 +6,10 @@ Este informe se genera desde el árbol físico completo del repositorio; no se l
 
 ## 1. Alcance físico detectado
 
-- Archivos: **893**.
-- Directorios: **364**.
-- Entradas totales: **1257**.
-- App Router: **206** archivos fuente.
+- Archivos: **895**.
+- Directorios: **366**.
+- Entradas totales: **1261**.
+- App Router: **207** archivos fuente.
 - Features bajo src/features: **10** áreas (account, affiliate, ai, auth, marketing, marketplace, payments, recommendation, social, subscriptions).
 - Migraciones activas: **252**; históricas: **4**.
 - Pruebas SQL: **23**.
@@ -26,7 +26,7 @@ Este informe se genera desde el árbol físico completo del repositorio; no se l
 | public | 8 | 2 | 10 |
 | scripts | 14 | 0 | 14 |
 | sdk | 3 | 4 | 7 |
-| src | 476 | 331 | 807 |
+| src | 478 | 333 | 811 |
 | supabase | 287 | 9 | 296 |
 | tests | 21 | 3 | 24 |
 
@@ -34,8 +34,8 @@ Este informe se genera desde el árbol físico completo del repositorio; no se l
 
 | Capa | Archivos | Directorios |
 |---|---:|---:|
-| App Router (páginas, handlers y convenciones) | 206 | 243 |
-| Componentes de interfaz | 76 | 22 |
+| App Router (páginas, handlers y convenciones) | 207 | 245 |
+| Componentes de interfaz | 77 | 22 |
 | Features | 14 | 16 |
 | Servicios de aplicación | 22 | 12 |
 | Bibliotecas compartidas | 99 | 25 |
@@ -81,11 +81,11 @@ Los recuentos se calculan por coincidencia de rutas/archivos y pueden solaparse.
 | CREDI AFFILIATE | 37 | docs/audits/2026-12-01-affiliate-growth-closure.md, src/app/(public), src/app/api, src/app/dashboard, src/components/affiliate, src/config/affiliate.config.ts, src/features/affiliate, src/features/payments |
 | CREDI BUSINESS / B2B | 61 | src/app/(public), src/app/api, src/app/business-os, src/app/dashboard, src/app/seller, src/components/chat, src/components/checkout, src/components/dashboard |
 | CREDI CHAT | 46 | src/app/(auth), src/app/api, src/app/chat, src/components/ai, src/components/chat, src/components/live, src/lib/storage, src/types/chat.ts |
-| CREDI LIVE | 26 | docs/live/credi-live-studio-implementation-blueprint.md, docs/live/credi-live-studio-ultra-premium.md, docs/supabase/migration-archive, src/app/api, src/app/live, src/components/chat, src/components/live, src/lib/cloudflare |
+| CREDI LIVE | 27 | docs/live/credi-live-studio-implementation-blueprint.md, docs/live/credi-live-studio-ultra-premium.md, docs/supabase/migration-archive, src/app/api, src/app/live, src/components/admin, src/components/chat, src/components/live |
 | CREDI PAY / WALLET / ESCROW / TAX | 98 | src/app/(public), src/app/api, src/app/escrow, src/app/wallet, src/components/checkout, src/components/payments, src/config/payment.config.ts, src/features/payments |
 | TRUST / KYC / KYB / REPUTATION | 43 | docs/BUILD-VERIFICATION.md, docs/compliance.md, src/app/admin, src/app/api, src/app/dashboard, src/components/admin, src/components/compliance, src/components/reputation |
 | SUPPLY / INVENTORY / FLEX / LOCKER | 15 | docs/CREDI-COMPLETE-ECOSYSTEM-INVENTORY.md, docs/REPOSITORY-INVENTORY-2026-12-05.md, scripts/generate-credi-complete-inventory.mjs, scripts/generate-repository-inventory.mjs, src/app/api, src/app/credi-flex, src/app/locker, src/services/inventory |
-| CREDI INTELLIGENCE / AI | 44 | AGENTS.md, config/credi-intelligence-domains.json, docs/CREDI-AI-ARCHITECTURE.md, docs/credi-intelligence-architecture.md, docs/CREDI-INTELLIGENCE-CONTROL-CENTER.md, docs/CREDI-INTELLIGENCE-GRAPH.md, docs/CREDI-TRACEABILITY-MODEL.md, scripts/build-credi-intelligence-graph.mjs |
+| CREDI INTELLIGENCE / AI | 46 | AGENTS.md, config/credi-intelligence-domains.json, docs/CREDI-AI-ARCHITECTURE.md, docs/credi-intelligence-architecture.md, docs/CREDI-INTELLIGENCE-CONTROL-CENTER.md, docs/CREDI-INTELLIGENCE-GRAPH.md, docs/CREDI-TRACEABILITY-MODEL.md, scripts/build-credi-intelligence-graph.mjs |
 | AUTOMATION | 15 | .github/workflows/ci.yml, .github/workflows/codeql.yml, .github/workflows/dependency-review.yml, .github/workflows/deploy.yml, .github/workflows/preview-gate.yml, .github/workflows/production-e2e.yml, .github/workflows/secrets.yml, .github/workflows/security.yml |
 | GROWTH / MARKETING / NOTIFICATIONS | 19 | docs/audits/2026-12-01-affiliate-growth-closure.md, src/app/api, src/app/marketing, src/components/notifications, src/features/marketing, src/services/notifications, supabase/migrations/013_marketplace_growth.sql, supabase/migrations/015_marketplace_growth.sql |
 | DEVELOPER PLATFORM / SDK / API | 32 | sdk/javascript/index.js, sdk/python/credi_client.py, sdk/typescript/src, src/app/api, src/app/developer, src/lib/oauth, src/lib/payments, src/lib/security |
@@ -103,7 +103,7 @@ La revisión de migraciones y rutas confirmó varias fuentes que deben integrars
 - public.webhook_events: eventos de proveedores de pago, con operation_id para reconstrucción de timeline.
 - public.operation_events será la fuente común enriquecida para eventos transversales. No crear un segundo event ledger con el mismo propósito.
 
-Otras superficies ya encontradas: /api/operations/[operation_id], /api/commerce-events, /api/intelligence/overview, /api/agents/identity, /api/ai/agent, /api/automation/run y /automation. La presencia de estas rutas no certifica que los flujos estén conectados de extremo a extremo.
+Otras superficies ya encontradas: /api/operations/[operation_id], /api/commerce-events, /api/intelligence/overview, /api/admin/intelligence/overview, /api/intelligence/events, /api/agents/identity, /api/ai/agent, /api/automation/run, /automation y /admin/intelligence. La presencia de estas rutas no certifica que los flujos estén conectados de extremo a extremo.
 
 ## 6. Inventario de rutas, datos y evidencias
 
@@ -120,7 +120,7 @@ Otras superficies ya encontradas: /api/operations/[operation_id], /api/commerce-
 |---|---|---|
 | Ingesta transversal | contrato de eventos, endpoint firmado y extensión propuesta de operation_events | aplicar migración con respaldo en Preview, configurar secretos y conectar productores por dominio con delivery/retry |
 | Grafo dinámico de operaciones | grafo estático de código y campos de correlación en timeline | correlación de eventos observados con servicios, tablas, journeys, release SHA y confianza de enlace |
-| Métricas live | métricas en memoria, eventos comerciales y overview de negocio | almacenamiento/consulta agregada, ventanas temporales, streaming/refresh, SLO y denominadores verificados |
+| Métricas live | API/admin RPC de resumen operativo y panel que refresca cada 30 segundos, más métricas en memoria y eventos comerciales | aplicar migración en entorno controlado, conectar productores por dominio, monitorización de disponibilidad y SLO/denominadores verificados |
 | Alertas y anomalías | severidad de eventos, errores y quality findings | reglas, umbrales, baseline, detección, deduplicación, routing, ack/escalation y runbooks |
 | Supervisión de agentes | agent identity, agent_action_audit, permisos y decisions | catálogo de runs, modelos/versiones, tool traces, evaluación, coste, límites, approvals y panel central |
 | Automatizaciones | reglas de negocio y endpoint /api/automation/run con auditoría | dry-run, validación de acciones, policy engine, aprobación por riesgo, idempotencia robusta, rollback y kill switch |
@@ -224,6 +224,8 @@ src/app/analytics/
 src/app/api/
 src/app/api/admin/
 src/app/api/admin/compliance/
+src/app/api/admin/intelligence/
+src/app/api/admin/intelligence/overview/
 src/app/api/affiliate/
 src/app/api/affiliate/analytics/
 src/app/api/agent/
