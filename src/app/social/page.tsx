@@ -3,9 +3,16 @@ import Link from "next/link";
 import { ArrowRight, BadgeCheck, Building2, Camera, Megaphone, MessageCircle, Play, Radio, ShoppingBag, Sparkles, TrendingUp, Users } from "lucide-react";
 import { getDatabaseServerClient } from "@/lib/database/server";
 import { withOperationContext } from "@/lib/portal/operation-context";
+import SocialPostActions from "@/features/social/components/SocialPostActions";
 
 type MediaItem = { type?: string; url?: string };
 type OperationContextRecord = Record<string, unknown>;
+type FeedPostStats = {
+  post_id: string;
+  like_count: number | string | null;
+  comment_count: number | string | null;
+  liked_by_me: boolean | null;
+};
 
 function commerceActions(context: unknown) {
   if (!context || typeof context !== "object") return null;
@@ -63,22 +70,70 @@ export const metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default async function SocialPage() {
+type SocialPageProps = {
+  searchParams: Promise<{ postId?: string | string[] }>;
+};
+
+export default async function SocialPage({ searchParams }: SocialPageProps) {
+  const query = await searchParams;
+  const requestedPostId = typeof query.postId === "string"
+    && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(query.postId)
+      ? query.postId
+      : null;
   const supabase = await getDatabaseServerClient();
   const now = new Date().toISOString();
 
   const [postsResult, storiesResult, reelsResult, adsResult] = await Promise.all([
-    supabase.from("feed_posts").select("id,title,body,media,published_at,created_at,operation_context").eq("status", "published").eq("visibility", "public").order("created_at", { ascending: false }).limit(20),
-    supabase.from("stories").select("id,body,media,expires_at,created_at,operation_context").eq("visibility", "public").gt("expires_at", now).order("created_at", { ascending: false }).limit(20),
-    supabase.from("reels").select("id,title,body,media,published_at,created_at,operation_context").eq("status", "published").eq("visibility", "public").order("created_at", { ascending: false }).limit(20),
-    supabase.from("advertisements").select("id,title,body,media,destination_url,starts_at,ends_at,created_at,operation_context").eq("status", "active").or(`starts_at.is.null,starts_at.lte.${now}`).or(`ends_at.is.null,ends_at.gt.${now}`).order("created_at", { ascending: false }).limit(10),
+    supabase.from("feed_posts").select("id,title,body,media,published_at,created_at,operation_context").eq("status", "published").eq("visibility", "public").eq("moderation_status", "approved").order("created_at", { ascending: false }).limit(20),
+    supabase.from("stories").select("id,body,media,expires_at,created_at,operation_context").eq("visibility", "public").eq("moderation_status", "approved").gt("expires_at", now).order("created_at", { ascending: false }).limit(20),
+    supabase.from("reels").select("id,title,body,media,published_at,created_at,operation_context").eq("status", "published").eq("visibility", "public").eq("moderation_status", "approved").order("created_at", { ascending: false }).limit(20),
+    supabase.from("advertisements").select("id,title,body,media,destination_url,starts_at,ends_at,created_at,operation_context").eq("status", "active").eq("moderation_status", "approved").or(`starts_at.is.null,starts_at.lte.${now}`).or(`ends_at.is.null,ends_at.gt.${now}`).order("created_at", { ascending: false }).limit(10),
   ]);
 
   const stories = storiesResult.data ?? [];
   const reels = reelsResult.data ?? [];
   const posts = postsResult.data ?? [];
   const ads = adsResult.data ?? [];
-  const totalContent = stories.length + reels.length + posts.length;
+  let feedPosts = [...posts];
+
+  // Shared links must resolve older approved posts even when they are outside
+  // the latest 20 items in the normal wall query.
+  if (requestedPostId && !feedPosts.some((post) => post.id === requestedPostId)) {
+    const { data: requestedPost, error: requestedPostError } = await supabase
+      .from("feed_posts")
+      .select("id,title,body,media,published_at,created_at,operation_context")
+      .eq("id", requestedPostId)
+      .eq("status", "published")
+      .eq("visibility", "public")
+      .eq("moderation_status", "approved")
+      .maybeSingle();
+
+    if (requestedPostError) {
+      console.error("[social] shared post lookup failed", {
+        code: requestedPostError.code,
+      });
+    } else if (requestedPost) {
+      feedPosts = [requestedPost, ...feedPosts];
+    }
+  }
+
+  const totalContent = stories.length + reels.length + feedPosts.length;
+  const postStatsResult = feedPosts.length
+    ? await supabase.rpc("get_feed_post_stats", {
+        p_post_ids: feedPosts.map((post) => post.id),
+      })
+    : { data: [], error: null };
+  if (postStatsResult.error) {
+    console.error("[social] feed post statistics unavailable", {
+      code: postStatsResult.error.code,
+    });
+  }
+  const postStatsRows = Array.isArray(postStatsResult.data)
+    ? (postStatsResult.data as unknown as FeedPostStats[])
+    : [];
+  const postStatsById = new Map<string, FeedPostStats>(
+    postStatsRows.map((stat) => [stat.post_id, stat]),
+  );
 
   return (
     <main className="min-h-screen bg-[var(--background)] px-4 pb-8 text-[var(--foreground)] sm:px-4 lg:px-8">
@@ -199,16 +254,23 @@ export default async function SocialPage() {
                   <div className="p-6"><span className="text-[11px] font-black uppercase tracking-[.14em] text-[var(--primary)]">Reel</span><h3 className="mt-2 text-xl font-black">{reel.title || "Reel de la comunidad"}</h3><p className="mt-2 text-sm leading-7 text-[var(--muted)]">{reel.body || "Contenido comercial de la comunidad Credi."}</p>{commerceActions(reel.operation_context) && <div className="mt-5 flex flex-wrap gap-2"><Link href={commerceActions(reel.operation_context)!.product} className="rounded-xl bg-[var(--primary)] px-4 py-2 text-xs font-black text-white">Ver producto</Link><Link href={commerceActions(reel.operation_context)!.chat} className="rounded-xl border border-[var(--border)] px-4 py-2 text-xs font-black">Contactar</Link><Link href={commerceActions(reel.operation_context)!.checkout} className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-xs font-black text-emerald-700">Comprar</Link></div>}</div>
                 </article>;
               })}
-              {posts.map((post) => {
+              {feedPosts.map((post) => {
                 const media = firstMedia(post.media);
-                return <article key={`post-${post.id}`} className="rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm">
+                return <article id={`post-${post.id}`} key={`post-${post.id}`} className="rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm">
                   <span className="text-[11px] font-black uppercase tracking-[.14em] text-[var(--primary)]">Publicación</span>
                   <h3 className="mt-2 text-xl font-black">{post.title || "Publicación de la comunidad"}</h3>
                   <p className="mt-2 whitespace-pre-wrap text-sm leading-7">{post.body}</p>{media && <div className="mt-5 aspect-video overflow-hidden rounded-2xl bg-[var(--surface-secondary)]"><MediaPreview media={[media]} alt={post.title || "Publicación de Credi"} /></div>}{commerceActions(post.operation_context) && <div className="mt-5 flex flex-wrap gap-2"><Link href={commerceActions(post.operation_context)!.product} className="rounded-xl bg-[var(--primary)] px-4 py-2 text-xs font-black text-white">Ver producto</Link><Link href={commerceActions(post.operation_context)!.chat} className="rounded-xl border border-[var(--border)] px-4 py-2 text-xs font-black">Contactar</Link><Link href={commerceActions(post.operation_context)!.checkout} className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-xs font-black text-emerald-700">Comprar</Link></div>}
                   {media && <a className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[var(--surface-secondary)] px-4 py-2.5 text-sm font-bold text-[var(--primary)] hover:opacity-80" href={media.url} target="_blank" rel="noreferrer">Abrir multimedia <ArrowRight className="size-4" /></a>}
+                  <SocialPostActions
+                    postId={post.id}
+                    title={post.title || "Publicación de CREDI"}
+                    likeCount={postStatsById.has(post.id) ? Number(postStatsById.get(post.id)?.like_count ?? 0) : null}
+                    commentCount={postStatsById.has(post.id) ? Number(postStatsById.get(post.id)?.comment_count ?? 0) : null}
+                    likedByMe={postStatsById.get(post.id)?.liked_by_me ?? null}
+                  />
                 </article>;
               })}
-              {!reels.length && !posts.length && <div className="rounded-[1.75rem] border border-dashed border-[var(--border)] bg-[var(--surface)] p-10 text-center"><p className="text-lg font-black">Tu muro está listo.</p><p className="mt-2 text-sm text-[var(--muted)]">Cuando la comunidad publique, el contenido aparecerá aquí automáticamente.</p><Link href="/publish" className="mt-5 inline-flex rounded-xl bg-[var(--primary)] px-5 py-3 text-sm font-black text-white">Publicar ahora</Link></div>}
+              {!reels.length && !feedPosts.length && <div className="rounded-[1.75rem] border border-dashed border-[var(--border)] bg-[var(--surface)] p-10 text-center"><p className="text-lg font-black">Tu muro está listo.</p><p className="mt-2 text-sm text-[var(--muted)]">Cuando la comunidad publique, el contenido aparecerá aquí automáticamente.</p><Link href="/publish" className="mt-5 inline-flex rounded-xl bg-[var(--primary)] px-5 py-3 text-sm font-black text-white">Publicar ahora</Link></div>}
             </div>
           </div>
 
