@@ -194,7 +194,7 @@ const report = {
 };
 if (outputPath) {
   fs.mkdirSync(path.dirname(path.resolve(ROOT, outputPath)), { recursive: true });
-  fs.writeFileSync(path.resolve(ROOT, outputPath), JSON.stringify(report, null, 2) + "\\n", "utf8");
+  fs.writeFileSync(path.resolve(ROOT, outputPath), JSON.stringify(report, null, 2), "utf8");
 }
 if (summaryOnly) {
   console.log("CREDI INTELLIGENCE GRAPH: "+JSON.stringify(report.totals));
