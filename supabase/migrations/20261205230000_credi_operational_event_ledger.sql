@@ -107,7 +107,7 @@ begin
       'domains', count(distinct oe.domain),
       'services', count(distinct coalesce(oe.service, oe.source)),
       'agents', count(distinct oe.agent_id) filter (where oe.agent_id is not null),
-      'averageDurationMs', round(avg(oe.duration_ms)) filter (where oe.duration_ms is not null),
+      'averageDurationMs', round(avg(oe.duration_ms) filter (where oe.duration_ms is not null)),
       'lastEventAt', max(oe.received_at)
     ),
     max(oe.received_at)
