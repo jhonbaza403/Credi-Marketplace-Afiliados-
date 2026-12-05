@@ -143,14 +143,14 @@ describe("LiveKit webhook endpoint", () => {
   });
 
   it("records room_started but does not activate LIVE by itself", async () => {
-    configureRoom();
+    const { updateQuery } = configureRoom();
     mocks.verifyLiveKitWebhook.mockResolvedValue(event({ id: "evt-room-started" }));
 
     const response = await POST(request());
 
     expect(response.status).toBe(200);
     expect(mocks.updatePayloads).toHaveLength(1);
-    expect(mocks.updateQuery.eq).toHaveBeenCalledWith("status", "scheduled");
+    expect(updateQuery.eq).toHaveBeenCalledWith("status", "scheduled");
     const update = mocks.updatePayloads[0];
     expect(update.status).toBeUndefined();
     expect((update.metadata as Record<string, unknown>).livekit_room_state).toBe("started");
@@ -212,7 +212,7 @@ describe("LiveKit webhook endpoint", () => {
   });
 
   it("does not overwrite a host End transition that wins the compare-and-set race", async () => {
-    configureRoom();
+    const { updateQuery } = configureRoom();
     mocks.updateMatched = false;
     mocks.verifyLiveKitWebhook.mockResolvedValue(event({
       id: "evt-late-source",
@@ -224,7 +224,7 @@ describe("LiveKit webhook endpoint", () => {
 
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toMatchObject({ success: true, ignored: true });
-    expect(mocks.updateQuery.eq).toHaveBeenCalledWith("status", "scheduled");
+    expect(updateQuery.eq).toHaveBeenCalledWith("status", "scheduled");
   });
 
   it("stores provider-confirmed concurrent viewer metrics on participant presence events", async () => {
@@ -275,7 +275,7 @@ describe("LiveKit webhook endpoint", () => {
     const response = await POST(request());
 
     expect(response.status).toBe(200);
-    expect(mocks.updatePayloads[0].viewer_count).toBe(0);
+    expect(mocks.updatePayloads.find(payload => Object.prototype.hasOwnProperty.call(payload, "viewer_count"))?.viewer_count).toBe(0);
     expect(mocks.insertPayloads.some(payload => payload.event_type === "viewer_joined")).toBe(false);
   });
 
