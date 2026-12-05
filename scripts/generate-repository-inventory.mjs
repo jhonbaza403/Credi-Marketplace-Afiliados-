@@ -405,6 +405,22 @@ function saveOrCheck(file, content) {
     if (current !== content) {
       failures.push(path.relative(ROOT, file));
       console.error("INVENTORY DRIFT: " + path.relative(ROOT, file));
+      const expectedLines = content.split("\\n");
+      const currentLines = (current ?? "").split("\\n");
+      let firstDifference = 0;
+      while (
+        firstDifference < expectedLines.length &&
+        firstDifference < currentLines.length &&
+        expectedLines[firstDifference] === currentLines[firstDifference]
+      ) firstDifference++;
+      console.error("First differing line: " + (firstDifference + 1));
+      for (let offset = Math.max(0, firstDifference - 2); offset < Math.min(expectedLines.length, firstDifference + 3); offset++) {
+        console.error("  generated[" + (offset + 1) + "]: " + expectedLines[offset]);
+      }
+      for (let offset = Math.max(0, firstDifference - 2); offset < Math.min(currentLines.length, firstDifference + 3); offset++) {
+        console.error("  committed[" + (offset + 1) + "]: " + currentLines[offset]);
+      }
+      console.error("Generated lines: " + expectedLines.length + "; committed lines: " + currentLines.length);
     } else {
       console.log("INVENTORY OK: " + path.relative(ROOT, file));
     }
