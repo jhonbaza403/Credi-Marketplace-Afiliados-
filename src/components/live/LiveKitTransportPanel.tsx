@@ -64,6 +64,23 @@ export function LiveKitTransportPanel({ roomId, sources = [] }: { roomId: string
       const room = roomRef.current
       roomRef.current = null
       void room?.disconnect()
+      if (animationFrameRef.current !== null) cancelAnimationFrame(animationFrameRef.current)
+      animationFrameRef.current = null
+      compositeTrackRef.current?.stop()
+      compositeTrackRef.current = null
+      screenStreamRef.current?.getTracks().forEach(track => track.stop())
+      screenStreamRef.current = null
+      screenVideoRef.current?.pause()
+      if (screenVideoRef.current) screenVideoRef.current.srcObject = null
+      screenVideoRef.current = null
+      cameraVideoRef.current?.pause()
+      if (cameraVideoRef.current) cameraVideoRef.current.srcObject = null
+      cameraVideoRef.current = null
+      guestVideosRef.current.forEach(video => {
+        video.pause()
+        video.srcObject = null
+      })
+      guestVideosRef.current.clear()
       for (const track of tracksRef.current) {
         track.detach()
         track.stop()
