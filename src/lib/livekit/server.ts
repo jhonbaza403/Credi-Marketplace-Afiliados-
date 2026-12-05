@@ -177,7 +177,7 @@ export async function endLiveKitSession(input: {
     // A publisher token can exist before the first participant creates a room.
     // Create an empty room briefly so LiveKit Cloud can apply the revocation cutoff.
     await roomService.createRoom({ name: input.roomName });
-    await roomService.removeParticipant(input.roomName, input.hostIdentity, { revokeTokenTs: revokeAt });
+    await roomService.removeParticipant(input.roomName, input.hostIdentity, { revokeTokenTs: BigInt(revokeAt) });
     await roomService.deleteRoom(input.roomName);
   }
 
