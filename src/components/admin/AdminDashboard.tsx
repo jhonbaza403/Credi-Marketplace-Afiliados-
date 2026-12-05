@@ -8,6 +8,7 @@ const cards = [
   { href: '/admin/orders', title: 'Órdenes', description: 'Consulta operaciones y pedidos.' },
   { href: '/admin/payments', title: 'Pagos', description: 'Revisa estados de pago.' },
   { href: '/admin/quality', title: 'Atención y calidad', description: 'Centraliza casos, recomendaciones, incidencias técnicas y supervisión de calidad.' },
+  { href: '/admin/intelligence', title: 'CREDI Intelligence', description: 'Centro de control global, dominios, trazabilidad y gobierno del ecosistema.' },
 ];
 
 export default function AdminDashboard() {
