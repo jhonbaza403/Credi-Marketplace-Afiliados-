@@ -7,12 +7,12 @@ Objetivo: una fuente de inventario para todas las áreas del repositorio; no imp
 
 ## 1. Estructura física detectada
 
-- Archivos: **890**.
+- Archivos: **893**.
 - Directorios: **364**.
-- Entradas (archivos + directorios): **1254**.
+- Entradas (archivos + directorios): **1257**.
 - Archivos de src/: **476**.
-- Archivos de docs/: **48**.
-- Archivos de scripts/: **13**.
+- Archivos de docs/: **50**.
+- Archivos de scripts/: **14**.
 - Archivos de supabase/: **287**.
 - Archivos de tests/: **21**.
 - Archivos de public/: **8**.
@@ -22,9 +22,9 @@ Objetivo: una fuente de inventario para todas las áreas del repositorio; no imp
 | .github | 11 |
 | (root) | 21 |
 | config | 2 |
-| docs | 48 |
+| docs | 50 |
 | public | 8 |
-| scripts | 13 |
+| scripts | 14 |
 | sdk | 3 |
 | src | 476 |
 | supabase | 287 |
@@ -82,9 +82,9 @@ El número de archivos no equivale al número de casos ni demuestra cobertura de
 ## 6. Automatización y documentación
 
 - Workflows GitHub Actions: **9**.
-- Scripts bajo scripts/: **13**.
+- Scripts bajo scripts/: **14**.
 - Auditorías existentes: estructura, rutas/API, menú, entorno, configuración de plataforma, seguridad y migraciones Supabase.
-- Documentación bajo docs/: **48** archivos.
+- Documentación bajo docs/: **50** archivos.
 
 Los documentos de arquitectura, auditorías, hardening, CREDI 100M, LIVE, Social, migraciones y compliance son referencias complementarias. Las afirmaciones de estado deben contrastarse con el código y los checks actuales; los snapshots históricos no deben confundirse con el estado del día.
 
