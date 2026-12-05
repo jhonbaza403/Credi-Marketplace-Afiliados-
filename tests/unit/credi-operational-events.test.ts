@@ -36,6 +36,11 @@ describe("CREDI operational event contract", () => {
     expect(operationalEventSchema.safeParse({ ...validEvent, accessToken: "must-not-be-accepted" }).success).toBe(false);
   });
 
+  it("rejects sensitive or nested attribute payloads", () => {
+    expect(operationalEventSchema.safeParse({ ...validEvent, attributes: { email: "person@example.com" } }).success).toBe(false);
+    expect(operationalEventSchema.safeParse({ ...validEvent, attributes: { details: { raw: "payload" } } }).success).toBe(false);
+  });
+
   it("maps the envelope to the append-only ledger column names", () => {
     const parsed = operationalEventSchema.parse(validEvent);
     const row = toOperationalEventRow(parsed);
