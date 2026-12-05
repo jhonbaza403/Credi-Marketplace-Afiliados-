@@ -7,14 +7,14 @@ Objetivo: una fuente de inventario para todas las áreas del repositorio; no imp
 
 ## 1. Estructura física detectada
 
-- Archivos: **885**.
-- Directorios: **362**.
-- Entradas (archivos + directorios): **1247**.
-- Archivos de src/: **474**.
-- Archivos de docs/: **47**.
+- Archivos: **890**.
+- Directorios: **364**.
+- Entradas (archivos + directorios): **1254**.
+- Archivos de src/: **476**.
+- Archivos de docs/: **48**.
 - Archivos de scripts/: **13**.
-- Archivos de supabase/: **286**.
-- Archivos de tests/: **20**.
+- Archivos de supabase/: **287**.
+- Archivos de tests/: **21**.
 - Archivos de public/: **8**.
 
 | Área raíz | Archivos |
@@ -22,18 +22,18 @@ Objetivo: una fuente de inventario para todas las áreas del repositorio; no imp
 | .github | 11 |
 | (root) | 21 |
 | config | 2 |
-| docs | 47 |
+| docs | 48 |
 | public | 8 |
 | scripts | 13 |
 | sdk | 3 |
-| src | 474 |
-| supabase | 286 |
-| tests | 20 |
+| src | 476 |
+| supabase | 287 |
+| tests | 21 |
 
 ## 2. Aplicación y rutas
 
 - Páginas App Router detectadas: **105**.
-- Route Handlers detectados: **92**.
+- Route Handlers detectados: **93**.
 - Archivos de convenciones de App Router (layout, loading, error, not-found, etc.): **5**.
 - Registro detallado: ../ROUTE_REGISTRY.md.
 
@@ -63,7 +63,7 @@ La lista anterior es un mapa de dominios a verificar, no una declaración de que
 
 ## 4. Datos y Supabase
 
-- Migraciones activas en supabase/migrations/: **251** archivos.
+- Migraciones activas en supabase/migrations/: **252** archivos.
 - Migraciones históricas en supabase/legacy-migrations/: **4** archivos.
 - Pruebas SQL en supabase/tests/: **23** archivos.
 - Prefijos de migración duplicados detectados por nombre: **0**.
@@ -73,7 +73,7 @@ Los prefijos repetidos, si existen, deben compararse con historial remoto antes 
 ## 5. Pruebas
 
 - E2E: **12** archivos de prueba.
-- Unitarias: **6** archivos de prueba.
+- Unitarias: **7** archivos de prueba.
 - Integración TypeScript/JavaScript: **1** archivos de prueba.
 - SQL Supabase: **23** archivos.
 
@@ -84,7 +84,7 @@ El número de archivos no equivale al número de casos ni demuestra cobertura de
 - Workflows GitHub Actions: **9**.
 - Scripts bajo scripts/: **13**.
 - Auditorías existentes: estructura, rutas/API, menú, entorno, configuración de plataforma, seguridad y migraciones Supabase.
-- Documentación bajo docs/: **47** archivos.
+- Documentación bajo docs/: **48** archivos.
 
 Los documentos de arquitectura, auditorías, hardening, CREDI 100M, LIVE, Social, migraciones y compliance son referencias complementarias. Las afirmaciones de estado deben contrastarse con el código y los checks actuales; los snapshots históricos no deben confundirse con el estado del día.
 
