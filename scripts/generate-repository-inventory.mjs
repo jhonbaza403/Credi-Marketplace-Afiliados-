@@ -398,7 +398,7 @@ function makeRepositoryReport(scan) {
     "|---|---|---|",
     "| [#125 — inventario verificable](https://github.com/jhonbaza403/Credi-Marketplace-Afiliados-/pull/125) | Generador, `ROUTE_REGISTRY.md`, documentación integral, matriz de madurez y gate de drift en CI | Draft; inventario/contratos/estáticos aprobados en las ejecuciones observadas; CI completo sigue pendiente. Preview de Vercel bloqueado por límite del proveedor |",
     "| [#126 — interacción social](https://github.com/jhonbaza403/Credi-Marketplace-Afiliados-/pull/126) | Me gusta con sesión/RLS/rate limit, estadísticas y compartir enlaces externos desde las tarjetas del muro | Draft; no fusionada; validar el SHA actual, E2E y Preview antes de integrar |",
-    "| [#127 — inteligencia operativa e inventario completo](https://github.com/jhonbaza403/Credi-Marketplace-Afiliados-/pull/127) | Ingesta firmada de eventos que reutiliza `operation_events`; manifiesto completo de archivos/superficies y registro de brechas de CREDI | Draft y apilada sobre #125; migración sin aplicar. CI/seguridad deben pasar para el SHA final. Vercel Preview bloqueado por límite del proveedor |"
+    "| [#127 — inteligencia operativa e inventario completo](https://github.com/jhonbaza403/Credi-Marketplace-Afiliados-/pull/127) | Ingesta firmada de eventos que reutiliza `operation_events`; manifiesto completo de archivos/superficies y registro de brechas de CREDI | Draft y apilada sobre #125; migración sin aplicar. CI/seguridad deben pasar para el SHA final. Vercel Preview bloqueado por límite del proveedor |",
     "",
     "### Dependencia obligatoria antes de integrar",
     "",
