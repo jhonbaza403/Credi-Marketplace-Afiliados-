@@ -7,11 +7,11 @@ Objetivo: una fuente de inventario para todas las áreas del repositorio; no imp
 
 ## 1. Estructura física detectada
 
-- Archivos: **879**.
+- Archivos: **881**.
 - Directorios: **361**.
-- Entradas (archivos + directorios): **1240**.
+- Entradas (archivos + directorios): **1242**.
 - Archivos de src/: **472**.
-- Archivos de docs/: **45**.
+- Archivos de docs/: **46**.
 - Archivos de scripts/: **12**.
 - Archivos de supabase/: **286**.
 - Archivos de tests/: **20**.
@@ -21,11 +21,12 @@ Objetivo: una fuente de inventario para todas las áreas del repositorio; no imp
 |---|---:|
 | .github | 11 |
 | (root) | 21 |
-| docs | 45 |
+| config | 2 |
+| docs | 46 |
 | public | 8 |
 | scripts | 12 |
 | sdk | 3 |
-| config | 1 |
+
 | src | 472 |
 | supabase | 286 |
 | tests | 20 |
@@ -82,9 +83,9 @@ El número de archivos no equivale al número de casos ni demuestra cobertura de
 ## 6. Automatización y documentación
 
 - Workflows GitHub Actions: **9**.
-- Scripts bajo scripts/: **11**.
+- Scripts bajo scripts/: **12**.
 - Auditorías existentes: estructura, rutas/API, menú, entorno, configuración de plataforma, seguridad y migraciones Supabase.
-- Documentación bajo docs/: **44** archivos.
+- Documentación bajo docs/: **46** archivos.
 
 Los documentos de arquitectura, auditorías, hardening, CREDI 100M, LIVE, Social, migraciones y compliance son referencias complementarias. Las afirmaciones de estado deben contrastarse con el código y los checks actuales; los snapshots históricos no deben confundirse con el estado del día.
 
@@ -135,3 +136,9 @@ PR #126 agrega `POST /api/social/likes` y un flujo de página/compartir que no e
 4. Si Vercel sigue con el límite de builds, mantener Preview sin certificar y no sustituirlo por una aprobación manual.
 
 Este estado registra propuestas, no funciones ya disponibles en producción.
+
+### Evolución CREDI Intelligence Control Center
+
+- `docs/CREDI-INTELLIGENCE-CONTROL-CENTER.md`: arquitectura objetivo, planos de control/ejecución, capacidades, modelo de información, autonomía, seguridad y roadmap.
+- `config/credi-intelligence-domains.json`: registro extensible inicial de 18 dominios, capacidades y niveles de autonomía.
+- Estos artefactos definen el alcance y los contratos iniciales; no constituyen una interfaz desplegada ni una integración operativa certificada.
