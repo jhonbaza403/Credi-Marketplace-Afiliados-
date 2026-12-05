@@ -7,12 +7,12 @@ Objetivo: una fuente de inventario para todas las áreas del repositorio; no imp
 
 ## 1. Estructura física detectada
 
-- Archivos: **874**.
+- Archivos: **876**.
 - Directorios: **360**.
-- Entradas (archivos + directorios): **1234**.
+- Entradas (archivos + directorios): **1236**.
 - Archivos de src/: **472**.
-- Archivos de docs/: **43**.
-- Archivos de scripts/: **10**.
+- Archivos de docs/: **44**.
+- Archivos de scripts/: **11**.
 - Archivos de supabase/: **286**.
 - Archivos de tests/: **20**.
 - Archivos de public/: **8**.
@@ -21,9 +21,9 @@ Objetivo: una fuente de inventario para todas las áreas del repositorio; no imp
 |---|---:|
 | .github | 11 |
 | (root) | 21 |
-| docs | 43 |
+| docs | 44 |
 | public | 8 |
-| scripts | 10 |
+| scripts | 11 |
 | sdk | 3 |
 | src | 472 |
 | supabase | 286 |
