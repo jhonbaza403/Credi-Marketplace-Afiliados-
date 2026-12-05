@@ -2,6 +2,17 @@ import { z } from "zod";
 
 const reference = z.string().trim().min(1).max(200).optional();
 const slug = z.string().trim().min(2).max(80).regex(/^[a-z0-9][a-z0-9._-]*$/);
+const operationalAttributesSchema = z.record(
+  z.string().regex(/^[a-z][a-z0-9_.-]{0,63}$/),
+  z.union([z.string().max(200), z.number().finite(), z.boolean(), z.null()]),
+).superRefine((attributes, context) => {
+  const sensitiveKey = /(email|phone|mobile|password|secret|token|authorization|cookie|card|iban|account|address|full.?name|first.?name|last.?name|prompt|message|content|body|ip.?address)/i;
+  for (const key of Object.keys(attributes)) {
+    if (sensitiveKey.test(key)) {
+      context.addIssue({ code: "custom", path: [key], message: "Sensitive attribute keys are not permitted" });
+    }
+  }
+});
 
 export const operationalEventSchema = z.object({
   eventId: z.uuid(),
@@ -26,7 +37,7 @@ export const operationalEventSchema = z.object({
   outcome: z.enum(["success", "failure", "unknown"]).default("unknown"),
   dataClassification: z.enum(["public", "internal", "confidential", "restricted"]).default("internal"),
   durationMs: z.number().int().nonnegative().max(86_400_000).optional(),
-  attributes: z.record(z.string(), z.unknown()).default({}),
+  attributes: operationalAttributesSchema.default({}),
 }).strict();
 
 export const operationalEventBatchSchema = z.array(operationalEventSchema).min(1).max(100);
