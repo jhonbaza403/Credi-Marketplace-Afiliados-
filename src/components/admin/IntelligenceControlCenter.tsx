@@ -1,4 +1,5 @@
 import Link from "next/link";
+import IntelligenceLiveOverview from "@/components/admin/IntelligenceLiveOverview";
 
 type Domain = {
   id: string;
@@ -76,6 +77,8 @@ export default function IntelligenceControlCenter({ domains }: { domains: Domain
           </div>
         </div>
       </header>
+
+      <IntelligenceLiveOverview />
 
       <section className="mt-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
