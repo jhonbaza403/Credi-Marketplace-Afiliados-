@@ -177,7 +177,7 @@ for (const node of nodes.values()) kinds[node.kind]=(kinds[node.kind]||0)+1;
 const report = {
   schemaVersion:"1.0.0",
   repository:process.env.GITHUB_REPOSITORY || "local-checkout",
-  commit:process.env.GITHUB_SHA || "local-unpinned",
+  commit:process.env.CREDI_SOURCE_SHA || process.env.GITHUB_SHA || "local-unpinned",
   mode:"READ_ONLY_STATIC_AST_AND_SQL_DISCOVERY",
   totals:{sourceFiles:files.length,sqlFiles:sqlFiles.length,nodes:nodes.size,edges:edges.length,parseDiagnostics:diagnostics.length,journeys:journeys.length,declaredJourneyFilesMissing:declaredMissing.length},
   nodeKinds:kinds,
