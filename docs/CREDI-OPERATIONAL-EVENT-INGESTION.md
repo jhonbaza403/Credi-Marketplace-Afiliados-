@@ -2,7 +2,7 @@
 
 ## Scope of this increment
 
-This increment introduces a versioned event envelope, a signed server-to-server ingestion endpoint, and an extension of the existing Supabase operation-event ledger. This intentionally reuses `public.operation_events`; it does not create a second global event table. It is the first operational foundation, not a claim that every domain is already emitting telemetry or that dashboards, anomaly detection, agent supervision, or automation are live.
+This increment introduces a versioned event envelope, a signed server-to-server ingestion endpoint, an extension of the existing Supabase operation-event ledger, and a read-only admin overview RPC used by the Control Center. This intentionally reuses `public.operation_events`; it does not create a second global event table. It is the first operational foundation, not a claim that every domain is already emitting telemetry or that dashboards, anomaly detection, agent supervision, or automation are live.
 
 ## Event flow
 
@@ -63,6 +63,10 @@ Agent telemetry uses `actorType: "agent"`, `agentId`, and `agentVersion`; CREDI 
 - The event pipeline reuses existing CREDI records instead of cloning them: `operation_events` is the cross-domain operation timeline; `commerce_events` remains the commerce funnel signal source; `credi_intelligence_events` and `credi_intelligence_decisions` remain AI/module decision records; `agent_action_audit` remains the agent execution audit; and `webhook_events` remains the payment-provider webhook record. This endpoint enriches and correlates those stores rather than replacing them.
 - The ledger is append-oriented by application convention. Retention, partitioning, per-domain quotas, replay protection with a nonce store, and per-producer signing keys are follow-up hardening tasks.
 - The migration extends the existing `operation_events` table and must be reviewed, backed up and reconciled with the production/preview migration catalogs before application. This PR does not execute it.
+
+## Admin live overview
+
+The migration also defines `public.get_credi_intelligence_live_overview(window_minutes, limit)`. It validates the authenticated administrator inside a `SECURITY DEFINER` function, returns aggregated counts by severity/domain, latest minimized event projections and critical signals, and never returns raw event metadata, actor references or tenant references. The API route `/api/admin/intelligence/overview` calls the RPC using the user's session; it does not use a privileged client to bypass the function's authorization check. The admin panel polls every 30 seconds and shows an explicit pending state when the migration/RPC is not installed. This view reflects persisted rows in the shared operation timeline; it does not mean every CREDI domain is already emitting events.
 
 ## CI and release gate
 
