@@ -87,7 +87,7 @@ export async function POST(request: Request) {
   try {
     const rows = parsed.data.map(toOperationalEventRow);
     const { data, error } = await createAdminClient()
-      .from("credi_operational_events")
+      .from("operation_events")
       .upsert(rows, { onConflict: "event_id", ignoreDuplicates: true })
       .select("event_id");
 
