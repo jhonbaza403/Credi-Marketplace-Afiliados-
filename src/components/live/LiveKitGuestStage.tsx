@@ -75,6 +75,12 @@ export function LiveKitGuestStage({ roomId }: { roomId: string }) {
       const video = tracks.find(track => track.kind === Track.Kind.Video);
       if (video && videoRef.current) video.attach(videoRef.current);
       for (const track of tracks) {
+        if (!mountedRef.current) {
+          await room.disconnect();
+          for (const localTrack of tracks) localTrack.stop();
+          if (roomRef.current === room) roomRef.current = null;
+          return;
+        }
         if (track.kind === Track.Kind.Video) {
           await room.localParticipant.publishTrack(track, {
             source: Track.Source.Camera,
@@ -84,6 +90,12 @@ export function LiveKitGuestStage({ roomId }: { roomId: string }) {
         } else {
           await room.localParticipant.publishTrack(track, { source: Track.Source.Microphone });
         }
+      }
+      if (!mountedRef.current) {
+        await room.disconnect();
+        for (const track of tracks) track.stop();
+        if (roomRef.current === room) roomRef.current = null;
+        return;
       }
       setConnected(true);
       setCameraOn(true);
@@ -95,6 +107,7 @@ export function LiveKitGuestStage({ roomId }: { roomId: string }) {
       await room?.disconnect();
       for (const track of tracksRef.current) { track.detach(); track.stop(); }
       tracksRef.current = [];
+      if (!mountedRef.current) return;
       setConnected(false);
       setStatus(error instanceof Error ? error.message : "No fue posible conectar al escenario.");
     } finally {
