@@ -1,8 +1,8 @@
 # CREDI 100M — Global Social Commerce Execution Plan
 
 **Status:** planning baseline; implementation and capacity are not certified.  
-**Canonical repository:** `Bazw30/Credi-Marketplace`  
-**Historical source:** `jhonbaza403/Credi-Marketplace-Afiliados-` (preserved until migration integrity, builds and release checks are verified).  
+**Canonical working repository:** `jhonbaza403/Credi-Marketplace-Afiliados-`  
+**Secondary repository:** `Bazw30/Credi-Marketplace` is not the active integration target. Do not migrate or switch deployments until write access, repository parity, deployment ownership and release checks are independently verified.  
 **Default branch at baseline:** `main`  
 **Baseline commit:** `8260bb3492c54764b9d0d2ac82869309213a24ba`  
 **Target:** build CREDI as an international social-commerce platform with an architecture designed to scale toward 100 million registered accounts. This target does not imply 100 million concurrent users.
