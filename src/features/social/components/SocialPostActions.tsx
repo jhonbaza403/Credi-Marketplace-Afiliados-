@@ -98,7 +98,7 @@ export default function SocialPostActions({
             onClick={toggleLike}
             disabled={saving}
             aria-pressed={liked ?? undefined}
-            aria-label={liked ? "Quitar Me gusta" : "Me gusta"}
+            aria-label={liked === true ? "Quitar Me gusta" : "Me gusta"}
             className={
               "inline-flex min-h-10 items-center gap-2 rounded-xl border px-4 py-2 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)] disabled:cursor-wait disabled:opacity-60 " +
               (liked === true
