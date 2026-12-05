@@ -119,7 +119,6 @@ for (const file of files) {
     ts.forEachChild(node,visit);
   }
   visit(source);
-  if (file.startsWith("supabase/") && file.endsWith(".sql")) parseSqlEntities(file,sourceText);
   if (isRoute) {
     for (const statement of source.statements) {
       if (ts.isFunctionDeclaration(statement) && statement.name && ["GET","POST","PUT","PATCH","DELETE","OPTIONS","HEAD"].includes(statement.name.text)) {
@@ -129,6 +128,12 @@ for (const file of files) {
       }
     }
   }
+}
+
+for (const file of sqlFiles) {
+  const sourceText = fs.readFileSync(path.join(ROOT,file),"utf8");
+  addNode("file:"+file,"sql-migration-or-test",{path:file});
+  parseSqlEntities(file,sourceText);
 }
 
 for (const journey of journeys) {
