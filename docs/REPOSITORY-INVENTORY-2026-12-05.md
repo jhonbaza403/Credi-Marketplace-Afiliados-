@@ -8,7 +8,7 @@ Objetivo: una fuente de inventario para todas las áreas del repositorio; no imp
 ## 1. Estructura física detectada
 
 - Archivos: **895**.
-- Directorios: **364**.
+- Directorios: **366**.
 - Entradas (archivos + directorios): **1261**.
 - Archivos de src/: **478**.
 - Archivos de docs/: **50**.
