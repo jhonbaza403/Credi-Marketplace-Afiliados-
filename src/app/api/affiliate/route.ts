@@ -33,6 +33,31 @@ function getReferrerHost(request: Request): string | null {
   }
 }
 
+async function readBoundedJson(request: Request, maxBytes: number): Promise<unknown> {
+  if (!request.body) throw new Error('INVALID_JSON')
+  const reader = request.body.getReader()
+  const chunks: Uint8Array[] = []
+  let totalBytes = 0
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      totalBytes += value.byteLength
+      if (totalBytes > maxBytes) {
+        void reader.cancel().catch(() => undefined)
+        throw new Error('BODY_TOO_LARGE')
+      }
+      chunks.push(value)
+    }
+  } finally {
+    reader.releaseLock()
+  }
+
+  const raw = Buffer.concat(chunks.map(chunk => Buffer.from(chunk))).toString('utf8')
+  return JSON.parse(raw)
+}
+
 export async function POST(request: Request) {
   const requestId = crypto.randomUUID()
 
@@ -43,14 +68,26 @@ export async function POST(request: Request) {
       return json({ success: false, error: 'Content-Type debe ser application/json.', code: 'UNSUPPORTED_MEDIA_TYPE' }, 415)
     }
 
+    const maxBodyBytes = 16_384
+    const contentLength = request.headers.get('content-length')
+    if (contentLength !== null) {
+      const declaredBytes = Number(contentLength)
+      if (!Number.isFinite(declaredBytes) || declaredBytes < 0 || declaredBytes > maxBodyBytes) {
+        return json({ success: false, error: 'El cuerpo supera el tamaño permitido.', code: 'PAYLOAD_TOO_LARGE' }, 413)
+      }
+    }
+
     let body: Record<string, unknown>
     try {
-      const parsed: unknown = await request.json()
+      const parsed: unknown = await readBoundedJson(request, maxBodyBytes)
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
         return json({ success: false, error: 'El cuerpo debe ser un objeto JSON.', code: 'INVALID_JSON' }, 400)
       }
       body = parsed as Record<string, unknown>
-    } catch {
+    } catch (error) {
+      if (error instanceof Error && error.message === 'BODY_TOO_LARGE') {
+        return json({ success: false, error: 'El cuerpo supera el tamaño permitido.', code: 'PAYLOAD_TOO_LARGE' }, 413)
+      }
       return json({ success: false, error: 'El cuerpo no contiene JSON válido.', code: 'INVALID_JSON' }, 400)
     }
 
