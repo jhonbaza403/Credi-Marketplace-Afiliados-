@@ -99,9 +99,13 @@ La revisión de migraciones y rutas confirmó varias fuentes que deben integrars
 - public.operation_events: timeline de operaciones existente; enlazado con pedidos, pagos, afiliados, settlement, Wallet, notificaciones y eventos comerciales mediante operation_id.
 - public.commerce_events: señales del funnel comercial, incluidas vistas, carrito, checkout, órdenes y RFQ.
 - public.credi_intelligence_modules, public.credi_intelligence_events y public.credi_intelligence_decisions: catálogo de módulos y registros de señales/decisiones de inteligencia.
+- El registro de inteligencia contiene 11 códigos sembrados: CREDI-INTELLIGENCE, CREDI-CREDIT-AI, CREDI-SUPPLY-AI, CREDI-CATALOG-AI, CREDI-FLEX-AI, CREDI-LOCKER, CREDI-ESCROW, CREDI-LIVE, CREDI-AFFILIATE-AI, CREDI-REPUTATION y CREDI-AUTOMATION. Esto confirma registros/contratos SQL, no que todos los agentes estén ejecutándose.
+- public.commerce_events registra product_view, add_to_cart, checkout_started, order_created, order_paid, order_refunded, search, rfq_created y rfq_awarded.
+- public.inventory_forecasts y public.supplier_performance_daily ya existen para pronósticos de demanda y métricas diarias de proveedores; requieren verificar su población, calidad y recorridos de consumo.
 - public.agent_action_audit y public.business_automation_rules: auditoría de acciones de agentes y reglas de automatización presentes en el código/migraciones.
 - public.webhook_events: eventos de proveedores de pago, con operation_id para reconstrucción de timeline.
 - public.operation_events será la fuente común enriquecida para eventos transversales. No crear un segundo event ledger con el mismo propósito.
+- La migración de este trabajo amplía esa timeline y añade get_credi_intelligence_live_overview, una RPC de solo lectura que valida el rol admin y devuelve agregados y proyecciones minimizadas; el endpoint /api/admin/intelligence/overview y el panel refrescado cada 30 segundos ya están en el código. La vista depende de aplicar la migración en el entorno destino.
 
 Otras superficies ya encontradas: /api/operations/[operation_id], /api/commerce-events, /api/intelligence/overview, /api/admin/intelligence/overview, /api/intelligence/events, /api/agents/identity, /api/ai/agent, /api/automation/run, /automation y /admin/intelligence. La presencia de estas rutas no certifica que los flujos estén conectados de extremo a extremo.
 
@@ -118,7 +122,7 @@ Otras superficies ya encontradas: /api/operations/[operation_id], /api/commerce-
 
 | Capacidad | Lo que ya está creado | Lo que falta para certificarla |
 |---|---|---|
-| Ingesta transversal | contrato de eventos, endpoint firmado y extensión propuesta de operation_events | aplicar migración con respaldo en Preview, configurar secretos y conectar productores por dominio con delivery/retry |
+| Ingesta transversal | contrato versionado, endpoint HMAC firmado, idempotencia por event_id y extensión propuesta de operation_events | aplicar migración con respaldo en Preview, configurar secretos por entorno/productor y conectar productores por dominio con delivery/retry |
 | Grafo dinámico de operaciones | grafo estático de código y campos de correlación en timeline | correlación de eventos observados con servicios, tablas, journeys, release SHA y confianza de enlace |
 | Métricas live | API/admin RPC de resumen operativo y panel que refresca cada 30 segundos, más métricas en memoria y eventos comerciales | aplicar migración en entorno controlado, conectar productores por dominio, monitorización de disponibilidad y SLO/denominadores verificados |
 | Alertas y anomalías | severidad de eventos, errores y quality findings | reglas, umbrales, baseline, detección, deduplicación, routing, ack/escalation y runbooks |
