@@ -7,10 +7,10 @@ Objetivo: una fuente de inventario para todas las áreas del repositorio; no imp
 
 ## 1. Estructura física detectada
 
-- Archivos: **893**.
+- Archivos: **895**.
 - Directorios: **364**.
-- Entradas (archivos + directorios): **1257**.
-- Archivos de src/: **476**.
+- Entradas (archivos + directorios): **1261**.
+- Archivos de src/: **478**.
 - Archivos de docs/: **50**.
 - Archivos de scripts/: **14**.
 - Archivos de supabase/: **287**.
@@ -26,14 +26,14 @@ Objetivo: una fuente de inventario para todas las áreas del repositorio; no imp
 | public | 8 |
 | scripts | 14 |
 | sdk | 3 |
-| src | 476 |
+| src | 478 |
 | supabase | 287 |
 | tests | 21 |
 
 ## 2. Aplicación y rutas
 
 - Páginas App Router detectadas: **105**.
-- Route Handlers detectados: **93**.
+- Route Handlers detectados: **94**.
 - Archivos de convenciones de App Router (layout, loading, error, not-found, etc.): **5**.
 - Registro detallado: ../ROUTE_REGISTRY.md.
 
