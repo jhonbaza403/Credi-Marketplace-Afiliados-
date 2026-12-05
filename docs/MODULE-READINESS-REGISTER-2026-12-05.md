@@ -16,7 +16,7 @@
 
 | Módulo | Estado | Evidencia actual en el repositorio | Trabajo necesario para certificar |
 |---|---|---|---|
-| CREDI SOCIAL | PARTIAL | /social, /publish, /api/social/publish; feed, historias, reels, campañas, modelos de interacciones y auditoría Social | Probar registro/perfil, seguir/dejar de seguir, contadores, Me gusta/reacciones, comentarios/respuestas, compartir, enviar a amigo, privacidad, moderación y notificaciones con usuarios de prueba |
+| CREDI SOCIAL | PARTIAL | /social, /publish, /api/social/publish; feed, historias, reels, campañas; `feed_post_likes`, `feed_post_comments` y `get_feed_post_stats` existen con RLS; la pantalla del muro revisada muestra contenido pero no controles de interacción por publicación | Implementar y probar seguir/dejar de seguir, likes conectados a UI, comentarios moderados, enviar a amigo dentro de CREDI, compartir externo, contadores, privacidad, feed personalizado y eventos de notificación |
 | CREDI MARKET / COMMERCE | PARTIAL | Páginas de marketplace, productos, carrito, checkout, pedidos, inventario y servicios; contratos de órdenes y pagos | Completar comprador y vendedor: catálogo, variantes, stock reservado, carrito, checkout, pago de prueba, webhook, pedido, fulfilment, devolución, reembolso y reputación |
 | CREDI AFFILIATE | PARTIAL | PR #117 integrada; enlaces, atribución idempotente, ledger de comisiones y panel analítico según auditoría de cierre del 1 de diciembre | Cerrar los ocho ciclos; especialmente conversión Checkout→webhook→orden→ledger, snapshots de tasas, reversos, liquidación/payout y conciliación con Wallet/Stripe |
 | CREDI BUSINESS / B2B | PARTIAL | Páginas B2B, solicitudes RFQ, cotizaciones, selección de oferta, negociación y contratos de orden | E2E de empresa verificada→RFQ→cotización→negociación→award→orden→pago→entrega; probar aislamiento entre empresas y roles |
@@ -31,6 +31,41 @@
 | DEVELOPER PLATFORM / OAUTH / API | FOUNDATION PRESENT | Rutas de apps, claves, OAuth authorize/token, usage, webhooks y OpenAPI | E2E PKCE, scopes, expiración/revocación, rotación, aislamiento por aplicación, SSRF, rate limits, delivery receipts y documentación de contrato |
 | MOBILE / INTERNATIONAL / ACCESSIBILITY | NOT CERTIFIED | Existen diseños responsive y elementos de localización; no hay certificación de app nativa/dispositivos en la evidencia revisada | Definir clientes móviles soportados; probar dispositivos reales, idiomas, monedas, accesibilidad, localización de fechas/impuestos y soporte por país |
 | CAPACIDAD 20M / 100M | NOT CERTIFIED | Existe hoja de ruta de escalabilidad y arquitectura modular | Separar registrados, MAU/DAU, sesiones simultáneas, chat, espectadores LIVE, requests/s, eventos/s y media egress; ejecutar pruebas escalonadas con p95/p99, errores, saturación, recuperación y coste |
+
+## Auditoría ampliada de CREDI SOCIAL
+
+### Evidencia encontrada
+
+- La migración `20260915004800_add_feed_social_interactions.sql` define `feed_post_likes` con unicidad por `(post_id,user_id)` y `feed_post_comments` con longitud de comentario entre 1 y 2.000 caracteres.
+- Las políticas RLS de inserción vinculan la operación con `auth.uid()`; las migraciones posteriores limitan los likes y comentarios a publicaciones públicas, publicadas y aprobadas. El usuario puede retirar su propio like y gestionar sus propios comentarios según las políticas existentes.
+- La función `get_feed_post_stats(p_post_ids)` devuelve conteo de likes, conteo de comentarios y `liked_by_me`.
+- `src/app/social/page.tsx` consulta y representa publicaciones, reels, historias y campañas. En el código de tarjetas revisado no hay controles conectados para like, comentar, compartir ni enviar a un amigo.
+- El inventario de rutas detecta un solo handler social dedicado: `POST /api/social/publish`. No se encontró un handler separado de follow/unfollow, comentarios, likes o envío interno de publicaciones.
+- El componente `ShareModal` ofrece Web Share, copiar enlace y destinos externos. Su propio contrato no gestiona autenticación, persistencia, relaciones entre amigos ni analítica.
+- Las búsquedas de código y migraciones no localizaron una tabla de seguidores/seguidos o una relación equivalente claramente implementada.
+- La migración de notificaciones define tipos de orden, pago, afiliado, B2B, empleo, servicio, seguridad y sistema; no define un evento social específico para follow, like, comment o share.
+- Existe un limitador distribuido genérico, pero la ruta actual de publicación social no lo invoca. No se debe asumir que interacciones y publicación ya tienen protección uniforme contra abuso.
+
+### Consecuencias
+
+1. **Me gusta:** la base de datos tiene el modelo y las políticas iniciales, pero el muro no lo conecta a una interfaz funcional ni al RPC de estadísticas.
+2. **Comentarios:** existe el modelo y la validación de longitud en SQL; falta flujo de UI/API, moderación del texto, rate limiting, edición/borrado probado y pruebas adversariales.
+3. **Seguidores:** no se certifica una relación follow/follower. Se necesita primero reconciliar el modelo de perfiles, bloqueos, privacidad y políticas; después diseñar la relación única e idempotente.
+4. **Compartir con un amigo:** ShareModal y compartir enlaces externos no equivalen a enviar una publicación a un usuario o conversación CREDI. Se debe integrar con la identidad y las ACL de Chat.
+5. **Notificaciones:** no se deben emitir notificaciones sociales hasta definir deduplicación, preferencias, privacidad y control de abuso.
+
+### Secuencia técnica para cerrar Social
+
+- Fase S1: documentar el contrato de identidad/perfiles, privacidad, bloqueos y relación de seguimiento; revisar todo el historial SQL y los catálogos remotos antes de proponer una migración.
+- Fase S2: integrar likes y estadísticas al muro usando sesión autenticada, RLS, estados de carga/error y pruebas de doble clic/concurrencia.
+- Fase S3: exponer comentarios mediante una ruta autenticada con CSRF, validación, rate limiting distribuido, moderación y límites de paginación.
+- Fase S4: añadir follow/unfollow con unicidad, prevención de auto-seguimiento, privacidad, bloqueos y notificaciones idempotentes.
+- Fase S5: implementar compartir interno mediante permisos de CREDI CHAT; mantener compartir externo como capacidad separada.
+- Fase S6: certificar feed personalizado, contadores, privacidad, notificaciones, accesibilidad y carga con dos cuentas de prueba y un conjunto de pruebas de autorización negativa.
+
+**Bloqueo de datos:** no crear ni ejecutar migraciones para este alcance hasta completar respaldo verificable de Production y Preview, reconciliar las versiones divergentes y probar restauración. No modificar RLS existente a ciegas.
+
+---
 
 ## Detalle Affiliate — ocho ciclos
 
