@@ -1,0 +1,5801 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedBy": "scripts/generate-credi-complete-inventory.mjs",
+  "purpose": "Manifesto físico completo. La presencia de un archivo prueba descubrimiento, no funcionalidad ni certificación.",
+  "counts": {
+    "files": 893,
+    "directories": 364,
+    "entries": 1257
+  },
+  "roots": {
+    ".github": {
+      "files": 11,
+      "directories": 1
+    },
+    "(root)": {
+      "files": 21,
+      "directories": 9
+    },
+    "config": {
+      "files": 2,
+      "directories": 0
+    },
+    "docs": {
+      "files": 50,
+      "directories": 5
+    },
+    "public": {
+      "files": 8,
+      "directories": 2
+    },
+    "scripts": {
+      "files": 14,
+      "directories": 0
+    },
+    "sdk": {
+      "files": 3,
+      "directories": 4
+    },
+    "src": {
+      "files": 476,
+      "directories": 331
+    },
+    "supabase": {
+      "files": 287,
+      "directories": 9
+    },
+    "tests": {
+      "files": 21,
+      "directories": 3
+    }
+  },
+  "extensions": {
+    ".css": 4,
+    ".disabled": 2,
+    ".example": 1,
+    ".gitignore": 1,
+    ".js": 1,
+    ".json": 9,
+    ".md": 51,
+    ".mjs": 17,
+    ".node-version": 1,
+    ".nvmrc": 1,
+    ".png": 1,
+    ".py": 1,
+    ".sql": 280,
+    ".svg": 9,
+    ".toml": 1,
+    ".ts": 302,
+    ".tsx": 196,
+    ".txt": 2,
+    ".vercelignore": 1,
+    ".yml": 10,
+    "[no-extension]": 2
+  },
+  "directories": [
+    ".github",
+    ".github/workflows",
+    "config",
+    "docs",
+    "docs/audits",
+    "docs/legal",
+    "docs/live",
+    "docs/supabase",
+    "docs/supabase/migration-archive",
+    "public",
+    "public/.well-known",
+    "public/visuals",
+    "scripts",
+    "sdk",
+    "sdk/javascript",
+    "sdk/python",
+    "sdk/typescript",
+    "sdk/typescript/src",
+    "src",
+    "src/app",
+    "src/app/.well-known",
+    "src/app/.well-known/credi-agent",
+    "src/app/(auth)",
+    "src/app/(auth)/auth",
+    "src/app/(auth)/auth/callback",
+    "src/app/(auth)/auth/error",
+    "src/app/(auth)/auth/logout",
+    "src/app/(auth)/forgot-password",
+    "src/app/(auth)/login",
+    "src/app/(auth)/register",
+    "src/app/(auth)/reset-password",
+    "src/app/(auth)/verify",
+    "src/app/(public)",
+    "src/app/(public)/account",
+    "src/app/(public)/affiliate",
+    "src/app/(public)/affiliate-ai",
+    "src/app/(public)/b2b",
+    "src/app/(public)/b2b/[id]",
+    "src/app/(public)/b2b/publish",
+    "src/app/(public)/cart",
+    "src/app/(public)/categorias",
+    "src/app/(public)/checkout",
+    "src/app/(public)/checkout/payment",
+    "src/app/(public)/checkout/success",
+    "src/app/(public)/explorar",
+    "src/app/(public)/jobs",
+    "src/app/(public)/jobs/create",
+    "src/app/(public)/magazines",
+    "src/app/(public)/marketplace",
+    "src/app/(public)/marketplace/products",
+    "src/app/(public)/marketplace/products/[slug]",
+    "src/app/(public)/ofertas",
+    "src/app/(public)/orders",
+    "src/app/(public)/productos",
+    "src/app/(public)/products",
+    "src/app/(public)/products/[id]",
+    "src/app/(public)/products/detail",
+    "src/app/(public)/registro",
+    "src/app/(public)/search",
+    "src/app/(public)/sellers",
+    "src/app/(public)/services",
+    "src/app/(public)/servicios",
+    "src/app/(public)/soporte",
+    "src/app/(public)/vender",
+    "src/app/(public)/videos",
+    "src/app/abastecimiento",
+    "src/app/abastecimiento/[id]",
+    "src/app/account",
+    "src/app/account/verificacion",
+    "src/app/admin",
+    "src/app/admin/compliance",
+    "src/app/admin/intelligence",
+    "src/app/admin/quality",
+    "src/app/analytics",
+    "src/app/api",
+    "src/app/api/admin",
+    "src/app/api/admin/compliance",
+    "src/app/api/affiliate",
+    "src/app/api/affiliate/analytics",
+    "src/app/api/agent",
+    "src/app/api/agent/v1",
+    "src/app/api/agent/v1/catalog",
+    "src/app/api/agentic",
+    "src/app/api/agentic/catalog",
+    "src/app/api/agents",
+    "src/app/api/agents/identity",
+    "src/app/api/ai",
+    "src/app/api/ai/agent",
+    "src/app/api/ai/assistant",
+    "src/app/api/ai/product-publisher",
+    "src/app/api/analytics",
+    "src/app/api/analytics/predictive",
+    "src/app/api/apps",
+    "src/app/api/apps/marketplace",
+    "src/app/api/apps/marketplace/[id]",
+    "src/app/api/apps/marketplace/[id]/install",
+    "src/app/api/apps/marketplace/[id]/reviews",
+    "src/app/api/automation",
+    "src/app/api/automation/run",
+    "src/app/api/b2b",
+    "src/app/api/b2b/access",
+    "src/app/api/b2b/awards",
+    "src/app/api/b2b/awards/[id]",
+    "src/app/api/b2b/awards/[id]/order",
+    "src/app/api/b2b/payments",
+    "src/app/api/b2b/payments/crypto",
+    "src/app/api/b2b/products",
+    "src/app/api/b2b/rfqs",
+    "src/app/api/b2b/rfqs/[id]",
+    "src/app/api/b2b/rfqs/[id]/quotes",
+    "src/app/api/b2b/rfqs/[id]/quotes/select",
+    "src/app/api/billing",
+    "src/app/api/billing/activate-free",
+    "src/app/api/billing/checkout",
+    "src/app/api/billing/order-checkout",
+    "src/app/api/billing/subscription",
+    "src/app/api/billing/webhook",
+    "src/app/api/catalog",
+    "src/app/api/chat",
+    "src/app/api/chat/media",
+    "src/app/api/chat/turn",
+    "src/app/api/checkout",
+    "src/app/api/commerce-events",
+    "src/app/api/commerce-studio",
+    "src/app/api/commerce-studio/generate",
+    "src/app/api/compliance",
+    "src/app/api/compliance/document",
+    "src/app/api/compliance/kyb",
+    "src/app/api/compliance/kyc",
+    "src/app/api/compliance/status",
+    "src/app/api/compliance/upload",
+    "src/app/api/credi-flex",
+    "src/app/api/developer",
+    "src/app/api/developer/apps",
+    "src/app/api/developer/apps/[id]",
+    "src/app/api/developer/apps/[id]/keys",
+    "src/app/api/developer/oauth",
+    "src/app/api/developer/oauth/authorize",
+    "src/app/api/developer/oauth/token",
+    "src/app/api/developer/usage",
+    "src/app/api/developer/webhooks",
+    "src/app/api/disputes",
+    "src/app/api/disputes/[id]",
+    "src/app/api/disputes/[id]/events",
+    "src/app/api/disputes/[id]/evidence",
+    "src/app/api/disputes/[id]/resolve",
+    "src/app/api/escrow",
+    "src/app/api/health",
+    "src/app/api/intelligence",
+    "src/app/api/intelligence/events",
+    "src/app/api/intelligence/overview",
+    "src/app/api/inventory",
+    "src/app/api/inventory/forecast",
+    "src/app/api/live",
+    "src/app/api/live/chat",
+    "src/app/api/live/cloudflare-webhook",
+    "src/app/api/live/products",
+    "src/app/api/live/stream",
+    "src/app/api/locker",
+    "src/app/api/marketing",
+    "src/app/api/marketing/campaigns",
+    "src/app/api/marketing/campaigns/[id]",
+    "src/app/api/marketing/campaigns/[id]/creatives",
+    "src/app/api/markets",
+    "src/app/api/negotiations",
+    "src/app/api/negotiations/[id]",
+    "src/app/api/negotiations/[id]/accept",
+    "src/app/api/negotiations/[id]/auto",
+    "src/app/api/operations",
+    "src/app/api/operations/[operation_id]",
+    "src/app/api/orders",
+    "src/app/api/payments",
+    "src/app/api/payments/coinbase",
+    "src/app/api/payments/coinbase/webhook",
+    "src/app/api/payments/orchestrator",
+    "src/app/api/payments/rails",
+    "src/app/api/payments/rails/confirm",
+    "src/app/api/payments/webhook",
+    "src/app/api/product-graph",
+    "src/app/api/product-graph/[id]",
+    "src/app/api/products",
+    "src/app/api/ratings",
+    "src/app/api/risk",
+    "src/app/api/risk/signal",
+    "src/app/api/security",
+    "src/app/api/security/passkey",
+    "src/app/api/security/passkey/sync",
+    "src/app/api/security/profile-verification",
+    "src/app/api/social",
+    "src/app/api/social/publish",
+    "src/app/api/stripe",
+    "src/app/api/stripe/connect",
+    "src/app/api/stripe/connect/account-link",
+    "src/app/api/stripe/connect/create-account",
+    "src/app/api/stripe/connect/status",
+    "src/app/api/v1",
+    "src/app/api/v1/catalog",
+    "src/app/api/v1/checkout",
+    "src/app/api/v1/checkout/intent",
+    "src/app/api/v1/openapi",
+    "src/app/api/wallet",
+    "src/app/apps",
+    "src/app/automation",
+    "src/app/business-os",
+    "src/app/catalog",
+    "src/app/catalogo-video",
+    "src/app/chat",
+    "src/app/comercio",
+    "src/app/commerce-studio",
+    "src/app/compras-mayoristas",
+    "src/app/consumer-rights",
+    "src/app/contacto",
+    "src/app/cookies",
+    "src/app/credi-flex",
+    "src/app/dashboard",
+    "src/app/dashboard/admin",
+    "src/app/dashboard/affiliate",
+    "src/app/dashboard/affiliate/links",
+    "src/app/dashboard/b2b",
+    "src/app/dashboard/b2b/orders",
+    "src/app/dashboard/compliance",
+    "src/app/dashboard/orders",
+    "src/app/dashboard/profile",
+    "src/app/dashboard/reputation",
+    "src/app/dashboard/seller",
+    "src/app/dashboard/settings",
+    "src/app/developer",
+    "src/app/disputas",
+    "src/app/ecosistema-avanzado",
+    "src/app/escrow",
+    "src/app/free",
+    "src/app/gestion-empresarial",
+    "src/app/historias",
+    "src/app/intelligence",
+    "src/app/internacional",
+    "src/app/inventario",
+    "src/app/jobs",
+    "src/app/legal",
+    "src/app/legal/advertising",
+    "src/app/legal/sellers",
+    "src/app/live",
+    "src/app/locker",
+    "src/app/marketing",
+    "src/app/mercados-conectados",
+    "src/app/negociaciones",
+    "src/app/pagos",
+    "src/app/partners",
+    "src/app/pricing",
+    "src/app/privacy",
+    "src/app/product-graph",
+    "src/app/products",
+    "src/app/products/create",
+    "src/app/proveedores-verificados",
+    "src/app/publish",
+    "src/app/red-comercial",
+    "src/app/security",
+    "src/app/security/operations",
+    "src/app/security/operations/[operation_id]",
+    "src/app/seller",
+    "src/app/seller/b2b",
+    "src/app/social",
+    "src/app/terms",
+    "src/app/wallet",
+    "src/components",
+    "src/components/admin",
+    "src/components/advanced",
+    "src/components/affiliate",
+    "src/components/ai",
+    "src/components/auth",
+    "src/components/chat",
+    "src/components/checkout",
+    "src/components/compliance",
+    "src/components/dashboard",
+    "src/components/layout",
+    "src/components/live",
+    "src/components/marketplace",
+    "src/components/media",
+    "src/components/notifications",
+    "src/components/observability",
+    "src/components/orders",
+    "src/components/payments",
+    "src/components/portal",
+    "src/components/reputation",
+    "src/components/seller",
+    "src/components/ui",
+    "src/components/user",
+    "src/config",
+    "src/context",
+    "src/features",
+    "src/features/account",
+    "src/features/account/components",
+    "src/features/affiliate",
+    "src/features/affiliate/data",
+    "src/features/ai",
+    "src/features/auth",
+    "src/features/auth/components",
+    "src/features/auth/services",
+    "src/features/marketing",
+    "src/features/marketplace",
+    "src/features/marketplace/components",
+    "src/features/payments",
+    "src/features/recommendation",
+    "src/features/social",
+    "src/features/social/components",
+    "src/features/subscriptions",
+    "src/hooks",
+    "src/i18n",
+    "src/i18n/hooks",
+    "src/lib",
+    "src/lib/agents",
+    "src/lib/ai",
+    "src/lib/api",
+    "src/lib/auth",
+    "src/lib/billing",
+    "src/lib/cache",
+    "src/lib/cloudflare",
+    "src/lib/compliance",
+    "src/lib/database",
+    "src/lib/intelligence",
+    "src/lib/logging",
+    "src/lib/oauth",
+    "src/lib/observability",
+    "src/lib/orders",
+    "src/lib/payments",
+    "src/lib/portal",
+    "src/lib/search",
+    "src/lib/security",
+    "src/lib/social",
+    "src/lib/storage",
+    "src/lib/supabase",
+    "src/lib/taxation",
+    "src/lib/utils",
+    "src/lib/validation",
+    "src/lib/validators",
+    "src/schemas",
+    "src/services",
+    "src/services/affiliates",
+    "src/services/ai",
+    "src/services/auth",
+    "src/services/b2b",
+    "src/services/cart",
+    "src/services/checkout",
+    "src/services/inventory",
+    "src/services/notifications",
+    "src/services/orders",
+    "src/services/payments",
+    "src/services/products",
+    "src/services/users",
+    "src/styles",
+    "src/types",
+    "supabase",
+    "supabase/functions",
+    "supabase/functions/_shared",
+    "supabase/functions/health",
+    "supabase/functions/media-upload",
+    "supabase/legacy-migrations",
+    "supabase/migrations",
+    "supabase/seed",
+    "supabase/tests",
+    "supabase/tests/integration",
+    "tests",
+    "tests/e2e",
+    "tests/integracion",
+    "tests/unit"
+  ],
+  "files": [
+    {
+      "path": ".env.example",
+      "root": "(root)",
+      "extension": ".example",
+      "surface": "environment-variable-contract"
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "root": ".github",
+      "extension": "[no-extension]",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "root": ".github",
+      "extension": ".yml",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "root": ".github",
+      "extension": ".yml",
+      "surface": "ci-security-deploy"
+    },
+    {
+      "path": ".github/workflows/codeql.yml",
+      "root": ".github",
+      "extension": ".yml",
+      "surface": "ci-security-deploy"
+    },
+    {
+      "path": ".github/workflows/dependency-review.yml",
+      "root": ".github",
+      "extension": ".yml",
+      "surface": "ci-security-deploy"
+    },
+    {
+      "path": ".github/workflows/deploy.yml",
+      "root": ".github",
+      "extension": ".yml",
+      "surface": "ci-security-deploy"
+    },
+    {
+      "path": ".github/workflows/preview-gate.yml",
+      "root": ".github",
+      "extension": ".yml",
+      "surface": "ci-security-deploy"
+    },
+    {
+      "path": ".github/workflows/production-e2e.yml",
+      "root": ".github",
+      "extension": ".yml",
+      "surface": "ci-security-deploy"
+    },
+    {
+      "path": ".github/workflows/secrets.yml",
+      "root": ".github",
+      "extension": ".yml",
+      "surface": "ci-security-deploy"
+    },
+    {
+      "path": ".github/workflows/security.yml",
+      "root": ".github",
+      "extension": ".yml",
+      "surface": "ci-security-deploy"
+    },
+    {
+      "path": ".github/workflows/vercel-platform-admin.yml",
+      "root": ".github",
+      "extension": ".yml",
+      "surface": "ci-security-deploy"
+    },
+    {
+      "path": ".gitignore",
+      "root": "(root)",
+      "extension": ".gitignore",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": ".node-version",
+      "root": "(root)",
+      "extension": ".node-version",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": ".nvmrc",
+      "root": "(root)",
+      "extension": ".nvmrc",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": ".vercelignore",
+      "root": "(root)",
+      "extension": ".vercelignore",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "AGENTS.md",
+      "root": "(root)",
+      "extension": ".md",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "config/credi-intelligence-domains.json",
+      "root": "config",
+      "extension": ".json",
+      "surface": "domain-contract-or-configuration"
+    },
+    {
+      "path": "config/credi-journey-contracts.json",
+      "root": "config",
+      "extension": ".json",
+      "surface": "domain-contract-or-configuration"
+    },
+    {
+      "path": "docs/api.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/api.svg",
+      "root": "docs",
+      "extension": ".svg",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/ARCHITECTURE-CONSTITUTION.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/architecture.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/architecture.svg",
+      "root": "docs",
+      "extension": ".svg",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/AUDIT-360-CREDI-2026-09-22.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/AUDIT-REPAIR-NOTES.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/AUDIT-REPORT.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/AUDIT-STRATEGIC-DEPURATION-CREDI-1.0.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/audits/2026-12-01-affiliate-growth-closure.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/BUILD-INSTRUCTIONS.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/BUILD-VERIFICATION.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/compliance.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/CREDI_SOCIAL_AUDIT_2026.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/CREDI-100M-EXECUTION-PLAN.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/CREDI-AI-ARCHITECTURE.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/CREDI-COMPLETE-ECOSYSTEM-INVENTORY.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/credi-intelligence-architecture.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/CREDI-INTELLIGENCE-CONTROL-CENTER.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/CREDI-INTELLIGENCE-GRAPH.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/CREDI-OPERATIONAL-EVENT-INGESTION.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/CREDI-PORTAL-ARCHITECTURE.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/CREDI-REPOSITORY-FILE-MANIFEST.json",
+      "root": "docs",
+      "extension": ".json",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/CREDI-TRACEABILITY-MODEL.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/database.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/database.svg",
+      "root": "docs",
+      "extension": ".svg",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/deployment.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/deployment.svg",
+      "root": "docs",
+      "extension": ".svg",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/DEVELOPMENT-WORKFLOW.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/ECOSYSTEM-GOVERNANCE.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/ENGINEERING-HARDENING-ROADMAP.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/ENGINEERING-HARDENING-STATUS.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/legal/jurisdiction-matrix.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/live/credi-live-studio-implementation-blueprint.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/live/credi-live-studio-ultra-premium.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/MODULE-READINESS-REGISTER-2026-12-05.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/platform-github-vercel.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/README.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/REPOSITORY-INVENTORY-2026-12-05.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/ROUTING-CANONICAL.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/security.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/security.svg",
+      "root": "docs",
+      "extension": ".svg",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/social-publishing.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/supabase/migration-archive/20261012080000_guard_social_moderation_fields.sql.disabled",
+      "root": "docs",
+      "extension": ".disabled",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/supabase/migration-archive/20261012150000_enable_live_realtime_publication.sql.disabled",
+      "root": "docs",
+      "extension": ".disabled",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/supabase/migration-archive/README.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/supabase/preview-migration-reconciliation-2026-11-05.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/supabase/production-preview-promotion-audit-2026-11-06.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/SUPABASE_MIGRATIONS_GOVERNANCE.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/supabase-migrations-audit.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "root": "(root)",
+      "extension": ".mjs",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "LICENSE",
+      "root": "(root)",
+      "extension": "[no-extension]",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "next-env.d.ts",
+      "root": "(root)",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "next.config.ts",
+      "root": "(root)",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "package-lock.json",
+      "root": "(root)",
+      "extension": ".json",
+      "surface": "dependency-contract"
+    },
+    {
+      "path": "package.json",
+      "root": "(root)",
+      "extension": ".json",
+      "surface": "dependency-contract"
+    },
+    {
+      "path": "playwright.config.ts",
+      "root": "(root)",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "postcss.config.mjs",
+      "root": "(root)",
+      "extension": ".mjs",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "public/.well-known/security.txt",
+      "root": "public",
+      "extension": ".txt",
+      "surface": "public-asset-or-well-known"
+    },
+    {
+      "path": "public/logo.png",
+      "root": "public",
+      "extension": ".png",
+      "surface": "public-asset-or-well-known"
+    },
+    {
+      "path": "public/manifest.json",
+      "root": "public",
+      "extension": ".json",
+      "surface": "public-asset-or-well-known"
+    },
+    {
+      "path": "public/security.txt",
+      "root": "public",
+      "extension": ".txt",
+      "surface": "public-asset-or-well-known"
+    },
+    {
+      "path": "public/visuals/credi-social-network.svg",
+      "root": "public",
+      "extension": ".svg",
+      "surface": "public-asset-or-well-known"
+    },
+    {
+      "path": "public/visuals/marketplace-01.svg",
+      "root": "public",
+      "extension": ".svg",
+      "surface": "public-asset-or-well-known"
+    },
+    {
+      "path": "public/visuals/marketplace-02.svg",
+      "root": "public",
+      "extension": ".svg",
+      "surface": "public-asset-or-well-known"
+    },
+    {
+      "path": "public/visuals/marketplace-03.svg",
+      "root": "public",
+      "extension": ".svg",
+      "surface": "public-asset-or-well-known"
+    },
+    {
+      "path": "README.md",
+      "root": "(root)",
+      "extension": ".md",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "ROUTE_REGISTRY.md",
+      "root": "(root)",
+      "extension": ".md",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "scripts/audit-api-security.mjs",
+      "root": "scripts",
+      "extension": ".mjs",
+      "surface": "engineering-tooling"
+    },
+    {
+      "path": "scripts/audit-credi-traceability.mjs",
+      "root": "scripts",
+      "extension": ".mjs",
+      "surface": "engineering-tooling"
+    },
+    {
+      "path": "scripts/audit-ecosystem-governance.mjs",
+      "root": "scripts",
+      "extension": ".mjs",
+      "surface": "engineering-tooling"
+    },
+    {
+      "path": "scripts/audit-env.mjs",
+      "root": "scripts",
+      "extension": ".mjs",
+      "surface": "engineering-tooling"
+    },
+    {
+      "path": "scripts/audit-menu-routes.mjs",
+      "root": "scripts",
+      "extension": ".mjs",
+      "surface": "engineering-tooling"
+    },
+    {
+      "path": "scripts/audit-platform-config.mjs",
+      "root": "scripts",
+      "extension": ".mjs",
+      "surface": "engineering-tooling"
+    },
+    {
+      "path": "scripts/audit-routes.mjs",
+      "root": "scripts",
+      "extension": ".mjs",
+      "surface": "engineering-tooling"
+    },
+    {
+      "path": "scripts/audit-supabase-migrations.mjs",
+      "root": "scripts",
+      "extension": ".mjs",
+      "surface": "engineering-tooling"
+    },
+    {
+      "path": "scripts/build-credi-intelligence-graph.mjs",
+      "root": "scripts",
+      "extension": ".mjs",
+      "surface": "engineering-tooling"
+    },
+    {
+      "path": "scripts/generate-credi-complete-inventory.mjs",
+      "root": "scripts",
+      "extension": ".mjs",
+      "surface": "engineering-tooling"
+    },
+    {
+      "path": "scripts/generate-repository-inventory.mjs",
+      "root": "scripts",
+      "extension": ".mjs",
+      "surface": "engineering-tooling"
+    },
+    {
+      "path": "scripts/security-audit.mjs",
+      "root": "scripts",
+      "extension": ".mjs",
+      "surface": "engineering-tooling"
+    },
+    {
+      "path": "scripts/vercel-ignore-build.mjs",
+      "root": "scripts",
+      "extension": ".mjs",
+      "surface": "engineering-tooling"
+    },
+    {
+      "path": "scripts/verify-structure.mjs",
+      "root": "scripts",
+      "extension": ".mjs",
+      "surface": "engineering-tooling"
+    },
+    {
+      "path": "scripts-verify.mjs",
+      "root": "(root)",
+      "extension": ".mjs",
+      "surface": "engineering-tooling"
+    },
+    {
+      "path": "sdk/javascript/index.js",
+      "root": "sdk",
+      "extension": ".js",
+      "surface": "developer-sdk"
+    },
+    {
+      "path": "sdk/python/credi_client.py",
+      "root": "sdk",
+      "extension": ".py",
+      "surface": "developer-sdk"
+    },
+    {
+      "path": "sdk/typescript/src/index.ts",
+      "root": "sdk",
+      "extension": ".ts",
+      "surface": "developer-sdk"
+    },
+    {
+      "path": "SECURITY.md",
+      "root": "(root)",
+      "extension": ".md",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/app/.well-known/credi-agent/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(auth)/auth/callback/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(auth)/auth/error/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(auth)/auth/logout/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(auth)/forgot-password/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(auth)/login/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(auth)/register/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(auth)/reset-password/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(auth)/verify/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/account/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/affiliate/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/affiliate-ai/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/b2b/[id]/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/b2b/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/b2b/publish/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/cart/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/categorias/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/checkout/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/checkout/payment/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/checkout/success/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/explorar/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/jobs/create/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/magazines/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/marketplace/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/marketplace/products/[slug]/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/ofertas/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/orders/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/productos/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/products/[id]/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/products/detail/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/products/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/registro/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/search/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/sellers/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/services/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/servicios/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/soporte/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/vender/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/(public)/videos/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/abastecimiento/[id]/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/abastecimiento/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/account/verificacion/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/admin/compliance/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/admin/intelligence/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/admin/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/admin/quality/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/analytics/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/api/admin/compliance/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/affiliate/analytics/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/affiliate/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/agent/v1/catalog/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/agentic/catalog/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/agents/identity/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/ai/agent/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/ai/assistant/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/ai/product-publisher/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/ai/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/analytics/predictive/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/apps/marketplace/[id]/install/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/apps/marketplace/[id]/reviews/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/apps/marketplace/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/automation/run/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/b2b/access/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/b2b/awards/[id]/order/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/b2b/payments/crypto/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/b2b/products/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/b2b/rfqs/[id]/quotes/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/b2b/rfqs/[id]/quotes/select/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/b2b/rfqs/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/billing/activate-free/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/billing/checkout/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/billing/order-checkout/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/billing/subscription/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/billing/webhook/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/catalog/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/chat/media/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/chat/turn/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/checkout/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/commerce-events/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/commerce-studio/generate/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/compliance/document/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/compliance/kyb/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/compliance/kyc/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/compliance/status/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/compliance/upload/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/credi-flex/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/developer/apps/[id]/keys/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/developer/apps/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/developer/oauth/authorize/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/developer/oauth/token/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/developer/usage/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/developer/webhooks/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/disputes/[id]/events/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/disputes/[id]/evidence/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/disputes/[id]/resolve/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/disputes/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/escrow/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/health/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/intelligence/events/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/intelligence/overview/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/inventory/forecast/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/live/chat/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/live/cloudflare-webhook/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/live/products/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/live/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/live/stream/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/locker/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/marketing/campaigns/[id]/creatives/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/marketing/campaigns/[id]/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/marketing/campaigns/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/markets/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/negotiations/[id]/accept/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/negotiations/[id]/auto/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/negotiations/[id]/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/negotiations/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/operations/[operation_id]/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/orders/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/payments/coinbase/webhook/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/payments/orchestrator/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/payments/rails/confirm/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/payments/rails/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/payments/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/payments/webhook/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/product-graph/[id]/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/products/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/ratings/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/risk/signal/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/security/passkey/sync/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/security/profile-verification/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/social/publish/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/stripe/connect/account-link/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/stripe/connect/create-account/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/stripe/connect/status/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/v1/catalog/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/v1/checkout/intent/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/v1/openapi/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/api/wallet/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
+      "path": "src/app/apps/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/automation/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/business-os/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/catalog/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/catalogo-video/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/chat/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/comercio/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/commerce-studio/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/compras-mayoristas/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/consumer-rights/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/contacto/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/cookies/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/credi-flex/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/dashboard/admin/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/dashboard/affiliate/links/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/dashboard/affiliate/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/dashboard/b2b/orders/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/dashboard/b2b/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/dashboard/compliance/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/dashboard/orders/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/dashboard/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/dashboard/profile/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/dashboard/reputation/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/dashboard/seller/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/dashboard/settings/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/developer/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/disputas/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/ecosistema-avanzado/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/error.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/escrow/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/free/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/gestion-empresarial/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/global-error.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/globals.css",
+      "root": "src",
+      "extension": ".css",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/historias/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/intelligence/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/internacional/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/inventario/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/jobs/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/legal/advertising/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/legal/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/legal/sellers/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/live/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/loading.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/locker/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/marketing/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/mercados-conectados/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/negociaciones/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/not-found.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/pagos/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/partners/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/pricing/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/privacy/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/product-graph/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/products/create/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/proveedores-verificados/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/publish/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/red-comercial/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/robots.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/security/operations/[operation_id]/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/security/operations/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/security/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/seller/b2b/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/sitemap.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/social/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/terms/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/wallet/page.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/components/admin/AdminDashboard.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/admin/ComplianceQueue.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/admin/IntelligenceControlCenter.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/advanced/ModuleShell.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/affiliate/AffiliateApplicationForm.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/affiliate/AffiliateCard.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/affiliate/AffiliateCopyButton.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/affiliate/AffiliateLinksWorkspace.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/affiliate/AffiliateProductPanel.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/affiliate/ExternalAffiliateLinks.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/affiliate/ShareModal.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/ai/AIAssistant.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/ai/AIChatMessage.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/ai/AIInput.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/auth/LoginForm.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/chat/CrediBusinessCall.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/chat/CrediBusinessCallTurn.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/chat/CrediBusinessChat.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/chat/CrediCallManager.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/chat/CrediChat.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/chat/CrediChatInteractionLayer.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/chat/CrediContactDirectory.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/chat/CrediGlobalCallManager.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/chat/CrediLiveChatPanel.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/checkout/B2BCheckoutModal.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/checkout/CheckoutSummary.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/checkout/PaymentRailPanel.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/checkout/PaymentSelector.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/checkout/StripeCheckoutForm.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/compliance/ComplianceCenter.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/dashboard/BusinessControlCenter.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/dashboard/DashboardPage.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/Hero.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/layout/CrediQuickAccess.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/layout/Footer.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/layout/Header.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/layout/HeroPortal.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/layout/MarketplaceAtmosphere.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/layout/MobileMenu.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/layout/Navbar.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/live/CrediLiveChat.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/marketplace/B2BMarketplace.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/marketplace/B2BProductPublisher.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/marketplace/ProductGrid.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/marketplace/ProductPublishCopilot.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/marketplace/ProductPublisher.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/marketplace/RegionSelector.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/marketplace/ShortsFeed.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/marketplace/TrendsPanel.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/media/MarketplaceMediaUploader.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/notifications/NotificationBell.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/notifications/NotificationCenter.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/notifications/NotificationItem.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/observability/VercelTelemetry.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/orders/OrderCard.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/orders/OrderStatusBadge.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/orders/OrderTimeline.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/orders/OrderTracking.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/payments/PaymentMethodCard.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/payments/PaymentStatus.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/payments/RefundModal.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/portal/DomainBridge.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/reputation/TransactionRatingCard.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/seller/B2BMarketplace.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/seller/B2BProductForm.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/seller/SellerDashboard.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/ui/Badge.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/ui/Button.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/ui/Card.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/ui/index.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/ui/Input.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/ui/Modal.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/ui/Spinner.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/user/RatingModal.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/user/UserProfileCard.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/user/UserReputationBadge.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/config/affiliate.config.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/config/ai.config.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/config/app.config.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/config/compliance.config.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/config/constants.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/config/database.config.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/config/index.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/config/jurisdictions.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/config/navigation.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/config/payment.config.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/config/permissions.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/config/portal.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/config/routes.config.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/config/security.config.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/config/site.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/config/social-publishing.config.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/context/AuthContext.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-context"
+    },
+    {
+      "path": "src/context/CartContext.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-context"
+    },
+    {
+      "path": "src/context/index.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-context"
+    },
+    {
+      "path": "src/context/LanguageContext.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-context"
+    },
+    {
+      "path": "src/context/RegionContext.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "application-context"
+    },
+    {
+      "path": "src/env.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/features/account/components/AccountCenter.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "feature-module"
+    },
+    {
+      "path": "src/features/affiliate/data/products.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "feature-module"
+    },
+    {
+      "path": "src/features/ai/gemini.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "feature-module"
+    },
+    {
+      "path": "src/features/auth/components/LoginForm.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "feature-module"
+    },
+    {
+      "path": "src/features/auth/components/SecuritySettings.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "feature-module"
+    },
+    {
+      "path": "src/features/auth/services/authService.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "feature-module"
+    },
+    {
+      "path": "src/features/marketing/MarketingCreativeBuilder.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "feature-module"
+    },
+    {
+      "path": "src/features/marketing/MarketingStudio.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "feature-module"
+    },
+    {
+      "path": "src/features/marketplace/components/ProductCard.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "feature-module"
+    },
+    {
+      "path": "src/features/marketplace/components/ProductShare.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "feature-module"
+    },
+    {
+      "path": "src/features/payments/commissions.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "feature-module"
+    },
+    {
+      "path": "src/features/recommendation/index.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "feature-module"
+    },
+    {
+      "path": "src/features/social/components/PublishCenter.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "feature-module"
+    },
+    {
+      "path": "src/features/subscriptions/plans.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "feature-module"
+    },
+    {
+      "path": "src/hooks/index.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-hook"
+    },
+    {
+      "path": "src/hooks/use-auth.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-hook"
+    },
+    {
+      "path": "src/hooks/use-cart.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-hook"
+    },
+    {
+      "path": "src/hooks/use-products.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-hook"
+    },
+    {
+      "path": "src/hooks/use-user.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-hook"
+    },
+    {
+      "path": "src/i18n/config.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "internationalization"
+    },
+    {
+      "path": "src/i18n/hooks/use-auth.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "internationalization"
+    },
+    {
+      "path": "src/i18n/hooks/use-cart.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "internationalization"
+    },
+    {
+      "path": "src/i18n/hooks/use-products.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "internationalization"
+    },
+    {
+      "path": "src/i18n/hooks/use-user.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "internationalization"
+    },
+    {
+      "path": "src/i18n/index.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "internationalization"
+    },
+    {
+      "path": "src/lib/agents/auth.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/ai/agent-permissions.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/ai/gemini.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/ai/limits.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/ai/openai.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/ai/product-assistant.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/api/contract.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/app-url.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/auth/account-access.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/auth/api-account-access.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/auth/guards.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/auth/permissions.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/auth/redirects.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/auth/roles.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/auth/session.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/billing/plans.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/billing/stripe.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/cache/index.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/cache/README.md",
+      "root": "src",
+      "extension": ".md",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/cache/types.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/cloudflare/stream.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/compliance/validation.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/database/index.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/database/mutations.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/database/queries.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/database/server.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/database/test-runtime.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/index.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/intelligence/operational-events.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/logging/index.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/logging/README.md",
+      "root": "src",
+      "extension": ".md",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/logging/types.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/oauth/pkce.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/observability/errors.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/observability/logger.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/observability/metrics.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/observability/request-context.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/observability/request-id.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/orders/calculate-order.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/orders/create-order.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/orders/validate-order.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/payments/coinbase-business.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/payments/constants.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/payments/gateway.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/payments/orchestrator.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/payments/rail-service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/payments/signatures.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/payments/stripe-connect.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/payments/stripe.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/payments/types.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/payments/validate-payment.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/payments/webhook.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/portal/operation-context.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/search/postgrest-filter.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/security/audit.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/security/auth.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/security/cors.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/security/csrf.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/security/headers.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/security/rate-limit.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/security/sanitize.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/security/webhook-url.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/security.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/social/publishing.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/storage/credibusiness-chat-media.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/storage/index.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/storage/marketplace-media.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/storage/README.md",
+      "root": "src",
+      "extension": ".md",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/storage/types.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/supabase/admin.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/supabase/client.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/supabase/server.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/taxation/engine.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/utils/constants.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/utils/currency.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/utils/dates.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/utils/errors.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/utils/format.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/utils/formatters.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/utils/hashing.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/utils/helpers.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/utils/index.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/utils/pagination.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/utils/README.md",
+      "root": "src",
+      "extension": ".md",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/utils/response.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/utils/security.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/utils/strings.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/utils/svg.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/utils/validation.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/validation/auth.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/validation/checkout.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/validation/common.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/validation/order.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/validation/product.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/validation.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/validators/common.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/validators/orders.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/validators/payments.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/validators/users.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/proxy.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "src/schemas/auth.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "validation-schema"
+    },
+    {
+      "path": "src/schemas/index.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "validation-schema"
+    },
+    {
+      "path": "src/schemas/order.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "validation-schema"
+    },
+    {
+      "path": "src/schemas/payment.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "validation-schema"
+    },
+    {
+      "path": "src/schemas/product.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "validation-schema"
+    },
+    {
+      "path": "src/schemas/seller.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "validation-schema"
+    },
+    {
+      "path": "src/schemas/user.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "validation-schema"
+    },
+    {
+      "path": "src/services/affiliates/affiliate.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/affiliates/commission.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/affiliates/tracking.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/ai/ai.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/auth/auth.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/auth/session.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/b2b/b2b.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/b2b/settlement.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/cart/cart.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/checkout/checkout.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/index.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/inventory/inventory.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/notifications/notification.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/orders/order-status.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/orders/order.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/payments/crypto.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/payments/payment.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/payments/reconciliation.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/payments/refund.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/payments/webhook.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/products/product.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/services/users/user.service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-service"
+    },
+    {
+      "path": "src/styles/hero-portal.css",
+      "root": "src",
+      "extension": ".css",
+      "surface": "styles"
+    },
+    {
+      "path": "src/styles/premium-form-surfaces.css",
+      "root": "src",
+      "extension": ".css",
+      "surface": "styles"
+    },
+    {
+      "path": "src/styles/readability.css",
+      "root": "src",
+      "extension": ".css",
+      "surface": "styles"
+    },
+    {
+      "path": "src/types/affiliate.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "domain-types"
+    },
+    {
+      "path": "src/types/auth.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "domain-types"
+    },
+    {
+      "path": "src/types/b2b.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "domain-types"
+    },
+    {
+      "path": "src/types/chat.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "domain-types"
+    },
+    {
+      "path": "src/types/database.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "domain-types"
+    },
+    {
+      "path": "src/types/index.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "domain-types"
+    },
+    {
+      "path": "src/types/jobs.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "domain-types"
+    },
+    {
+      "path": "src/types/order.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "domain-types"
+    },
+    {
+      "path": "src/types/payment.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "domain-types"
+    },
+    {
+      "path": "src/types/product.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "domain-types"
+    },
+    {
+      "path": "src/types/seller.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "domain-types"
+    },
+    {
+      "path": "src/types/service.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "domain-types"
+    },
+    {
+      "path": "src/types/store.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "domain-types"
+    },
+    {
+      "path": "src/types/user.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "domain-types"
+    },
+    {
+      "path": "src/types/videos.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "domain-types"
+    },
+    {
+      "path": "supabase/config.toml",
+      "root": "supabase",
+      "extension": ".toml",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "supabase/functions/_shared/kyc-upload-policy.test.ts",
+      "root": "supabase",
+      "extension": ".ts",
+      "surface": "edge-function"
+    },
+    {
+      "path": "supabase/functions/_shared/kyc-upload-policy.ts",
+      "root": "supabase",
+      "extension": ".ts",
+      "surface": "edge-function"
+    },
+    {
+      "path": "supabase/functions/health/index.ts",
+      "root": "supabase",
+      "extension": ".ts",
+      "surface": "edge-function"
+    },
+    {
+      "path": "supabase/functions/media-upload/deno.json",
+      "root": "supabase",
+      "extension": ".json",
+      "surface": "edge-function"
+    },
+    {
+      "path": "supabase/functions/media-upload/index.ts",
+      "root": "supabase",
+      "extension": ".ts",
+      "surface": "edge-function"
+    },
+    {
+      "path": "supabase/legacy-migrations/019_b2b.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "legacy-database-migration"
+    },
+    {
+      "path": "supabase/legacy-migrations/20260910_transaction_reputation.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "legacy-database-migration"
+    },
+    {
+      "path": "supabase/legacy-migrations/20260911_b2b_buyer_access_and_product_media.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "legacy-database-migration"
+    },
+    {
+      "path": "supabase/legacy-migrations/20261002020000_account_access_security_hardening.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "legacy-database-migration"
+    },
+    {
+      "path": "supabase/migrations/001_extensions.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/002_core_schema.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/003_orders.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/004_order_items.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/005_inventory.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/006_idempotency.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/007_affiliates.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/008_payments.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/009_webhooks.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/010_order_state_machine.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/011_functions.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/012_create_pending_order_batch.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/013_marketplace_growth.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/014_indexes.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/015_marketplace_growth.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/016_audit.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/017_security.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/018_cart.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/025_credichat_live_and_catalog_video.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/0251_stripe_live_catalog.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260907202819_order_state_machine.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260907205245_20260907211000_security_hardening.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260907205316_20260907211500_checkout_rpc_server_only.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260907221329_reconcile_security_indexes_and_triggers.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260907221334_add_missing_schema_indexes_only.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260907221349_repair_function_permissions_and_search_paths.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260907221402_lockdown_internal_function_execute.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260907221405_canonical_order_trigger_and_security_cleanup.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260908044320_kyc_kyb_compliance_core.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260908200601_compliance_ubo_ownership_integrity.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260909002738_security_performance_hardening_core_20260909003100.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260909002752_compliance_rls_initplan_hardening_20260909003200.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260909002800_listing_offers_rls_20260909003300.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260909022542_affiliate_order_visibility.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260909024638_social_feed_stories_reels_ads.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260909164529_20260909130000_affiliate_content_tax_compliance.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260909164634_20260909131500_b2b_affiliate_media_controls.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260909171257_marketplace_publisher_affiliate_media.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260909173717_repair_affiliate_links_b2b_security.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260909174009_record_affiliate_product_click_rpc.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260909180551_public_visibility_rls_cleanup.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910015311_credichat_core_realtime_20260909220000.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910015352_credichat_direct_conversation_rpc_20260909220500.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910015535_credichat_security_cleanup_20260909221000.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910021640_credichat_rls_profiles_fix.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910021719_credichat_message_timestamp_and_read.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910022713_credibusinesschat_calls_presence_reactions.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910165151_credibusiness_call_hardening.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910165209_credibusiness_call_status_fix.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910175413_add_credi_contact_pins.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910175424_backfill_and_default_credi_pins.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910175642_credichat_international_phone_lookup.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910175801_credichat_sync_auth_phone.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910175824_credichat_fix_profile_role_mapping.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910184140_020_commercial_plans.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910184154_021_monetization_engine.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910184204_022_free_plan_default.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910184244_023_monetization_security_hardening.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910184306_024_revenue_automation.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910190037_stripe_live_catalog_binding.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910190132_billing_invoice_ledger_integrity.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910211653_business_catalog_publication_control.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910211905_business_b2b_product_linkage.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910212037_published_catalog_views.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910214720_025_credichat_live_and_catalog_video.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910222154_credichat_private_media_and_plan_quota.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910222219_credichat_private_media_default.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910222724_026_b2b_trust_and_verification_gate.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260910222844_027_verified_b2b_catalog_surface.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911115856_b2b_buyer_access_and_product_media_20260911.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911120926_transaction_reputation_20260910.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911120938_reputation_security_hardening_20260911.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911152305_enforce_free_after_subscription_end.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911163714_credi_business_os_core_20260911.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911163932_inventory_owner_rls_20260911.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911170018_worldclass_commerce_core_20260911.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911170035_worldclass_commerce_atomic_ops_20260911.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911170633_worldclass_commerce_rpc_acl_hardening_20260911.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911170722_worldclass_commerce_rls_indexes_20260911.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911170811_worldclass_commerce_internal_rls_deny_20260911.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911182359_add_product_graph_disputes_market_rules_v2.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911182635_add_marketplace_app_installations.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911183546_tighten_public_security_definer_execute.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911183702_remove_public_execute_from_enforcement_functions.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911183719_fix_negotiation_price_bounds_constraint.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911185417_harden_marketplace_views_and_function_exec.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911185450_restore_public_marketplace_view_execution.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911185729_expand_dispute_evidence_workflow.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911185827_add_developer_api_rate_limit.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911185844_fix_developer_api_minute_window_key.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911190547_phase2_platform_completion.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911190630_phase2_b2b_quote_product_link.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911190706_phase2_stripe_marketplace_fields.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911190757_phase2_intelligence_automation_data.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911190812_phase2_product_cost_basis.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911191112_phase2_developer_oauth_pkce.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260911191308_phase2_b2b_order_atomic_settlement.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260912042910_credi_intelligence_core.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260912042946_credi_intelligence_rls_baseline.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260912045241_security_performance_hardening_20260912.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260912045301_optimize_rls_auth_uid_evaluation_20260912.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260912050445_separate_platform_admin_from_commercial_plans.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260912150109_strengthen_kyc_required_identity_fields.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260912150222_separate_platform_owner_from_commercial_plans.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260912150232_add_atomic_kyc_identity_submission.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260912150327_store_kyc_upload_metadata.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260912150420_lock_kyc_rpc_and_owner_trigger_execution.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260912154553_stripe_checkout_settlement_hardening.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260912164027_credi_operational_modules_completion_20260912.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260912165604_security_and_fk_index_hardening_20260912.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260912174902_wallet_order_payment.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260913172121_tax_engine_schema_v1.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260913172133_tax_engine_schema_v2.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260913172205_tax_engine_schema_v3_final.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260913172220_tax_engine_merchant_model_and_rls.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260913172952_complete_tax_engine_order_integration.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260913173011_secure_order_tax_rpc.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260913174723_api_rate_limits_and_financial_indexes.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260913181836_harden_tax_rls_and_wallet_rpc_execute.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260913185241_harden_fk_indexes_and_rls.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260913185259_consolidate_media_rls_write_policies.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260913185534_harden_credichat_membership_rpc_v2.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260913204715_add_affiliate_product_unique_key.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260914000205_20260914000500_harden_affiliate_and_product_insert_rls.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260915004800_add_feed_social_interactions.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260915004813_add_feed_stats_rpc.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260915004902_harden_feed_interaction_insert_policies.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260915011159_settle_order_inventory_on_payment_state.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260915020413_add_secure_b2b_award_flow.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260918000615_extend_marketplace_media_audio_types.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260922042119_credi_360_security_hardening_20260922_v3.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260922042357_credi_360_rls_performance_cleanup_20260922.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260922042424_credi_360_function_search_path_20260922.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260922051602_credi_360_security_definer_search_path.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260922054647_security_baseline_affiliate_products.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260922144729_wallet_transfer_concurrency_and_input_hardening.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260922152008_20260922113000_lockdown_internal_security_definer_rpcs.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260923104334_tax_engine_schema_v1_reconciled.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260923104421_security_definer_search_path_hardening.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260923112438_tax_engine_policy_index_cleanup.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924063033_security_definer_execute_hardening_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924102810_harden_credi_contact_rpc_auth_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924110811_harden_rpc_authorization_surface_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924111841_harden_wallet_transfer_idempotency_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924111846_harden_kyc_document_ownership_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924111850_harden_transaction_rating_integrity_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924111855_harden_self_profile_rpcs_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924112744_harden_wallet_payment_idempotency_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924112752_harden_direct_chat_context_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924112757_harden_negotiation_acceptance_v2_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924112803_harden_b2b_award_integrity_v2_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924112809_add_contact_lookup_rate_limits_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924112819_rate_limit_wallet_transfer_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924112826_rate_limit_wallet_pay_order_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924112831_rate_limit_negotiation_accept_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924112836_rate_limit_b2b_award_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924112843_rate_limit_direct_chat_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924112849_rate_limit_tax_initialization_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924112859_rate_limit_kyc_submission_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924112905_rate_limit_transaction_rating_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924115842_level2_enterprise_wallet_multicurrency_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924115927_level2_financial_ledger_invariants_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924115944_level2_tax_rule_resolution_core_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924120005_level2_wallet_default_currency_compat_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924121020_level2_settlement_state_machine_invariants_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924132755_harden_credichat_direct_conversation_enterprise_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924134034_harden_order_tax_initialization_enterprise_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924134207_harden_kyc_submission_enterprise_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924134300_wallet_journals_and_refund_schema.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924134305_harden_transaction_rating_enterprise_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924134447_harden_wallet_pay_order_enterprise_v2_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924134810_harden_wallet_refund_order_enterprise_v4_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924134851_harden_wallet_transfer_enterprise_v3_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924134854_settlement_account_bindings_base.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924134855_settlement_audit_base.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924134856_close_internal_rls_advisor_findings_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260924134907_add_settlement_audit_fk_indexes_20260924.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260926065217_close_private_trigger_function_execute_20260926.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260926065321_revoke_unneeded_anon_table_grants_20260926.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260926205341_20260926150000_atomic_stripe_checkout_webhook.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260926205448_20260926151000_harden_stripe_failure_race.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260927040537_webhook_processing_claim_race.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260927040642_remove_redundant_settlement_index.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260930052411_defense_in_depth_revoke_non_api_table_privileges.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260930052615_harden_billing_webhook_processing_and_indexes.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260930052626_harden_subscription_revenue_idempotency.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260930114206_credi_ecosystem_notifications_and_context.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260930114244_credi_operation_trace_financial_events.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260930114324_optimize_notification_rls.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260930115938_credi_operation_observability_timeline.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260930115952_credi_operation_event_capture_and_conversation_context.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260930120003_fix_operation_event_trigger_record_shape.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260930120115_credi_operation_webhook_trace.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260930130102_credi_fix_stripe_operation_propagation.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260930224704_fix_credi_ai_rate_limit_execute.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260930224753_isolate_credi_ai_rate_limit_security_definer.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260930225638_restore_credichat_profile_policy_dependency.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260930232338_credi_live_social_chat_realtime_20260930.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20260930232353_credi_live_social_chat_cleanup_20260930.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261002010000_marketing_ads_and_audiences_core.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261002020000_profile_verification_photos.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261002030000_marketing_metrics_and_social_integrations.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261002040000_restore_financial_trigger_functions.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261002132344_fix_updated_at_trigger_ambiguity_20261002.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261003015954_harden_account_security_status_anon_safe_20261002.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261003020000_ai_sessions_core.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261003020327_harden_account_security_status_invoker_20261002.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261003024230_grant_safe_role_helper_execute.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261003025235_rls_initplan_and_fk_index_hardening.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261003034238_fix_credi_pin_crypto_schema_qualified.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261003103110_ai_entitlement_and_idempotency_20261003.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261003103153_ai_request_dedup_delete_policy_20261003.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261005024004_harden_self_service_profile_role_assignment_20261004.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261010141652_optimize_ai_request_dedup_rls_and_fk_index.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261010143231_grant_credichat_membership_function_to_authenticated.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261010143325_route_credichat_rls_through_private_membership_helper.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261012002338_fix_b2b_access_context_wrapper_security_definer.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261012002353_secure_b2b_access_context_private_execute.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261012013443_support_quality_center.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261012080000_guard_social_moderation_fields.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261012150000_enable_live_realtime_publication.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261027165845_credi_supply_sources_registry.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261027165904_support_fk_indexes.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261031002051_guard_social_moderation_fields.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261031002056_enable_live_realtime_publication.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261031002153_fix_social_moderation_service_role_bypass.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261031183000_credi_professional_jobs_and_profiles.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261031183932_platform_owner_access_provisioning.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261101090000_credi_secure_chat_groups.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261102100000_social_feed_preferences.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261102120853_harden_profile_privilege_columns.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261102121039_preserve_profile_suspension_on_auth_sync.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261104040000_restore_preview_commerce_rls_acl_parity.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261104040100_harden_trigger_function_search_paths.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261104040200_restore_credi_live_commerce_schema.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261104040300_platform_owner_profile_guard.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261104040400_fix_credi_pin_generation.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261104040500_restore_missing_preview_private_helpers.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261104040600_restore_private_identity_profile_photos.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261106123959_production_professional_network_and_feed_preferences.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261106130450_credi_secure_chat_groups_reconciliation.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261106130552_index_uncovered_foreign_keys_reconciliation.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261106130555_index_uncovered_foreign_keys_reconciliation.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261106130607_restrict_private_operational_tables.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261106130610_restrict_private_operational_tables.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261106130629_restrict_anon_operation_timeline.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261106131032_fix_order_status_history_trigger_schema.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261106131148_align_live_room_description_not_null.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261201120000_credi_affiliate_referral_events.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261201130000_credi_affiliate_commission_override_guard.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261205220000_credi_affiliate_commission_override_insert_guard.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/migrations/20261205230000_credi_operational_event_ledger.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-migration"
+    },
+    {
+      "path": "supabase/seed/README.md",
+      "root": "supabase",
+      "extension": ".md",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "supabase/seed.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "supabase/tests/001_schema.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/002_orders.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/003_inventory_concurrency.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/004_idempotency.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/005_affiliates.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/006_payments.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/007_webhooks.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/008_order_state_machine.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/009_rls.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/010_security.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/011_credi_360_security.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/012_tax_engine.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/integration/ 001_checkout_atomicity.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/integration/002_checkout_concurrency.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/integration/003_checkout_idempotency.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/integration/004_checkout_rollback.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/integration/005_payment_lifecycle.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/integration/006_webhook_idempotency.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/integration/007_webhook_replay.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/integration/008_affiliate_attribution.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/integration/009_affiliate_referral_events.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/integration/009_order_state_machine.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "supabase/tests/integration/010_financial_integrity.sql",
+      "root": "supabase",
+      "extension": ".sql",
+      "surface": "database-test"
+    },
+    {
+      "path": "tests/e2e/ai-api.spec.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "e2e-test"
+    },
+    {
+      "path": "tests/e2e/api-method-contract.spec.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "e2e-test"
+    },
+    {
+      "path": "tests/e2e/connector-matrix.spec.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "e2e-test"
+    },
+    {
+      "path": "tests/e2e/home.spec.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "e2e-test"
+    },
+    {
+      "path": "tests/e2e/marketing-live-api.spec.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "e2e-test"
+    },
+    {
+      "path": "tests/e2e/operation-observability.spec.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "e2e-test"
+    },
+    {
+      "path": "tests/e2e/portal-unification.spec.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "e2e-test"
+    },
+    {
+      "path": "tests/e2e/production-journey.spec.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "e2e-test"
+    },
+    {
+      "path": "tests/e2e/public-navigation.spec.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "e2e-test"
+    },
+    {
+      "path": "tests/e2e/public-routes.spec.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "e2e-test"
+    },
+    {
+      "path": "tests/e2e/real-chat-media.spec.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "e2e-test"
+    },
+    {
+      "path": "tests/e2e/security.spec.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "e2e-test"
+    },
+    {
+      "path": "tests/integracion/supabase.integration.test.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "integration-test"
+    },
+    {
+      "path": "tests/unit/account-access.test.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "unit-test-or-setup"
+    },
+    {
+      "path": "tests/unit/credi-operational-events.test.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "unit-test-or-setup"
+    },
+    {
+      "path": "tests/unit/database-test-runtime.test.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "unit-test-or-setup"
+    },
+    {
+      "path": "tests/unit/register-phone.test.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "unit-test-or-setup"
+    },
+    {
+      "path": "tests/unit/security-hardening.test.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "unit-test-or-setup"
+    },
+    {
+      "path": "tests/unit/setup.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "unit-test-or-setup"
+    },
+    {
+      "path": "tests/unit/smoke.test.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "unit-test-or-setup"
+    },
+    {
+      "path": "tests/unit/social-publishing.test.ts",
+      "root": "tests",
+      "extension": ".ts",
+      "surface": "unit-test-or-setup"
+    },
+    {
+      "path": "tsconfig.json",
+      "root": "(root)",
+      "extension": ".json",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "vercel.json",
+      "root": "(root)",
+      "extension": ".json",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "vitest.config.ts",
+      "root": "(root)",
+      "extension": ".ts",
+      "surface": "repository-governance-or-build-config"
+    }
+  ]
+}
