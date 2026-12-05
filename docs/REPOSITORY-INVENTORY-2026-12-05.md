@@ -135,9 +135,3 @@ PR #126 agrega `POST /api/social/likes` y un flujo de página/compartir que no e
 4. Si Vercel sigue con el límite de builds, mantener Preview sin certificar y no sustituirlo por una aprobación manual.
 
 Este estado registra propuestas, no funciones ya disponibles en producción.
-
-### Evolución CREDI Intelligence Control Center
-
-- `docs/CREDI-INTELLIGENCE-CONTROL-CENTER.md`: arquitectura objetivo, planos de control/ejecución, capacidades, modelo de información, autonomía, seguridad y roadmap.
-- `config/credi-intelligence-domains.json`: registro extensible inicial de 18 dominios, capacidades y niveles de autonomía.
-- Estos artefactos definen el alcance y los contratos iniciales; no constituyen una interfaz desplegada ni una integración operativa certificada.
