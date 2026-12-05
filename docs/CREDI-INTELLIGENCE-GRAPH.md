@@ -9,6 +9,8 @@ This graph is the first executable discovery layer for CREDI Intelligence Contro
 - `npm run intelligence:graph`: print the full graph as JSON.
 - `npm run intelligence:graph:summary`: print graph totals and node categories.
 - `npm run intelligence:graph:strict`: fail when journey-contract files are missing or TypeScript source parsing reports diagnostics.
+- CI writes a commit-scoped JSON graph to a temporary file and archives it as a GitHub Actions artifact for 30 days. The artifact name includes the exact commit SHA.
+- To export locally, run `node scripts/build-credi-intelligence-graph.mjs --out ./credi-intelligence-graph.json`.
 
 The script uses the TypeScript compiler API already present in the repository. It is read-only and does not connect to or mutate Supabase, Stripe, Vercel, Cloudflare, LiveKit or production services.
 
