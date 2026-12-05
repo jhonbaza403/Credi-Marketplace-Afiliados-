@@ -7,21 +7,26 @@ export function LiveKitGuestStage({ roomId }: { roomId: string }) {
   const roomRef = useRef<Room | null>(null);
   const tracksRef = useRef<Awaited<ReturnType<typeof createLocalTracks>>>([]);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const mountedRef = useRef(true);
   const [busy, setBusy] = useState(false);
   const [connected, setConnected] = useState(false);
   const [cameraOn, setCameraOn] = useState(true);
   const [microphoneOn, setMicrophoneOn] = useState(true);
   const [status, setStatus] = useState("Esperando conexión del invitado.");
 
-  useEffect(() => () => {
-    const room = roomRef.current;
-    roomRef.current = null;
-    void room?.disconnect();
-    for (const track of tracksRef.current) {
-      track.detach();
-      track.stop();
-    }
-    tracksRef.current = [];
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      const room = roomRef.current;
+      roomRef.current = null;
+      void room?.disconnect();
+      for (const track of tracksRef.current) {
+        track.detach();
+        track.stop();
+      }
+      tracksRef.current = [];
+    };
   }, []);
 
   async function connect() {
@@ -48,13 +53,24 @@ export function LiveKitGuestStage({ roomId }: { roomId: string }) {
         setConnected(false);
         setStatus("Desconectado de la sala.");
       });
-      await room.connect(data.serverUrl, data.token);
       roomRef.current = room;
+      await room.connect(data.serverUrl, data.token);
+      if (!mountedRef.current) {
+        await room.disconnect();
+        if (roomRef.current === room) roomRef.current = null;
+        return;
+      }
       setStatus("Solicitando cámara y micrófono…");
       const tracks = await createLocalTracks({
         audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
         video: { facingMode: "user", resolution: VideoPresets.h720.resolution },
       });
+      if (!mountedRef.current) {
+        for (const track of tracks) track.stop();
+        await room.disconnect();
+        if (roomRef.current === room) roomRef.current = null;
+        return;
+      }
       tracksRef.current = tracks;
       const video = tracks.find(track => track.kind === Track.Kind.Video);
       if (video && videoRef.current) video.attach(videoRef.current);
@@ -82,7 +98,7 @@ export function LiveKitGuestStage({ roomId }: { roomId: string }) {
       setConnected(false);
       setStatus(error instanceof Error ? error.message : "No fue posible conectar al escenario.");
     } finally {
-      setBusy(false);
+      if (mountedRef.current) setBusy(false);
     }
   }
 
