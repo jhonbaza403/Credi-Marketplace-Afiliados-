@@ -181,6 +181,9 @@ jobs:
       - name: Verify generated repository and route inventory
         run: npm run inventory:check
 
+      - name: Discover and audit CREDI ecosystem governance
+        run: npm run governance:audit
+
       - name: Audit Supabase migration catalog
         run: node scripts/audit-supabase-migrations.mjs
 
