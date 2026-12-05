@@ -270,7 +270,7 @@ export default async function SocialPage({ searchParams }: SocialPageProps) {
                   />
                 </article>;
               })}
-              {!reels.length && !posts.length && <div className="rounded-[1.75rem] border border-dashed border-[var(--border)] bg-[var(--surface)] p-10 text-center"><p className="text-lg font-black">Tu muro está listo.</p><p className="mt-2 text-sm text-[var(--muted)]">Cuando la comunidad publique, el contenido aparecerá aquí automáticamente.</p><Link href="/publish" className="mt-5 inline-flex rounded-xl bg-[var(--primary)] px-5 py-3 text-sm font-black text-white">Publicar ahora</Link></div>}
+              {!reels.length && !feedPosts.length && <div className="rounded-[1.75rem] border border-dashed border-[var(--border)] bg-[var(--surface)] p-10 text-center"><p className="text-lg font-black">Tu muro está listo.</p><p className="mt-2 text-sm text-[var(--muted)]">Cuando la comunidad publique, el contenido aparecerá aquí automáticamente.</p><Link href="/publish" className="mt-5 inline-flex rounded-xl bg-[var(--primary)] px-5 py-3 text-sm font-black text-white">Publicar ahora</Link></div>}
             </div>
           </div>
 
