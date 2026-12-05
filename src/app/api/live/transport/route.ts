@@ -128,7 +128,7 @@ export async function POST(request: Request) {
       if (updateError || !linkedRoom) {
         // If a concurrent End/Cancel won the race, invalidate only the newly
         // provisioned ingress. Never delete an endpoint that was already linked.
-        if (ingress.ingressId !== metadata.livekit_ingress_id) {
+        if (ingress.created) {
           await deleteLiveKitIngress(ingress.ingressId).catch(() => undefined);
         }
         if (updateError) return responseError("El ingreso WHIP no pudo vincularse a la sala.", 500, "LIVEKIT_INGRESS_LINK_FAILED");
