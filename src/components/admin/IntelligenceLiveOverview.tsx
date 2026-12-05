@@ -207,6 +207,30 @@ export default function IntelligenceLiveOverview() {
         </div>
 
         <div>
+          <div className="mb-5">
+            <h3 className="text-sm font-black">Señales críticas y errores</h3>
+            {data?.criticalSignals.length ? (
+              <div className="mt-3 space-y-2">
+                {data.criticalSignals.slice(0, 5).map((signal) => (
+                  <article key={signal.id} className="rounded-xl border border-red-500/25 bg-red-500/5 p-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-xs font-black">{readable(signal.eventType)}</p>
+                      <span className="text-[10px] font-bold uppercase text-red-600">{readable(signal.severity || signal.status)}</span>
+                    </div>
+                    <p className="mt-1 text-[11px] text-muted-foreground">
+                      {readable(signal.domain)} · {readable(signal.service || signal.source)}{signal.errorCode ? " · " + signal.errorCode : ""}
+                    </p>
+                    <p className="mt-1 text-[10px] text-muted-foreground">{formatDate(signal.occurredAt)}</p>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-2 text-xs text-muted-foreground">
+                {status === "ready" ? "No se han registrado señales críticas en esta ventana." : "Las señales se mostrarán al conectar la fuente de eventos."}
+              </p>
+            )}
+          </div>
+
           <h3 className="text-sm font-black">Últimos eventos registrados</h3>
           {data?.latestEvents.length ? (
             <div className="mt-3 space-y-2">
