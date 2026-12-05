@@ -120,11 +120,23 @@ for (const file of files) {
   }
   visit(source);
   if (isRoute) {
+    const httpMethods = new Set(["GET","POST","PUT","PATCH","DELETE","OPTIONS","HEAD"]);
     for (const statement of source.statements) {
-      if (ts.isFunctionDeclaration(statement) && statement.name && ["GET","POST","PUT","PATCH","DELETE","OPTIONS","HEAD"].includes(statement.name.text)) {
+      const exported = statement.modifiers?.some(modifier => modifier.kind === ts.SyntaxKind.ExportKeyword);
+      if (!exported) continue;
+      if (ts.isFunctionDeclaration(statement) && statement.name && httpMethods.has(statement.name.text)) {
         const id = "api:"+file+"#"+statement.name.text;
         addNode(id,"http-operation",{method:statement.name.text,path:file});
         addEdge("file:"+file,id,"exports-http-method","TypeScript AST");
+      }
+      if (ts.isVariableStatement(statement)) {
+        for (const declaration of statement.declarationList.declarations) {
+          if (ts.isIdentifier(declaration.name) && httpMethods.has(declaration.name.text)) {
+            const id = "api:"+file+"#"+declaration.name.text;
+            addNode(id,"http-operation",{method:declaration.name.text,path:file});
+            addEdge("file:"+file,id,"exports-http-method","TypeScript AST");
+          }
+        }
       }
     }
   }
