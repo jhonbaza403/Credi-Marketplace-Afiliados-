@@ -100,7 +100,7 @@ export default function IntelligenceControlCenter({ domains }: { domains: Domain
                   <h3 className="mt-2 text-lg font-black">{domain.name}</h3>
                 </div>
                 <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-[10px] font-bold text-muted-foreground">
-                  {domain.enabled ? "Habilitado" : "No activado"}
+                  {domain.enabled ? "Conectado al centro" : "Pendiente de conexión al centro"}
                 </span>
               </div>
               <div className="mt-4 flex flex-wrap gap-1.5">
