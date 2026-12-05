@@ -33,7 +33,10 @@
     "governance:audit": "node scripts/audit-ecosystem-governance.mjs",
     "governance:audit:strict": "node scripts/audit-ecosystem-governance.mjs --strict",
     "traceability:audit": "node scripts/audit-credi-traceability.mjs",
-    "traceability:audit:strict": "node scripts/audit-credi-traceability.mjs --strict"
+    "traceability:audit:strict": "node scripts/audit-credi-traceability.mjs --strict",
+    "intelligence:graph": "node scripts/build-credi-intelligence-graph.mjs",
+    "intelligence:graph:summary": "node scripts/build-credi-intelligence-graph.mjs --summary",
+    "intelligence:graph:strict": "node scripts/build-credi-intelligence-graph.mjs --strict"
   },
   "dependencies": {
     "@google/genai": "2.24.0",
