@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
   updatePayloads: [] as Array<Record<string, unknown>>,
   insertPayloads: [] as Array<Record<string, unknown>>,
   upsertPayloads: [] as Array<Record<string, unknown>>,
+  rpcPayloads: [] as Array<{ functionName: string; args: Record<string, unknown> }>,
   updateMatched: true,
 }));
 
@@ -73,7 +74,13 @@ function configureRoom(overrides: Record<string, unknown> = {}) {
       return updateQuery;
     }),
   };
-  const supabase = { from: vi.fn(() => table) };
+  const supabase = {
+    from: vi.fn(() => table),
+    rpc: vi.fn(async (functionName: string, args: Record<string, unknown>) => {
+      mocks.rpcPayloads.push({ functionName, args });
+      return { error: null };
+    }),
+  };
   mocks.createAdminClient.mockReturnValue(supabase);
 
   return { room, supabase, table, updateQuery };
@@ -102,6 +109,7 @@ describe("LiveKit webhook endpoint", () => {
     mocks.updatePayloads.length = 0;
     mocks.insertPayloads.length = 0;
     mocks.upsertPayloads.length = 0;
+    mocks.rpcPayloads.length = 0;
     mocks.updateMatched = true;
     mocks.getLiveKitViewerStats.mockResolvedValue({ concurrentViewers: 0, participants: 1 });
   });
@@ -244,6 +252,15 @@ describe("LiveKit webhook endpoint", () => {
       event_type: "viewer_joined",
       event_key: "evt-viewer-joined",
     }));
+    expect(mocks.rpcPayloads).toContainEqual({
+      functionName: "record_livekit_webhook_event",
+      args: {
+        p_room_id: roomId,
+        p_event_id: "evt-viewer-joined",
+        p_event_type: "participant_joined",
+        p_received_at: expect.any(String),
+      },
+    });
   });
 
   it("does not count hosts or guests as concurrent viewers", async () => {
