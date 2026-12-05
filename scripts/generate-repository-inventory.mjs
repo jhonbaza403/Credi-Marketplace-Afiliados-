@@ -405,8 +405,8 @@ function saveOrCheck(file, content) {
     if (current !== content) {
       failures.push(path.relative(ROOT, file));
       console.error("INVENTORY DRIFT: " + path.relative(ROOT, file));
-      const expectedLines = content.split("\\n");
-      const currentLines = (current ?? "").split("\\n");
+      const expectedLines = content.split("\n");
+      const currentLines = (current ?? "").split("\n");
       let firstDifference = 0;
       while (
         firstDifference < expectedLines.length &&
