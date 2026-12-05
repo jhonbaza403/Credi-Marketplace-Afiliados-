@@ -39,8 +39,8 @@
 - La migración `20260915004800_add_feed_social_interactions.sql` define `feed_post_likes` con unicidad por `(post_id,user_id)` y `feed_post_comments` con longitud de comentario entre 1 y 2.000 caracteres.
 - Las políticas RLS de inserción vinculan la operación con `auth.uid()`; las migraciones posteriores limitan los likes y comentarios a publicaciones públicas, publicadas y aprobadas. El usuario puede retirar su propio like y gestionar sus propios comentarios según las políticas existentes.
 - La función `get_feed_post_stats(p_post_ids)` devuelve conteo de likes, conteo de comentarios y `liked_by_me`.
-- `src/app/social/page.tsx` consulta y representa publicaciones, reels, historias y campañas. En el código de tarjetas revisado no hay controles conectados para like, comentar, compartir ni enviar a un amigo.
-- El inventario de rutas detecta un solo handler social dedicado: `POST /api/social/publish`. No se encontró un handler separado de follow/unfollow, comentarios, likes o envío interno de publicaciones.
+- En `main` (`30169d6`) `src/app/social/page.tsx` consulta y representa publicaciones, reels, historias y campañas; las tarjetas originales no tenían controles conectados para like, comentar, compartir ni enviar a un amigo. **PR #126** añade una implementación propuesta de Me gusta y compartir enlaces externos en una rama separada; aún no está fusionada ni certificada.
+- En `main` el inventario detectaba un solo handler social dedicado: `POST /api/social/publish`. PR #126 añade `POST /api/social/likes` en su rama; todavía no está integrado en `main`. No se encontró un handler separado de follow/unfollow, comentarios o envío interno de publicaciones.
 - El componente `ShareModal` ofrece Web Share, copiar enlace y destinos externos. Su propio contrato no gestiona autenticación, persistencia, relaciones entre amigos ni analítica.
 - Las búsquedas de código y migraciones no localizaron una tabla de seguidores/seguidos o una relación equivalente claramente implementada.
 - La migración de notificaciones define tipos de orden, pago, afiliado, B2B, empleo, servicio, seguridad y sistema; no define un evento social específico para follow, like, comment o share.
@@ -64,8 +64,8 @@ Antes de implementar seguidores se necesita un contrato propio para:
 
 ### Consecuencias
 
-1. **Me gusta:** la base de datos tiene el modelo y las políticas iniciales, pero el muro no lo conecta a una interfaz funcional ni al RPC de estadísticas.
-2. **Comentarios:** existe el modelo y la validación de longitud en SQL; falta flujo de UI/API, moderación del texto, rate limiting, edición/borrado probado y pruebas adversariales.
+1. **Me gusta:** `main` contiene el modelo y las políticas iniciales; PR #126 propone conectar el muro, las estadísticas y una API idempotente con RLS. Su estado final depende de CI, E2E, build y revisión de seguridad.
+2. **Comentarios:** existe el modelo y la validación de longitud en SQL; falta flujo de UI/API, moderación del texto, rate limiting, edición/borrado probado y pruebas adversariales. No se implementaron comentarios en PR #126.
 3. **Seguidores:** no se certifica una relación follow/follower. Se necesita primero reconciliar el modelo de perfiles, bloqueos, privacidad y políticas; después diseñar la relación única e idempotente.
 4. **Compartir con un amigo:** ShareModal y compartir enlaces externos no equivalen a enviar una publicación a un usuario o conversación CREDI. Se debe integrar con la identidad y las ACL de Chat.
 5. **Notificaciones:** no se deben emitir notificaciones sociales hasta definir deduplicación, preferencias, privacidad y control de abuso.
@@ -73,7 +73,7 @@ Antes de implementar seguidores se necesita un contrato propio para:
 ### Secuencia técnica para cerrar Social
 
 - Fase S1: documentar el contrato de identidad/perfiles, privacidad, bloqueos y relación de seguimiento; revisar todo el historial SQL y los catálogos remotos antes de proponer una migración.
-- Fase S2: integrar likes y estadísticas al muro usando sesión autenticada, RLS, estados de carga/error y pruebas de doble clic/concurrencia.
+- Fase S2: revisar y completar la propuesta de PR #126 para likes y estadísticas, con sesión autenticada, RLS, estados de carga/error y pruebas de doble clic/concurrencia. Integrar solo tras superar CI y Preview del SHA exacto.
 - Fase S3: exponer comentarios mediante una ruta autenticada con CSRF, validación, rate limiting distribuido, moderación y límites de paginación.
 - Fase S4: añadir follow/unfollow con unicidad, prevención de auto-seguimiento, privacidad, bloqueos y notificaciones idempotentes.
 - Fase S5: implementar compartir interno mediante permisos de CREDI CHAT; mantener compartir externo como capacidad separada.
