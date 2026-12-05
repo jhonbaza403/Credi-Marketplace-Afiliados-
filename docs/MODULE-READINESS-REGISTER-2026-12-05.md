@@ -134,6 +134,14 @@ Este recurso representa una **deriva de arquitectura por aclarar**, no evidencia
 
 ---
 
+## Integración entre PR de inventario y Social
+
+- [PR #125](https://github.com/jhonbaza403/Credi-Marketplace-Afiliados-/pull/125) mantiene el generador de inventario y el registro canónico en una rama draft.
+- [PR #126](https://github.com/jhonbaza403/Credi-Marketplace-Afiliados-/pull/126) añade `POST /api/social/likes` y su interfaz propuesta.
+- La ruta nueva de PR #126 no figura en el inventario de la rama de PR #125 porque esta última parte del árbol de `main`. No integrar ambas sin actualizar el registro y regenerar el informe.
+- Orden técnico recomendado: aprobar e integrar primero el inventario tras los gates completos; después actualizar PR #126 sobre el `main` resultante, regenerar el inventario y volver a ejecutar todos los checks.
+- No se ha fusionado ninguna de las dos PR ni se ha desplegado el cambio social a producción.
+
 ## Bloqueos transversales
 
 1. **Rutas:** el registro actual descubre 104 páginas y 92 Route Handlers. Auth, roles, sensibilidad, pruebas y estado funcional siguen pendientes de revisión ruta por ruta.
