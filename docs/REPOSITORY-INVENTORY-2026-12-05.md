@@ -108,6 +108,13 @@ Este bloque es una fotografía externa de GitHub tomada durante la auditoría; d
 6. Mantener el contrato de runtime y dependencias sincronizado con package.json; documentar snapshots antiguos como históricos.
 7. Reconciliar inventario de ramas y PRs, asignando propietario, propósito, base válida y decisión explícita de conservar, cherry-pick, cerrar o archivar.
 
+## 9. Seguridad de los cambios
+
+- Este inventario es de solo lectura sobre el estado de aplicación y datos.
+- No se aplican migraciones, no se escriben datos Supabase, no se crean pagos, no se rotan secretos y no se cambia Vercel.
+- Cloudflare R2 permanece desactivado; no se utiliza Cloudflare Workers como plataforma primaria.
+- No se afirma capacidad de 20 millones simultáneos ni de 100 millones hasta tener pruebas de carga reproducibles, perfil de trabajo y métricas p95/p99.
+
 ## 10. Cambios propuestos tras el snapshot inicial
 
 La auditoría generó dos pull requests de trabajo; ambos permanecen como borradores y no están integrados en `main`:
@@ -127,10 +134,3 @@ PR #126 agrega `POST /api/social/likes` y un flujo de página/compartir que no e
 4. Si Vercel sigue con el límite de builds, mantener Preview sin certificar y no sustituirlo por una aprobación manual.
 
 Este estado registra propuestas, no funciones ya disponibles en producción.
-
-## 9. Seguridad de los cambios
-
-- Este inventario es de solo lectura sobre el estado de aplicación y datos.
-- No se aplican migraciones, no se escriben datos Supabase, no se crean pagos, no se rotan secretos y no se cambia Vercel.
-- Cloudflare R2 permanece desactivado; no se utiliza Cloudflare Workers como plataforma primaria.
-- No se afirma capacidad de 20 millones simultáneos ni de 100 millones hasta tener pruebas de carga reproducibles, perfil de trabajo y métricas p95/p99.
