@@ -187,6 +187,9 @@ jobs:
       - name: Link code, security/data and user journey evidence
         run: npm run traceability:audit
 
+      - name: Build CREDI Intelligence dependency and impact graph
+        run: npm run intelligence:graph:summary
+
       - name: Audit Supabase migration catalog
         run: node scripts/audit-supabase-migrations.mjs
 
