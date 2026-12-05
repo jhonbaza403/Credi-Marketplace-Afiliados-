@@ -122,7 +122,7 @@ Otras superficies ya encontradas: /api/operations/[operation_id], /api/commerce-
 
 | Capacidad | Lo que ya está creado | Lo que falta para certificarla |
 |---|---|---|
-| Ingesta transversal | contrato versionado, endpoint HMAC firmado, idempotencia por event_id y extensión propuesta de operation_events | aplicar migración con respaldo en Preview, configurar secretos por entorno/productor y conectar productores por dominio con delivery/retry |
+| Ingesta transversal | contrato versionado, endpoint HMAC firmado, idempotencia por event_id y extensión propuesta de operation_events | aplicar migración con respaldo en Preview, configurar secretos por entorno/produtor y conectar productores por dominio con delivery/retry |
 | Grafo dinámico de operaciones | grafo estático de código y campos de correlación en timeline | correlación de eventos observados con servicios, tablas, journeys, release SHA y confianza de enlace |
 | Métricas live | API/admin RPC de resumen operativo y panel que refresca cada 30 segundos, más métricas en memoria y eventos comerciales | aplicar migración en entorno controlado, conectar productores por dominio, monitorización de disponibilidad y SLO/denominadores verificados |
 | Alertas y anomalías | severidad de eventos, errores y quality findings | reglas, umbrales, baseline, detección, deduplicación, routing, ack/escalation y runbooks |
