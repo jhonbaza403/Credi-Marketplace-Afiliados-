@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   getLiveKitViewerStats: vi.fn(),
   updatePayloads: [] as Array<Record<string, unknown>>,
   insertPayloads: [] as Array<Record<string, unknown>>,
+  upsertPayloads: [] as Array<Record<string, unknown>>,
   updateMatched: true,
 }));
 
@@ -51,11 +52,13 @@ function configureRoom(overrides: Record<string, unknown> = {}) {
 
   type UpdateQuery = {
     eq: (...args: unknown[]) => UpdateQuery;
+    in: (...args: unknown[]) => UpdateQuery;
     select: (...args: unknown[]) => UpdateQuery;
     maybeSingle: () => Promise<{ data: { id: string } | null; error: null }>;
   };
   const updateQuery = {} as UpdateQuery;
   updateQuery.eq = vi.fn(() => updateQuery);
+  updateQuery.in = vi.fn(() => updateQuery);
   updateQuery.select = vi.fn(() => updateQuery);
   updateQuery.maybeSingle = vi.fn(async () => ({
     data: mocks.updateMatched ? { id: roomId } : null,
@@ -64,7 +67,7 @@ function configureRoom(overrides: Record<string, unknown> = {}) {
   const table = {
     ...query,
     insert: vi.fn(async (payload: Record<string, unknown>) => { mocks.insertPayloads.push(payload); return { error: null }; }),
-    upsert: vi.fn(async () => ({ error: null })),
+    upsert: vi.fn(async (payload: Record<string, unknown>) => { mocks.upsertPayloads.push(payload); return { error: null }; }),
     update: vi.fn((payload: Record<string, unknown>) => {
       mocks.updatePayloads.push(payload);
       return updateQuery;
@@ -98,6 +101,7 @@ describe("LiveKit webhook endpoint", () => {
     vi.clearAllMocks();
     mocks.updatePayloads.length = 0;
     mocks.insertPayloads.length = 0;
+    mocks.upsertPayloads.length = 0;
     mocks.updateMatched = true;
     mocks.getLiveKitViewerStats.mockResolvedValue({ concurrentViewers: 0, participants: 1 });
   });
@@ -235,7 +239,7 @@ describe("LiveKit webhook endpoint", () => {
       concurrent_viewers: 2,
       viewer_peak: 2,
     }));
-    expect(mocks.insertPayloads).toContainEqual(expect.objectContaining({
+    expect(mocks.upsertPayloads).toContainEqual(expect.objectContaining({
       room_id: roomId,
       event_type: "viewer_joined",
       event_key: "evt-viewer-joined",
