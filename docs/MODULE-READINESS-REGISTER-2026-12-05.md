@@ -84,6 +84,33 @@ La auditoría específica de afiliación del 1 de diciembre de 2026 clasifica lo
 
 Fuente: docs/audits/2026-12-01-affiliate-growth-closure.md. No se debe presentar una comisión como disponible para retirar solo porque aparezca en el panel o en el ledger.
 
+## Auditoría de infraestructura — Cloudflare Workers frente a Vercel
+
+Consulta de solo lectura realizada el 5 de diciembre de 2026:
+
+- En la cuenta Cloudflare consultada existe un Worker llamado `credi-marketplace-afiliados`.
+- El recurso fue creado el 4 de noviembre de 2026; su modificación registrada es del 26 de noviembre de 2026.
+- Cloudflare devuelve tres despliegues/versiones para ese Worker; el despliegue más reciente consultado tiene origen `wrangler`.
+- La configuración consultada tiene `routes: null` y el subdominio `workers.dev` deshabilitado (`enabled: false`, `previews_enabled: false`). No se encontró una ruta de dominio personalizada asociada en el metadato del Worker.
+- Los metadatos muestran bindings de Workflow y Durable Object. La existencia de esos bindings no demuestra que la aplicación principal reciba tráfico por el Worker.
+- GitHub presenta además un check externo denominado `Workers Builds: credi-marketplace-afiliados` en los commits de las PR de inventario y Social. El check apunta a un build de producción de Cloudflare Workers. El repositorio no contiene un archivo `wrangler.toml`, `wrangler.json`, `wrangler.jsonc` ni un workflow de GitHub Actions que despliegue Workers; sí contiene `vercel.json` y checks de Preview de Vercel.
+- El conector Cloudflare no pudo consultar la cuenta indicada en el enlace del check de GitHub (HTTP 403 / cuenta no disponible para esta conexión). La inspección se hizo en las dos cuentas visibles de esta conexión y encontró el Worker indicado en una de ellas; por tanto, el origen exacto del check externo no está completamente reconciliado.
+
+### Evaluación
+
+Este recurso representa una **deriva de arquitectura por aclarar**, no evidencia suficiente para concluir que Cloudflare Workers sea el hosting público actual. Los indicios consultados sugieren un Worker desplegado, pero con sus rutas personalizadas y subdominio público deshabilitados.
+
+### Acción pendiente segura
+
+1. Confirmar en Vercel el proyecto, rama de producción, dominio, deployment SHA y rollback.
+2. Identificar qué integración dispara `Workers Builds` y si se trata de un pipeline de prueba, un Worker auxiliar o una ruta de tráfico.
+3. Verificar Workflow/Durable Object y dependencias antes de desactivar la integración.
+4. Si el Worker no tiene consumidores, preparar una retirada revisada y documentada; no eliminarlo ni desactivar bindings desde esta auditoría.
+
+**Decisión de arquitectura:** Vercel sigue siendo el hosting principal previsto para CREDI. Cloudflare Stream se mantiene como proveedor de vídeo; Cloudflare Workers no se incorpora como plataforma primaria.
+
+---
+
 ## Bloqueos transversales
 
 1. **Rutas:** el registro actual descubre 104 páginas y 92 Route Handlers. Auth, roles, sensibilidad, pruebas y estado funcional siguen pendientes de revisión ruta por ruta.
