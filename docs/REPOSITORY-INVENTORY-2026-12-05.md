@@ -25,7 +25,8 @@ Objetivo: una fuente de inventario para todas las áreas del repositorio; no imp
 | public | 8 |
 | scripts | 12 |
 | sdk | 3 |
-| config | 1 |\n| src | 472 |
+| config | 1 |
+| src | 472 |
 | supabase | 286 |
 | tests | 20 |
 
