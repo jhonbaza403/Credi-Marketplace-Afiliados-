@@ -10,6 +10,8 @@ const SKIP = new Set(["node_modules", ".next", ".git", ".vercel", "coverage", "d
 const args = new Set(process.argv.slice(2));
 const strict = args.has("--strict");
 const summaryOnly = args.has("--summary");
+const outIndex = process.argv.indexOf("--out");
+const outputPath = outIndex >= 0 ? process.argv[outIndex + 1] : null;
 
 function walk(dir, output = []) {
   if (!fs.existsSync(dir)) return output;
@@ -190,9 +192,14 @@ const report = {
   declaredJourneyFilesMissing:declaredMissing,
   parseDiagnostics:diagnostics
 };
+if (outputPath) {
+  fs.mkdirSync(path.dirname(path.resolve(ROOT, outputPath)), { recursive: true });
+  fs.writeFileSync(path.resolve(ROOT, outputPath), JSON.stringify(report, null, 2) + "\\n", "utf8");
+}
 if (summaryOnly) {
   console.log("CREDI INTELLIGENCE GRAPH: "+JSON.stringify(report.totals));
   console.log("NODE KINDS: "+JSON.stringify(kinds));
+  if (outputPath) console.log("GRAPH EVIDENCE: "+outputPath);
 } else {
   console.log(JSON.stringify(report,null,2));
 }
