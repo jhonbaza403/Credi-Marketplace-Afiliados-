@@ -266,7 +266,7 @@ function buildReport(scan) {
     "| Alertas y anomalías | severidad de eventos, errores y quality findings | reglas, umbrales, baseline, detección, deduplicación, routing, ack/escalation y runbooks |",
     "| Supervisión de agentes | agent identity, agent_action_audit, permisos y decisions | catálogo de runs, modelos/versiones, tool traces, evaluación, coste, límites, approvals y panel central |",
     "| Automatizaciones | reglas de negocio y endpoint /api/automation/run con auditoría | dry-run, validación de acciones, policy engine, aprobación por riesgo, idempotencia robusta, rollback y kill switch |",
-    "| Evidencia por journey/release | contracts de siete journeys y graph artifacts ligados a SHA en CI | cobertura real de todos los flujos, pruebas negativas, evidencia de Preview, historial durable y retención |",
+    "| Evidencia por journey/release | contracts de 23 journeys y graph artifacts ligados a SHA en CI | cobertura real de todos los flujos, pruebas negativas, evidencia de Preview, historial durable y retención |",
     "| Operación global | Vercel + Next.js y Supabase descritos en la constitución | Preview/Production verificados, backups/restores, alertas infra, recuperación y observabilidad remota |",
     "| CREDI LIVE | rutas, UI y migraciones; línea de trabajo de LiveKit/Stream | resolver defectos/checks, emisión real, transporte, grabación, replay y E2E; mantener R2 apagado |",
     "| App móvil | responsive/i18n en el frontend web | cliente nativo o PWA instalada certificada en dispositivos reales, push y offline si el alcance lo exige |",

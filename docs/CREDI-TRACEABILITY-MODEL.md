@@ -17,20 +17,37 @@ El contrato inicial de recorridos se mantiene en `config/credi-journey-contracts
 
 El análisis también se ejecuta en CI después del descubrimiento general del ecosistema.
 
-## Recorridos incluidos inicialmente
+## Recorridos incluidos en el contrato actual
 
-| ID | Recorrido | Código | Seguridad/datos | Pruebas |
+El contrato se amplió a **23 recorridos** para cubrir el producto unificado. Las rutas y pruebas declaradas son puntos de rastreo, no afirmaciones de que cada recorrido haya pasado E2E.
+
+| ID | Recorrido | Código declarado | Seguridad/datos declarados | Pruebas declaradas |
 |---|---|---|---|---|
-| IDENTITY-001 | Registro e inicio de sesión | UI y callback | Identidad, perfiles, acceso | Cuenta, registro, seguridad |
-| SOCIAL-001 | Publicar contenido social | Social y publicación | Propiedad, medios, RLS | Publicación social, journey |
-| COMMERCE-001 | Descubrir y comprar | Catálogo, carrito, checkout, pedidos | Productos, inventario, pedidos, idempotencia | Journey, contratos API |
-| PAYMENTS-001 | Pago y confirmación | Pago y webhooks | Firma, idempotencia, ledger | Journey, seguridad, contratos |
-| B2B-001 | Cotización y selección | Portal B2B y RFQ | Roles, comprador/vendedor, RLS | Integración y journey |
-| LIVE-001 | Comercio LIVE | LIVE y stream | Identidad, webhooks, políticas | LIVE API e integraciones |
-| CHAT-001 | Conversación y multimedia | Chat y media | Propiedad, privacidad, RLS | Chat multimedia y seguridad |
+| IDENTITY-001 | Registro e inicio de sesión | 2 UI / 1 API | 3 patrones / 5 señales | 3 archivos de prueba declarados |
+| SOCIAL-001 | Publicar contenido social | 2 UI / 1 API | 4 patrones / 5 señales | 2 archivos de prueba declarados |
+| COMMERCE-001 | Descubrir producto y completar compra | 3 UI / 3 API | 4 patrones / 6 señales | 2 archivos de prueba declarados |
+| PAYMENTS-001 | Pago, confirmación y conciliación | 2 UI / 3 API | 5 patrones / 7 señales | 3 archivos de prueba declarados |
+| B2B-001 | Solicitud de cotización y selección de oferta | 2 UI / 3 API | 5 patrones / 7 señales | 2 archivos de prueba declarados |
+| LIVE-001 | Publicar y consumir comercio LIVE | 2 UI / 3 API | 4 patrones / 6 señales | 2 archivos de prueba declarados |
+| CHAT-001 | Conversación y envío de contenido multimedia | 1 UI / 2 API | 4 patrones / 6 señales | 2 archivos de prueba declarados |
+| SELLER-001 | Crear y publicar un producto para vender | 2 UI / 2 API | 5 patrones / 7 señales | 2 archivos de prueba declarados |
+| AFFILIATE-001 | Atribuir una venta y calcular una comisión de afiliado | 2 UI / 2 API | 6 patrones / 6 señales | 2 archivos de prueba declarados |
+| WALLET-001 | Consultar Wallet y gestionar una operación de Escrow | 2 UI / 2 API | 5 patrones / 7 señales | 2 archivos de prueba declarados |
+| TRUST-001 | Verificar identidad y empresa (KYC/KYB) | 2 UI / 3 API | 5 patrones / 7 señales | 2 archivos de prueba declarados |
+| B2B-002 | Negociar una oferta y convertirla en orden B2B | 2 UI / 4 API | 6 patrones / 8 señales | 2 archivos de prueba declarados |
+| INVENTORY-001 | Consultar previsión, inventario y disponibilidad logística | 2 UI / 3 API | 6 patrones / 7 señales | 2 archivos de prueba declarados |
+| DISPUTES-001 | Abrir una disputa, adjuntar evidencia y resolverla | 2 UI / 3 API | 5 patrones / 7 señales | 2 archivos de prueba declarados |
+| DEVELOPER-001 | Registrar una aplicación, conceder OAuth y configurar webhooks | 2 UI / 4 API | 6 patrones / 8 señales | 2 archivos de prueba declarados |
+| AUTOMATION-001 | Supervisar un agente y ejecutar una automatización gobernada | 2 UI / 3 API | 5 patrones / 8 señales | 2 archivos de prueba declarados |
+| MARKETING-001 | Crear una campaña y publicar creatividades comerciales | 2 UI / 2 API | 5 patrones / 8 señales | 2 archivos de prueba declarados |
+| REPUTATION-001 | Consultar reputación y registrar una valoración | 2 UI / 1 API | 5 patrones / 6 señales | 2 archivos de prueba declarados |
+| GLOBAL-001 | Descubrir mercados y aplicar contexto internacional | 2 UI / 1 API | 6 patrones / 5 señales | 2 archivos de prueba declarados |
+| DISCOVERY-001 | Buscar y descubrir productos y servicios | 2 UI / 3 API | 5 patrones / 5 señales | 3 archivos de prueba declarados |
+| FULFILLMENT-001 | Gestionar una orden desde venta hasta seguimiento | 3 UI / 2 API | 6 patrones / 7 señales | 2 archivos de prueba declarados |
+| CREDIT-AI-001 | Consultar señales de riesgo y decisiones asistidas de crédito | 2 UI / 3 API | 6 patrones / 8 señales | 2 archivos de prueba declarados |
+| SUPPLY-AI-001 | Pronosticar demanda y emparejar proveedores | 2 UI / 3 API | 6 patrones / 8 señales | 2 archivos de prueba declarados |
 
 Los archivos declarados son puntos de partida revisables. La existencia no significa que el recorrido esté implementado correctamente ni que la prueba haya pasado.
-
 ## Modelo de evidencia
 
 Cada relación debe poder asociarse a:

@@ -8,6 +8,7 @@ on:
   pull_request:
     branches:
       - main
+      - audit/credi-full-repository-inventory-20261205
 
 concurrency:
   group: credi-marketplace-ci-${{ github.workflow }}-${{ github.ref }}
