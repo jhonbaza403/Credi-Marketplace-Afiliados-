@@ -2,7 +2,7 @@
 
 ## Scope of this increment
 
-This increment introduces a versioned event envelope, a signed server-to-server ingestion endpoint, and an append-oriented Supabase ledger migration. It is the first operational foundation, not a claim that every domain is already emitting telemetry or that dashboards, anomaly detection, agent supervision, or automation are live.
+This increment introduces a versioned event envelope, a signed server-to-server ingestion endpoint, and an extension of the existing Supabase operation-event ledger. This intentionally reuses `public.operation_events`; it does not create a second global event table. It is the first operational foundation, not a claim that every domain is already emitting telemetry or that dashboards, anomaly detection, agent supervision, or automation are live.
 
 ## Event flow
 
@@ -11,7 +11,7 @@ This increment introduces a versioned event envelope, a signed server-to-server 
 3. It signs the exact UTF-8 body with HMAC-SHA256 using `CREDI_EVENTS_SIGNING_SECRET` and the message `<unix-seconds>.<raw-body>`.
 4. It sends the body to `POST /api/intelligence/events` with `x-credi-timestamp` and `x-credi-signature` headers.
 5. The receiver checks the 5-minute timestamp window, signature, 64 KiB request limit, schema and event identifiers.
-6. Supabase upserts by `event_id`; duplicate deliveries are ignored.
+6. Supabase upserts into `public.operation_events` by the unique `event_id`; duplicate deliveries are ignored, and existing financial operation timelines continue to use `operation_id`.
 
 Example signature generation (server-side only):
 
@@ -58,10 +58,11 @@ Agent telemetry uses `actorType: "agent"`, `agentId`, and `agentVersion`; CREDI 
 - The endpoint accepts signed server events only; it does not trust a domain name or actor reference as authentication.
 - HMAC comparison is constant-time and timestamps outside the 5-minute window are rejected.
 - Event IDs provide delivery idempotency. Producers should reuse the same event ID on retries.
-- The table has RLS enabled and no grants to `anon` or `authenticated`; only server-side service-role access is granted.
+- The existing `operation_events` table retains RLS and has no direct grants to `anon` or `authenticated`; the signed ingestion service uses the server-only service role. Existing operation timeline RPCs and the current operation history are preserved.
 - Event attributes accept only flat scalar metadata (string/number/boolean/null), with key-level rejection for identifiers and sensitive content such as email, phone, password, token, card, address, prompt or message fields. Keep actor/tenant references pseudonymous; never send raw personal data.
+- The event pipeline reuses existing CREDI records instead of cloning them: `operation_events` is the cross-domain operation timeline; `commerce_events` remains the commerce funnel signal source; `credi_intelligence_events` and `credi_intelligence_decisions` remain AI/module decision records; `agent_action_audit` remains the agent execution audit; and `webhook_events` remains the payment-provider webhook record. This endpoint enriches and correlates those stores rather than replacing them.
 - The ledger is append-oriented by application convention. Retention, partitioning, per-domain quotas, replay protection with a nonce store, and per-producer signing keys are follow-up hardening tasks.
-- The migration must be reviewed, backed up and reconciled with the production/preview migration catalogs before any application. This PR does not execute it.
+- The migration extends the existing `operation_events` table and must be reviewed, backed up and reconciled with the production/preview migration catalogs before application. This PR does not execute it.
 
 ## CI and release gate
 
