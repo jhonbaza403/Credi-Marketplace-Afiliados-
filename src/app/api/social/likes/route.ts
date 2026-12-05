@@ -167,7 +167,8 @@ export async function POST(request: Request) {
     return response({
       success: true,
       postId,
-      liked,
+      // Reflect the persisted state returned by the database when available.
+      liked: typeof row?.liked_by_me === "boolean" ? row.liked_by_me : liked,
       likeCount: row?.like_count == null ? null : Number(row.like_count),
       commentCount: row?.comment_count == null ? null : Number(row.comment_count),
       requestId,
