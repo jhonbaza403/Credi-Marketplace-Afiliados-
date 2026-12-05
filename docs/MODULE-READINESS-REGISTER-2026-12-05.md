@@ -112,6 +112,13 @@ Consulta de solo lectura realizada el 5 de diciembre de 2026:
 - GitHub presenta además un check externo denominado `Workers Builds: credi-marketplace-afiliados` en los commits de las PR de inventario y Social. El check apunta a un build de producción de Cloudflare Workers. El repositorio no contiene un archivo `wrangler.toml`, `wrangler.json`, `wrangler.jsonc` ni un workflow de GitHub Actions que despliegue Workers; sí contiene `vercel.json` y checks de Preview de Vercel.
 - El conector Cloudflare no pudo consultar la cuenta indicada en el enlace del check de GitHub (HTTP 403 / cuenta no disponible para esta conexión). La inspección se hizo en las dos cuentas visibles de esta conexión y encontró el Worker indicado en una de ellas; por tanto, el origen exacto del check externo no está completamente reconciliado.
 
+### Límite del proveedor de despliegue (5 de diciembre de 2026)
+
+- El workflow de validación de Vercel Preview devolvió `Deployment rate limited — retry in 24 hours` para el commit `f5a04dbc923776d120892589241ddbe876004685`.
+- El propio gate confirma que se alcanzó el límite de builds del proyecto; GitHub Actions no puede liberarlo.
+- Este estado no identifica una falla de código. Sí bloquea la certificación de Preview hasta que el proveedor acepte un nuevo build.
+- Evitar reintentos repetidos y no cambiar el plan, facturación, dominio o configuración de producción sin una autorización separada.
+
 ### Evaluación
 
 Este recurso representa una **deriva de arquitectura por aclarar**, no evidencia suficiente para concluir que Cloudflare Workers sea el hosting público actual. Los indicios consultados sugieren un Worker desplegado, pero con sus rutas personalizadas y subdominio público deshabilitados.
