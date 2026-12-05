@@ -151,6 +151,12 @@ export async function createOrFindObsWhipIngress(
   };
 }
 
+export async function deleteLiveKitIngress(ingressId: string): Promise<void> {
+  const { apiHost, apiKey, apiSecret } = getConfig();
+  const client = new IngressClient(apiHost, apiKey, apiSecret);
+  await client.deleteIngress(ingressId);
+}
+
 export async function endLiveKitSession(input: {
   roomName: string;
   ingressId?: string | null;
