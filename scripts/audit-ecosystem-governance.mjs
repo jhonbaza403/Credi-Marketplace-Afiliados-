@@ -7,8 +7,7 @@ const ROOT = process.cwd();
 const SKIP = new Set([".git", "node_modules", ".next", ".vercel", ".turbo", "coverage", "dist", "build", "out", "playwright-report", "test-results"]);
 const SOURCE_EXT = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"]);
 const HTTP_METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"];
-const args = new Set(process.argv.slice(2));
-const strict = args.has("--strict");
+const strict = process.argv.includes("--strict");
 
 function walk(dir, out = []) {
   if (!fs.existsSync(dir)) return out;
@@ -62,8 +61,8 @@ function sensitivityFor(route) {
 function methodsFor(source) {
   const found = new Set();
   for (const method of HTTP_METHODS) {
-    const re = new RegExp("export\\\\s+(?:(?:async)\\\\s+)?(?:function\\\\s+" + method + "\\\\b|(?:const|let|var)\\\\s+" + method + "\\\\s*=)", "g");
-    if (re.test(source)) found.add(method);
+    const pattern = new RegExp("export\\s+(?:async\\s+)?function\\s+" + method + "\\b|export\\s+(?:const|let|var)\\s+" + method + "\\s*=", "g");
+    if (pattern.test(source)) found.add(method);
   }
   return [...found];
 }
@@ -72,8 +71,8 @@ function routeEntries(files) {
   for (const file of files) {
     if (!file.startsWith("src/app/")) continue;
     const base = path.posix.basename(file);
-    const isPage = /^page\\.(ts|tsx|js|jsx)$/.test(base);
-    const isHandler = /^route\\.(ts|tsx|js|jsx)$/.test(base);
+    const isPage = /^page\.(ts|tsx|js|jsx)$/.test(base);
+    const isHandler = /^route\.(ts|tsx|js|jsx)$/.test(base);
     if (!isPage && !isHandler) continue;
     const route = routeFromFile(file);
     if (route === null) continue;
@@ -94,9 +93,9 @@ function routeEntries(files) {
 }
 function namesOnlyEnvKeys(files) {
   const keys = new Set();
-  for (const file of files.filter(f => /(^|\\/)\\.env(?:\\.[^/]+)?$/.test(f) || f.endsWith(".env.example"))) {
-    for (const line of read(file).split(/\\r?\\n/)) {
-      const match = line.match(/^\\s*(?:export\\s+)?([A-Z][A-Z0-9_]*)\\s*=/);
+  for (const file of files.filter(f => /(^|\/)\.env(?:\.[^/]+)?$/.test(f) || f.endsWith(".env.example"))) {
+    for (const line of read(file).split(/\r?\n/)) {
+      const match = line.match(/^\s*(?:export\s+)?([A-Z][A-Z0-9_]*)\s*=/);
       if (match) keys.add(match[1]);
     }
   }
@@ -111,15 +110,15 @@ const counts = {
   pages: entries.filter(e => e.kind === "PAGE").length,
   routeHandlers: entries.filter(e => e.kind === "HTTP_HANDLER").length,
   serverActionCandidates: files.filter(f => SOURCE_EXT.has(path.posix.extname(f)) && /["']use server["']/.test(read(f))).length,
-  sqlMigrations: files.filter(f => /^supabase\\/(migrations|legacy-migrations)\\/.*\\.sql$/.test(f)).length,
-  sqlPoliciesOrTests: files.filter(f => /^supabase\\/(tests|policies)\\/.*\\.sql$/.test(f)).length,
-  tests: files.filter(f => /\\.(test|spec)\\.[cm]?[jt]sx?$/.test(f)).length,
-  workflows: files.filter(f => /^\\.github\\/workflows\\/.*\\.ya?ml$/.test(f)).length,
-  scripts: files.filter(f => /^scripts\\/.*\\.(mjs|cjs|js|ts)$/.test(f)).length
+  sqlMigrations: files.filter(f => /^supabase\/(migrations|legacy-migrations)\/.*\.sql$/.test(f)).length,
+  sqlPoliciesOrTests: files.filter(f => /^supabase\/(tests|policies)\/.*\.sql$/.test(f)).length,
+  tests: files.filter(f => /\.(test|spec)\.[cm]?[jt]sx?$/.test(f)).length,
+  workflows: files.filter(f => /^\.github\/workflows\/.*\.ya?ml$/.test(f)).length,
+  scripts: files.filter(f => /^scripts\/.*\.(mjs|cjs|js|ts)$/.test(f)).length
 };
 const collisions = new Map();
-for (const e of entries) {
-  const key = e.kind + "|" + e.route;
+for (const entry of entries) {
+  const key = entry.kind + "|" + entry.route;
   collisions.set(key, (collisions.get(key) || 0) + 1);
 }
 const duplicateRoutes = [...collisions.entries()].filter(([, n]) => n > 1).map(([key, count]) => ({ key, count }));
@@ -130,8 +129,8 @@ const pkg = JSON.parse(read("package.json") || "{}");
 const deps = { ...(pkg.dependencies || {}), ...(pkg.devDependencies || {}) };
 const providers = [
   ["Stripe", /stripe/i], ["Supabase", /supabase/i], ["Vercel", /vercel/i],
-  ["Cloudflare Stream", /cloudflare/i], ["LiveKit", /livekit/i],
-  ["OpenAI", /^openai$/i], ["Google GenAI", /@google\\/genai/i]
+  ["Cloudflare", /cloudflare/i], ["LiveKit", /livekit/i],
+  ["OpenAI", /^openai$/i], ["Google GenAI", /@google\/genai/i]
 ];
 for (const [provider, pattern] of providers) {
   const packages = Object.keys(deps).filter(name => pattern.test(name));
@@ -142,7 +141,7 @@ if (duplicateRoutes.length) findings.push({ severity: "ERROR", code: "DUPLICATE_
 if (missingMethods.length) findings.push({ severity: "REVIEW", code: "HANDLER_METHODS_UNDISCOVERED", count: missingMethods.length, detail: "Route Handler has no statically discoverable HTTP method export; inspect re-exports or dynamic patterns." });
 if (unclassified.length) findings.push({ severity: "REVIEW", code: "UNCLASSIFIED_DOMAIN", count: unclassified.length, detail: "Route domain requires explicit classification." });
 const sensitive = entries.filter(e => ["FINANCIAL", "IDENTITY_OR_REGULATED", "PRIVILEGED"].includes(e.sensitivity));
-if (sensitive.length) findings.push({ severity: "REVIEW", code: "SENSITIVE_ROUTE_REVIEW", count: sensitive.length, detail: "Static path classification only; inspect authn, authz, ownership, tenant isolation, validation, audit and abuse controls." });
+if (sensitive.length) findings.push({ severity: "REVIEW", code: "SENSITIVE_ROUTE_REVIEW", count: sensitive.length, detail: "Static path classification only; inspect authentication, authorization, ownership, tenant isolation, validation, audit and abuse controls." });
 findings.push({ severity: "INFO", code: "STATIC_ANALYSIS_LIMIT", detail: "Discovery is not proof of runtime behavior, authorization, RLS correctness, provider availability or production readiness." });
 
 const report = {
@@ -164,7 +163,7 @@ const report = {
     tested: 0,
     previewVerified: 0,
     productionReady: 0,
-    note: "No route is promoted by static discovery. Evidence must be linked by a separate test/deployment/security process."
+    note: "No route is promoted by static discovery. Evidence must be linked by a separate test, deployment and security process."
   }
 };
 console.log(JSON.stringify(report, null, 2));
