@@ -55,7 +55,7 @@ export default function LivePage(){
 
   useEffect(()=>{
     let active=true
-    void supabase.auth.getUser().then(({data})=>{if(active){setCurrentUserId(data.user?.id??null);setAuthResolved(true)}}).catch(()=>{if(active)setAuthResolved(true)})
+    void supabase.auth.getUser().then((result: { data: { user: { id: string } | null } })=>{if(active){setCurrentUserId(result.data.user?.id??null);setAuthResolved(true)}}).catch(()=>{if(active)setAuthResolved(true)})
     return()=>{active=false}
   },[supabase])
   useEffect(()=>{void load().catch(e=>setMessage(e instanceof Error?e.message:'No fue posible cargar Credi LIVE.'))},[])
