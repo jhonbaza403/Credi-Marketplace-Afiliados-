@@ -91,6 +91,11 @@ export default async function SocialPage() {
         p_post_ids: posts.map((post) => post.id),
       })
     : { data: [], error: null };
+  if (postStatsResult.error) {
+    console.error("[social] feed post statistics unavailable", {
+      code: postStatsResult.error.code,
+    });
+  }
   const postStatsRows = Array.isArray(postStatsResult.data)
     ? (postStatsResult.data as unknown as FeedPostStats[])
     : [];
@@ -227,9 +232,9 @@ export default async function SocialPage() {
                   <SocialPostActions
                     postId={post.id}
                     title={post.title || "Publicación de CREDI"}
-                    likeCount={Number(postStatsById.get(post.id)?.like_count ?? 0)}
-                    commentCount={Number(postStatsById.get(post.id)?.comment_count ?? 0)}
-                    likedByMe={Boolean(postStatsById.get(post.id)?.liked_by_me)}
+                    likeCount={postStatsById.has(post.id) ? Number(postStatsById.get(post.id)?.like_count ?? 0) : null}
+                    commentCount={postStatsById.has(post.id) ? Number(postStatsById.get(post.id)?.comment_count ?? 0) : null}
+                    likedByMe={postStatsById.get(post.id)?.liked_by_me ?? null}
                   />
                 </article>;
               })}
