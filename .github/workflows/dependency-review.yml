@@ -19,7 +19,39 @@ jobs:
           cache: npm
       - name: Install exact npm version
         run: npm install --global npm@11.19.1
-      - name: Install dependencies from lockfile
+      - name: Validate committed npm lockfile
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require("node:fs");
+          const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+          const lock = JSON.parse(fs.readFileSync("package-lock.json", "utf8"));
+
+          if (lock.lockfileVersion !== 3) throw new Error("Expected npm lockfileVersion 3");
+          if (lock.name !== pkg.name || lock.version !== pkg.version) {
+            throw new Error("package-lock.json identity differs from package.json");
+          }
+
+          const root = lock.packages?.[""];
+          if (!root) throw new Error("package-lock.json root package is missing");
+          for (const field of ["dependencies", "devDependencies", "optionalDependencies"]) {
+            const expected = pkg[field] ?? {};
+            const actual = root[field] ?? {};
+            const expectedNames = Object.keys(expected).sort();
+            const actualNames = Object.keys(actual).sort();
+            if (JSON.stringify(expectedNames) !== JSON.stringify(actualNames)) {
+              throw new Error(`package-lock.json ${field} names differ from package.json`);
+            }
+            for (const name of expectedNames) {
+              if (expected[name] !== actual[name]) {
+                throw new Error(`package-lock.json ${field} spec differs for ${name}`);
+              }
+            }
+          }
+          console.log("Committed package-lock.json matches package.json");
+          NODE
+      - name: Install dependencies from committed lockfile
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Verify dependency tree
         run: npm ls --all
