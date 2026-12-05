@@ -1,7 +1,8 @@
 # CREDI 100M — Global Social Commerce Execution Plan
 
 **Status:** planning baseline; implementation and capacity are not certified.  
-**Canonical repository:** `jhonbaza403/Credi-Marketplace-Afiliados-`  
+**Canonical repository:** `Bazw30/Credi-Marketplace`  
+**Historical source:** `jhonbaza403/Credi-Marketplace-Afiliados-` (preserved until migration integrity, builds and release checks are verified).  
 **Default branch at baseline:** `main`  
 **Baseline commit:** `8260bb3492c54764b9d0d2ac82869309213a24ba`  
 **Target:** build CREDI as an international social-commerce platform with an architecture designed to scale toward 100 million registered accounts. This target does not imply 100 million concurrent users.
@@ -52,7 +53,7 @@ The canonical source of truth for orders, wallet entries, affiliate attribution,
 
 The following are baseline observations from the connected GitHub, Vercel and Supabase reviews. Re-check live state before acting because provider state can change.
 
-1. **Repository/deployment alignment:** Vercel was observed connected to the legacy repository while the audit also examined a separate repository. Keep this repository as canonical unless the owner explicitly changes that decision. Verify the Vercel Git integration points here before production release.
+1. **Repository/deployment alignment:** the canonical GitHub destination is `Bazw30/Credi-Marketplace`; `jhonbaza403/Credi-Marketplace-Afiliados-` is the historical source and must remain preserved until migration integrity, builds and release checks are verified. Vercel was previously observed connected to the historical source. Do not switch production or claim deployment alignment until the Vercel Git integration, production branch, Preview build, rollback path and environment variables are verified against the destination.
 2. **Build failure:** a Vercel deployment for `feat/credi-livekit-multitransport` was observed failing with an ECMAScript parse error in `src/lib/livekit/r2.ts` (reported as “Expected unicode escape”). Reproduce against the exact deployed SHA before editing.
 3. **Supabase backup gate:** complete and verify Production and Preview SQL backups, Storage object bytes/metadata, Auth/platform configuration, encryption, access controls and isolated restore. SQL dumps alone do not back up Storage object bytes.
 4. **Migration governance:** reconcile local and remote migration histories per environment. Preserve applied version identities. Do not bulk-push, reset, repair or mark migrations applied as a shortcut.
