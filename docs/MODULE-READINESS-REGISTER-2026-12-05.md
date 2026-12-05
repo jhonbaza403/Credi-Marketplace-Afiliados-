@@ -46,6 +46,22 @@
 - La migración de notificaciones define tipos de orden, pago, afiliado, B2B, empleo, servicio, seguridad y sistema; no define un evento social específico para follow, like, comment o share.
 - Existe un limitador distribuido genérico, pero la ruta actual de publicación social no lo invoca. No se debe asumir que interacciones y publicación ya tienen protección uniforme contra abuso.
 
+### Modelo pendiente para seguidores y privacidad
+
+La migración `20261106123959_production_professional_network_and_feed_preferences.sql` crea `professional_profiles` con `visibility = private|public`, pero este modelo corresponde al perfil profesional y no configura la privacidad de todos los perfiles sociales basados en `public.profiles`. No lo reutilizaremos como si fuera el perfil social global.
+
+Antes de implementar seguidores se necesita un contrato propio para:
+
+- Preferencias sociales de perfil: público/privado, quién puede solicitar seguimiento y visibilidad de contadores.
+- Relación seguidor→seguido con unicidad, prevención de auto-seguimiento y estados `pending` / `accepted` / `rejected` / `removed`.
+- Bloqueos mutuos con denegación de seguimiento y consulta de perfil/contenido; definir qué ocurre con relaciones anteriores al bloquear.
+- Conteos de seguidores y seguidos calculados solo desde relaciones aceptadas y paginación estable.
+- Solicitud, aceptación, rechazo, retirada y dejar de seguir mediante endpoints autenticados con idempotencia, rate limiting y políticas RLS.
+- Notificaciones para solicitudes/aceptaciones, respetando preferencias y evitando duplicados.
+- Pruebas negativas: auto-seguimiento, usuario bloqueado, cuenta suspendida, perfil privado, intentos de aceptar solicitudes ajenas, acceso cruzado y carreras simultáneas.
+
+**No se ha creado ni aplicado una migración de seguidores.** Diseño SQL, permisos y RLS deben pasar revisión y restauración en Preview aislado antes de cualquier promoción.
+
 ### Consecuencias
 
 1. **Me gusta:** la base de datos tiene el modelo y las políticas iniciales, pero el muro no lo conecta a una interfaz funcional ni al RPC de estadísticas.
