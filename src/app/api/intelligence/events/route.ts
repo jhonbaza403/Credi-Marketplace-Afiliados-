@@ -13,6 +13,30 @@ export const dynamic = "force-dynamic";
 const MAX_BODY_BYTES = 64 * 1024;
 const MAX_CLOCK_SKEW_SECONDS = 300;
 
+async function readBodyWithinLimit(request: Request): Promise<string | null> {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > MAX_BODY_BYTES) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
 function isValidSignature(timestamp: string, signature: string, rawBody: string): boolean {
   const secret = process.env.CREDI_EVENTS_SIGNING_SECRET;
   if (!secret || secret.length < 32 || !/^\d{10}$/.test(timestamp) || !/^[a-f0-9]{64}$/i.test(signature)) {
@@ -33,9 +57,9 @@ function isValidSignature(timestamp: string, signature: string, rawBody: string)
 export async function POST(request: Request) {
   const timestamp = request.headers.get("x-credi-timestamp") ?? "";
   const signature = request.headers.get("x-credi-signature") ?? "";
-  const rawBody = await request.text();
+  const rawBody = await readBodyWithinLimit(request);
 
-  if (Buffer.byteLength(rawBody, "utf8") > MAX_BODY_BYTES) {
+  if (rawBody === null) {
     return NextResponse.json({ error: "payload_too_large" }, { status: 413 });
   }
   if (!isValidSignature(timestamp, signature, rawBody)) {
