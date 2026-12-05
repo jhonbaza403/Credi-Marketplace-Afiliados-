@@ -65,7 +65,7 @@ Agent telemetry uses `actorType: "agent"`, `agentId`, and `agentVersion`; CREDI 
 
 ## CI and release gate
 
-This work is delivered as a stacked pull request over the repository inventory/control-center branch. The parent CI workflow is configured to validate pull requests targeting that integration branch as well as `main`; the Vercel Preview Gate remains an independent provider deployment check.
+This work is delivered as a stacked pull request over the repository inventory/control-center branch. CI, CodeQL, dependency review, secret detection and the security audit are configured to validate pull requests targeting that integration branch as well as `main`. The Vercel Preview Gate remains an independent provider deployment check.
 
 ## Next increments
 
