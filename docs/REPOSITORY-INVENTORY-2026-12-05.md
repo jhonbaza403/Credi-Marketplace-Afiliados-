@@ -81,9 +81,9 @@ El número de archivos no equivale al número de casos ni demuestra cobertura de
 ## 6. Automatización y documentación
 
 - Workflows GitHub Actions: **9**.
-- Scripts bajo scripts/: **10**.
+- Scripts bajo scripts/: **11**.
 - Auditorías existentes: estructura, rutas/API, menú, entorno, configuración de plataforma, seguridad y migraciones Supabase.
-- Documentación bajo docs/: **43** archivos.
+- Documentación bajo docs/: **44** archivos.
 
 Los documentos de arquitectura, auditorías, hardening, CREDI 100M, LIVE, Social, migraciones y compliance son referencias complementarias. Las afirmaciones de estado deben contrastarse con el código y los checks actuales; los snapshots históricos no deben confundirse con el estado del día.
 
