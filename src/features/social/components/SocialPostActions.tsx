@@ -38,9 +38,9 @@ export default function SocialPostActions({
   async function toggleLike() {
     if (saving) return;
 
-    const previousLiked = liked === true;
+    const previousLiked = liked;
     const previousCount = likeCount;
-    const nextLiked = !previousLiked;
+    const nextLiked = previousLiked !== true;
 
     setSaving(true);
     setError(null);
