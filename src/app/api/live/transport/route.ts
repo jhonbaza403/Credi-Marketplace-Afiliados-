@@ -8,6 +8,7 @@ import { getRequestIp } from "@/lib/security/auth";
 import {
   createLiveKitAccessToken,
   createOrFindObsWhipIngress,
+  deleteLiveKitIngress,
   liveKitServerUrl,
 } from "@/lib/livekit/server";
 
@@ -115,13 +116,24 @@ export async function POST(request: Request) {
         livekit_transport: "obs-whip",
         livekit_transport_updated_at: new Date().toISOString(),
       };
-      const { error: updateError } = await supabase
+      const { data: linkedRoom, error: updateError } = await supabase
         .from("chat_live_rooms")
         .update({ metadata: nextMetadata, stream_provider: "livekit" })
         .eq("id", room.id)
-        .eq("host_user_id", auth.user.id);
+        .eq("host_user_id", auth.user.id)
+        .eq("status", room.status)
+        .select("id")
+        .maybeSingle();
 
-      if (updateError) return responseError("El ingreso WHIP se creó, pero no pudo vincularse a la sala.", 500, "LIVEKIT_INGRESS_LINK_FAILED");
+      if (updateError || !linkedRoom) {
+        // If a concurrent End/Cancel won the race, invalidate only the newly
+        // provisioned ingress. Never delete an endpoint that was already linked.
+        if (ingress.ingressId !== metadata.livekit_ingress_id) {
+          await deleteLiveKitIngress(ingress.ingressId).catch(() => undefined);
+        }
+        if (updateError) return responseError("El ingreso WHIP no pudo vincularse a la sala.", 500, "LIVEKIT_INGRESS_LINK_FAILED");
+        return responseError("La sala cambió de estado durante la conexión. Solicita un nuevo ingreso.", 409, "LIVE_ROOM_STATE_CHANGED");
+      }
 
       return NextResponse.json(
         {
@@ -192,13 +204,17 @@ export async function POST(request: Request) {
       livekit_transport: mode === "mobile" ? "mobile-webrtc" : "desktop-webrtc",
       livekit_transport_updated_at: new Date().toISOString(),
     };
-    const { error: updateError } = await supabase
+    const { data: linkedRoom, error: updateError } = await supabase
       .from("chat_live_rooms")
       .update({ metadata: nextMetadata, stream_provider: "livekit" })
       .eq("id", room.id)
-      .eq("host_user_id", auth.user.id);
+      .eq("host_user_id", auth.user.id)
+      .eq("status", room.status)
+      .select("id")
+      .maybeSingle();
 
     if (updateError) return responseError("No fue posible vincular el publicador LiveKit a la sala.", 500, "LIVEKIT_PUBLISHER_LINK_FAILED");
+    if (!linkedRoom) return responseError("La sala cambió de estado durante la conexión. Solicita un nuevo token.", 409, "LIVE_ROOM_STATE_CHANGED");
 
     return NextResponse.json(
       {
