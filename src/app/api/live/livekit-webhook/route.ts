@@ -98,13 +98,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: "No fue posible consultar la telemetría de participantes." }, { status: 503 });
     }
   }
-  const nextMetadata: Record<string, unknown> = {
-    ...metadata,
-    livekit_last_event: eventType,
-    livekit_last_event_id: eventId,
-    livekit_last_event_at: receivedAt,
-    livekit_recent_event_ids: eventId ? [...recentEventIds, eventId].slice(-50) : recentEventIds,
-  };
+  const nextMetadata: Record<string, unknown> = { ...metadata };
+  // Event IDs are committed only after guest, recording, room and metric writes succeed.
+  delete nextMetadata.livekit_last_event;
+  delete nextMetadata.livekit_last_event_id;
+  delete nextMetadata.livekit_last_event_at;
+  delete nextMetadata.livekit_recent_event_ids;
 
   if (eventType === "room_started") nextMetadata.livekit_room_state = "started";
   else if (eventType === "room_finished") nextMetadata.livekit_room_state = "finished";
@@ -233,6 +232,17 @@ export async function POST(request: Request) {
         return NextResponse.json({ success: false, error: "No fue posible guardar el evento de audiencia." }, { status: 503 });
       }
     }
+  }
+
+  const { error: eventMarkerError } = await supabase.rpc("record_livekit_webhook_event", {
+    p_room_id: room.id,
+    p_event_id: eventId,
+    p_event_type: eventType,
+    p_received_at: receivedAt,
+  });
+  if (eventMarkerError) {
+    console.error("[credi-livekit-webhook] event marker write failed", { eventType, eventId, roomId: room.id });
+    return NextResponse.json({ success: false, error: "No fue posible confirmar el evento LIVE." }, { status: 503 });
   }
 
   console.info("[credi-livekit-webhook] accepted", { eventType, eventId, roomId: room.id });
