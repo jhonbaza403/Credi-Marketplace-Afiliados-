@@ -29,7 +29,9 @@
     "audit:api": "node scripts/audit-api-security.mjs",
     "audit:menu": "node scripts/audit-menu-routes.mjs",
     "inventory:generate": "node scripts/generate-repository-inventory.mjs",
-    "inventory:check": "node scripts/generate-repository-inventory.mjs --check"
+    "inventory:check": "node scripts/generate-repository-inventory.mjs --check",
+    "governance:audit": "node scripts/audit-ecosystem-governance.mjs",
+    "governance:audit:strict": "node scripts/audit-ecosystem-governance.mjs --strict"
   },
   "dependencies": {
     "@google/genai": "2.24.0",
