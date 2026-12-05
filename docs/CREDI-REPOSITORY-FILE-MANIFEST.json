@@ -3,9 +3,9 @@
   "generatedBy": "scripts/generate-credi-complete-inventory.mjs",
   "purpose": "Manifesto físico completo. La presencia de un archivo prueba descubrimiento, no funcionalidad ni certificación.",
   "counts": {
-    "files": 893,
-    "directories": 364,
-    "entries": 1257
+    "files": 895,
+    "directories": 366,
+    "entries": 1261
   },
   "roots": {
     ".github": {
@@ -37,8 +37,8 @@
       "directories": 4
     },
     "src": {
-      "files": 476,
-      "directories": 331
+      "files": 478,
+      "directories": 333
     },
     "supabase": {
       "files": 287,
@@ -65,8 +65,8 @@
     ".sql": 280,
     ".svg": 9,
     ".toml": 1,
-    ".ts": 302,
-    ".tsx": 196,
+    ".ts": 303,
+    ".tsx": 197,
     ".txt": 2,
     ".vercelignore": 1,
     ".yml": 10,
@@ -150,6 +150,8 @@
     "src/app/api",
     "src/app/api/admin",
     "src/app/api/admin/compliance",
+    "src/app/api/admin/intelligence",
+    "src/app/api/admin/intelligence/overview",
     "src/app/api/affiliate",
     "src/app/api/affiliate/analytics",
     "src/app/api/agent",
@@ -1364,6 +1366,12 @@
       "surface": "application-api"
     },
     {
+      "path": "src/app/api/admin/intelligence/overview/route.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "application-api"
+    },
+    {
       "path": "src/app/api/affiliate/analytics/route.ts",
       "root": "src",
       "extension": ".ts",
@@ -2325,6 +2333,12 @@
     },
     {
       "path": "src/components/admin/IntelligenceControlCenter.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/admin/IntelligenceLiveOverview.tsx",
       "root": "src",
       "extension": ".tsx",
       "surface": "ui-component"
