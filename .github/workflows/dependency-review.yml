@@ -1,7 +1,7 @@
 name: Credi Dependency Security
 on:
   pull_request:
-    branches: [main]
+    branches: [main, audit/credi-full-repository-inventory-20261205]
 permissions:
   contents: read
 jobs:
