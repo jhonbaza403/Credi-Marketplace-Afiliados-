@@ -188,7 +188,16 @@ jobs:
         run: npm run traceability:audit
 
       - name: Build CREDI Intelligence dependency and impact graph
-        run: npm run intelligence:graph:summary
+        run: node scripts/build-credi-intelligence-graph.mjs --summary --out "$RUNNER_TEMP/credi-intelligence-graph.json"
+
+      - name: Archive CREDI Intelligence graph evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: credi-intelligence-graph-${{ github.sha }}
+          path: ${{ runner.temp }}/credi-intelligence-graph.json
+          if-no-files-found: ignore
+          retention-days: 30
 
       - name: Audit Supabase migration catalog
         run: node scripts/audit-supabase-migrations.mjs
