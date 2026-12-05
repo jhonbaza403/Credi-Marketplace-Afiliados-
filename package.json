@@ -31,7 +31,9 @@
     "inventory:generate": "node scripts/generate-repository-inventory.mjs",
     "inventory:check": "node scripts/generate-repository-inventory.mjs --check",
     "governance:audit": "node scripts/audit-ecosystem-governance.mjs",
-    "governance:audit:strict": "node scripts/audit-ecosystem-governance.mjs --strict"
+    "governance:audit:strict": "node scripts/audit-ecosystem-governance.mjs --strict",
+    "traceability:audit": "node scripts/audit-credi-traceability.mjs",
+    "traceability:audit:strict": "node scripts/audit-credi-traceability.mjs --strict"
   },
   "dependencies": {
     "@google/genai": "2.24.0",
