@@ -392,12 +392,13 @@ function makeRepositoryReport(scan) {
     "",
     "## 10. Cambios propuestos tras el snapshot inicial",
     "",
-    "La auditoría generó dos pull requests de trabajo; ambos permanecen como borradores y no están integrados en `main`:",
+    "La auditoría mantiene tres pull requests de trabajo, todos en borrador y sin integrar en `main`:",
     "",
     "| PR | Alcance | Estado y límites |",
     "|---|---|---|",
     "| [#125 — inventario verificable](https://github.com/jhonbaza403/Credi-Marketplace-Afiliados-/pull/125) | Generador, `ROUTE_REGISTRY.md`, documentación integral, matriz de madurez y gate de drift en CI | Draft; inventario/contratos/estáticos aprobados en las ejecuciones observadas; CI completo sigue pendiente. Preview de Vercel bloqueado por límite del proveedor |",
-    "| [#126 — interacción social](https://github.com/jhonbaza403/Credi-Marketplace-Afiliados-/pull/126) | Me gusta con sesión/RLS/rate limit, estadísticas y compartir enlaces externos desde las tarjetas del muro | Draft; ESLint, TypeScript, unitarias y controles de seguridad pasaron en una ejecución anterior; el SHA posterior sigue en CI. Preview de Vercel bloqueado por el mismo límite |",
+    "| [#126 — interacción social](https://github.com/jhonbaza403/Credi-Marketplace-Afiliados-/pull/126) | Me gusta con sesión/RLS/rate limit, estadísticas y compartir enlaces externos desde las tarjetas del muro | Draft; no fusionada; validar el SHA actual, E2E y Preview antes de integrar |",
+    "| [#127 — inteligencia operativa e inventario completo](https://github.com/jhonbaza403/Credi-Marketplace-Afiliados-/pull/127) | Ingesta firmada de eventos que reutiliza `operation_events`; manifiesto completo de archivos/superficies y registro de brechas de CREDI | Draft y apilada sobre #125; migración sin aplicar. CI/seguridad deben pasar para el SHA final. Vercel Preview bloqueado por límite del proveedor |"
     "",
     "### Dependencia obligatoria antes de integrar",
     "",
@@ -408,7 +409,7 @@ function makeRepositoryReport(scan) {
     "3. No fusionar PR #126 con una comprobación `inventory:check` desactualizada.",
     "4. Si Vercel sigue con el límite de builds, mantener Preview sin certificar y no sustituirlo por una aprobación manual.",
     "",
-    "Este estado registra propuestas, no funciones ya disponibles en producción.",
+    "La guía [CREDI-COMPLETE-ECOSYSTEM-INVENTORY.md](CREDI-COMPLETE-ECOSYSTEM-INVENTORY.md) y el [manifiesto completo](CREDI-REPOSITORY-FILE-MANIFEST.json) enumeran las superficies físicas del repositorio. Este estado registra propuestas, no funciones ya disponibles en producción.",
     ""
   ];
   return lines.join("\n");
