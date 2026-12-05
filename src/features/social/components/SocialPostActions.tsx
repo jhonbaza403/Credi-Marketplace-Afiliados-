@@ -7,9 +7,9 @@ import ShareModal from "@/components/affiliate/ShareModal";
 type SocialPostActionsProps = {
   postId: string;
   title: string;
-  likeCount: number;
-  commentCount: number;
-  likedByMe: boolean;
+  likeCount: number | null;
+  commentCount: number | null;
+  likedByMe: boolean | null;
 };
 
 type LikeResponse = {
@@ -27,7 +27,7 @@ export default function SocialPostActions({
   commentCount: initialCommentCount,
   likedByMe: initialLikedByMe,
 }: SocialPostActionsProps) {
-  const [liked, setLiked] = useState(initialLikedByMe);
+  const [liked, setLiked] = useState<boolean | null>(initialLikedByMe);
   const [likeCount, setLikeCount] = useState(initialLikeCount);
   const [commentCount, setCommentCount] = useState(initialCommentCount);
   const [saving, setSaving] = useState(false);
@@ -38,14 +38,14 @@ export default function SocialPostActions({
   async function toggleLike() {
     if (saving) return;
 
-    const previousLiked = liked;
+    const previousLiked = liked === true;
     const previousCount = likeCount;
     const nextLiked = !previousLiked;
 
     setSaving(true);
     setError(null);
     setLiked(nextLiked);
-    setLikeCount(Math.max(0, previousCount + (nextLiked ? 1 : -1)));
+    setLikeCount(previousCount === null ? null : Math.max(0, previousCount + (nextLiked ? 1 : -1)));
 
     try {
       const response = await fetch("/api/social/likes", {
@@ -84,26 +84,26 @@ export default function SocialPostActions({
     <div className="mt-5 border-t border-[var(--border)] pt-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs font-semibold text-[var(--muted)]" aria-live="polite">
-          <span>{likeCount.toLocaleString("es-ES")} Me gusta</span>
+          <span>{likeCount === null ? "—" : likeCount.toLocaleString("es-ES")} Me gusta</span>
           <span aria-hidden="true">·</span>
-          <span>{commentCount.toLocaleString("es-ES")} comentarios</span>
+          <span>{commentCount === null ? "—" : commentCount.toLocaleString("es-ES")} comentarios</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={toggleLike}
             disabled={saving}
-            aria-pressed={liked}
+            aria-pressed={liked ?? undefined}
             aria-label={liked ? "Quitar Me gusta" : "Me gusta"}
             className={
               "inline-flex min-h-10 items-center gap-2 rounded-xl border px-4 py-2 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)] disabled:cursor-wait disabled:opacity-60 " +
-              (liked
+              (liked === true
                 ? "border-rose-300/50 bg-rose-50 text-rose-700"
                 : "border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] hover:bg-[var(--surface-secondary)]")
             }
           >
-            <Heart className={"size-4 " + (liked ? "fill-current" : "")} aria-hidden="true" />
-            {saving ? "Guardando…" : liked ? "Te gusta" : "Me gusta"}
+            <Heart className={"size-4 " + (liked === true ? "fill-current" : "")} aria-hidden="true" />
+            {saving ? "Guardando…" : liked === true ? "Te gusta" : "Me gusta"}
           </button>
           <button
             type="button"
