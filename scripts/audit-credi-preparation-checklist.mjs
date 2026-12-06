@@ -6,6 +6,7 @@ import path from "node:path";
 const root = process.cwd();
 const checklistPath = path.join(root, "config/credi-preparation-checklist.json");
 const journeysPath = path.join(root, "config/credi-journey-contracts.json");
+const manifestPath = path.join(root, "docs/CREDI-REPOSITORY-FILE-MANIFEST.json");
 
 function fail(message) {
   console.error(`[preparation:check] ERROR: ${message}`);
@@ -18,6 +19,7 @@ async function readJson(filePath) {
 
 const checklist = await readJson(checklistPath);
 const journeyRegistry = await readJson(journeysPath);
+const manifest = await readJson(manifestPath);
 const expectedDimensions = ["code", "security_data", "user_journey"];
 const allowedStatuses = new Set(checklist.statusModel?.allowed ?? []);
 const dimensions = checklist.dimensions ?? [];
@@ -38,6 +40,26 @@ if (expectedDimensions.some((id) => !dimensionIds.includes(id)) ||
     dimensionIds.length !== expectedDimensions.length) {
   fail("Deben existir exactamente las tres dimensiones: code, security_data y user_journey.");
 }
+const manifestFiles = manifest.files ?? [];
+const manifestPaths = new Set(manifestFiles.map((file) => file.path));
+const requiredManifestPaths = [
+  "config/credi-preparation-checklist.json",
+  "config/credi-journey-contracts.json",
+  "docs/CREDI-MASTER-PREPARATION-CHECKLIST.md",
+  "scripts/audit-credi-preparation-checklist.mjs",
+];
+if (manifest.counts?.files !== manifestFiles.length) {
+  fail("El contador de archivos del manifiesto no coincide con su lista.");
+}
+if (manifest.counts?.entries !== manifest.counts?.files + manifest.counts?.directories) {
+  fail("El total de entradas del manifiesto no coincide con archivos + directorios.");
+}
+for (const requiredPath of requiredManifestPaths) {
+  if (!manifestPaths.has(requiredPath)) {
+    fail(`El manifiesto integral no registra ${requiredPath}.`);
+  }
+}
+
 if (contracts.length !== 23) {
   fail(`Se esperaban 23 contratos de jornada y se encontraron ${contracts.length}.`);
 }
@@ -87,8 +109,11 @@ for (const assessment of assessments) {
     continue;
   }
   for (const dimensionId of expectedDimensions) {
-    if (!assessment.dimensionStatus?.[dimensionId]) {
+    const dimensionStatus = assessment.dimensionStatus?.[dimensionId];
+    if (!dimensionStatus) {
       fail(`La jornada ${id} no tiene estado para ${dimensionId}.`);
+    } else if (!allowedStatuses.has(dimensionStatus)) {
+      fail(`La jornada ${id} tiene estado inválido en ${dimensionId}: ${dimensionStatus}.`);
     }
   }
   if (!allowedStatuses.has(assessment.status) && assessment.status !== "NOT_CERTIFIED") {
