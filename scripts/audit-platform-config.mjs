@@ -70,7 +70,10 @@ assert(pkg.scripts?.["test:e2e:staging"]?.includes("--grep @staging"), "Staging 
 
 assert(deploy.includes('workflows:\n      - "Credi Marketplace CI"'), "Deployment validation must follow the canonical Credi Marketplace CI workflow");
 assert(deploy.includes("Vercel – credi-marketplace-afiliados"), "Production deployment validation must recognize the canonical Vercel status context");
-assert(preview.includes("ascii_downcase | startswith(\"vercel\")") && preview.includes("/check-runs") && preview.includes("contains(\"vercel\")"), "Pull-request preview validation must recognize both Vercel commit statuses and Vercel Check Runs");
+assert(preview.includes("ascii_downcase | startswith(\"vercel\")") && preview.includes("/check-runs"), "Preview gate must recognize Vercel statuses and Check Runs");
+assert(preview.includes('if [ -z "${STATE}" ]; then'), "A pending Vercel deployment status must not be overridden by another check run");
+assert(preview.includes('contains("comment")'), "Preview gate must exclude comment-only Vercel checks");
+assert(preview.includes('startswith("vercel – credi-marketplace-afiliados")'), "Fallback check runs must be constrained to the canonical Vercel project");
 assert(preview.includes("build-rate-limit") && preview.includes("deployment build limit"), "Preview gate must explain provider-side Vercel build rate limits without reporting a false pass");
 assert(stagingE2E.includes("workflow_dispatch:"), "Staging E2E must support manual execution");
 assert(stagingE2E.includes("cron:"), "Staging E2E must support scheduled execution");
