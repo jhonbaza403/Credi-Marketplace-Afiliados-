@@ -87,7 +87,7 @@ assert(appUrl.includes('process.env.VERCEL_ENV !== "preview"'), "Staging app URL
 assert(appUrl.includes("CREDI_STAGING_GIT_BRANCH") && appUrl.includes("VERCEL_GIT_COMMIT_REF"), "Staging origin must require an exact Vercel Git branch match");
 assert(appUrl.includes("deployedBranch !== configuredBranch"), "Staging origin must fail closed for other Preview branches");
 assert(proxy.includes('import { getAppUrl } from "@/lib/app-url"'), "Canonical host enforcement must use the branch-scoped app URL resolver");
-assert(!proxy.includes("import { CANONICAL_APP_URL } from "@/lib/app-url""), "Proxy must not bypass the branch-scoped Staging origin resolver");
+assert(!proxy.includes('import { CANONICAL_APP_URL } from "@/lib/app-url"'), "Proxy must not bypass the branch-scoped Staging origin resolver");
 for (const secret of [
   "E2E_STAGING_BASE_URL",
   "E2E_STAGING_SUPABASE_URL",
