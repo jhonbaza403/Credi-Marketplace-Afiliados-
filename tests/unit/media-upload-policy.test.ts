@@ -71,11 +71,20 @@ describe("CREDI media upload policies", () => {
     expect(sanitizeUploadFileName("...")).toBe("file");
   });
 
-  it("allows only known CREDI and local development origins", () => {
-    expect(allowedUploadOrigin("https://credi-marketplace-afiliados.vercel.app"))
-      .toBe("https://credi-marketplace-afiliados.vercel.app");
+  it("allows only known CREDI production, pinned Preview, branch Preview and local origins", () => {
+    const production = "https://credi-marketplace-afiliados.vercel.app";
+    const pinned = "https://credi-marketplace-afiliados-1owsvvxbn.vercel.app";
+    const branchPreview = "https://credi-marketplace-afilia-git-feat-credi-livekit-mainline-20261205-credi-marketplace-afiliados.vercel.app";
+    const legacyPreview = "https://credi-marketplace-afiliados-feat-credi-livekit-mainline-20261205-bazwjhon-2554s-projects.vercel.app";
+
+    expect(allowedUploadOrigin(production)).toBe(production);
+    expect(allowedUploadOrigin(pinned)).toBe(pinned);
+    expect(allowedUploadOrigin(branchPreview)).toBe(branchPreview);
+    expect(allowedUploadOrigin(legacyPreview)).toBe(legacyPreview);
     expect(allowedUploadOrigin("http://localhost:3000")).toBe("http://localhost:3000");
+    expect(allowedUploadOrigin("http://127.0.0.1:3000")).toBe("http://127.0.0.1:3000");
     expect(allowedUploadOrigin("https://evil.example")).toBeNull();
+    expect(allowedUploadOrigin("https://credi-marketplace-afiliados.vercel.app.evil.example")).toBeNull();
     expect(allowedUploadOrigin("https://credi-marketplace-afiliados.vercel.app/path")).toBeNull();
   });
 });
