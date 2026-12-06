@@ -153,7 +153,17 @@ A second comparison queried the live PostgreSQL catalogs directly in both projec
 3. **Do not copy the full Staging schema into Production.** Production-only settlement functions may be financially significant; they must be retained and reconciled deliberately.
 4. **Do not assume a migration name edit fixes a checksum.** Supabase migration history stores version/name metadata; the exact SQL and resulting catalog state must be reviewed. The Staging row at version `20261203030943` is named `20261202120000_credi_live_studio_modules`, while the repository file uses `credi_live_studio_modules`. Preserve the remote record until its SQL provenance is established.
 
-## 7. Safe reconciliation sequence
+## 7. Recovery of the four environment-exclusive RPC definitions
+
+The live function definitions were retrieved read-only from the existing projects:
+
+- Production-only `public.pay_settlement_allocation(uuid,text)` and `public.reverse_settlement_allocation(uuid,text,text)` were recovered from Production. Both are `SECURITY DEFINER`, use `search_path = public`, require an authenticated platform-owner profile, call private rate-limit/journal-validation helpers, and write settlement journals, ledger entries, wallet balances, allocation status and payout audit records. These are money-moving operations. **Do not copy or deploy them as-is.** Before they can become canonical repository migrations, they require a security review (empty/fixed search path with schema-qualified objects, exact EXECUTE grants, concurrency/idempotency review, and test coverage against an isolated Staging database). Production remains unchanged.
+- Staging-only `public.cast_live_poll_vote(uuid,uuid)` and `public.credi_live_accept_guest_invite(text)` are thin invoker wrappers delegating to private-schema implementations. They are consistent with the LIVE Studio feature surface; their underlying private function definitions, grants and RLS contracts must be captured together before deciding whether the wrappers belong in the canonical migration.
+- The 14 Staging-only LIVE/spatial tables and the two Staging-only wrapper functions are evidence of an intentional feature delta, not orphaned test debris. The repository already contains the LIVE Studio migration files at versions `20261203030943` and `20261203031117`; their remote Staging history records those versions, with the first carrying a noncanonical name string. Preserve the feature and resolve the history label after SQL provenance is established.
+
+No new migration was created from these definitions yet: doing so without reviewing private helper definitions, grants, trigger dependencies, and backup/recovery readiness would risk introducing a privileged financial RPC or an incomplete LIVE contract into the canonical migration stream.
+
+## 8. Safe reconciliation sequence
 
 1. Take and verify schema/data backups for both existing projects before DDL. Keep Production read-only during this work.
 2. Retrieve every SQL file implicated above from the branch and identify any historical SQL that exists only in applied Staging/Production histories.
@@ -163,6 +173,6 @@ A second comparison queried the live PostgreSQL catalogs directly in both projec
 6. Apply only reviewed, idempotent changes to Staging, then verify schema/catalog state and rerun the read-only migration parity gate.
 7. Only after Staging parity and backup verification, continue with E2E fixture provisioning. Production migration planning is a separate, reviewed release and must not be coupled to test seeding.
 
-## 8. What was not changed
+## 9. What was not changed
 
 This inspection was read-only. No SQL, migration, seed, Auth user, conversation, payment, wallet ledger, LIVE provider session, or Production data was written. Do not run `migration repair`, `db push`, `migration up`, or fixture provisioning until the reconciliation plan has been reviewed and backups verified.
