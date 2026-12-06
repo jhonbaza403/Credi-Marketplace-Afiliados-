@@ -88,6 +88,8 @@ assert(stagingProvisioner.includes('if (!apply)'), "Staging provisioner must def
 assert(stagingProvisioner.includes('no_funds_moved: true'), "Staging financial fixtures must be synthetic and explicitly zero-funds");
 assert(stagingProvisioner.includes('credi-staging-fixture://metadata-only/'), "Staging LIVE fixture must be clearly metadata-only");
 assert(stagingRunbook.includes("does not certify LiveKit publication"), "Staging runbook must not overstate metadata-only LIVE coverage");
+assert(stagingRunbook.includes("TWILIO_ACCOUNT_SID") && stagingRunbook.includes("TWILIO_AUTH_TOKEN"), "Staging runbook must require branch-scoped server-only TURN credentials");
+assert(stagingRunbook.includes("/api/chat/turn"), "Staging runbook must document the authenticated TURN readiness contract");
 assert(appUrl.includes('process.env.VERCEL_ENV !== "preview"'), "Staging app URL exception must be limited to Vercel Preview");
 assert(appUrl.includes("CREDI_STAGING_GIT_BRANCH") && appUrl.includes("VERCEL_GIT_COMMIT_REF"), "Staging origin must require an exact Vercel Git branch match");
 assert(appUrl.includes("deployedBranch !== configuredBranch"), "Staging origin must fail closed for other Preview branches");
