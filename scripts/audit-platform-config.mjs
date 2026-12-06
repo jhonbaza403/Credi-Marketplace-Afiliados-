@@ -64,7 +64,7 @@ assert(vercel.buildCommand === "npm run build", "Vercel build command must call 
 assert(vercel.ignoreCommand === "node scripts/vercel-ignore-build.mjs", "Vercel ignoreCommand must reference the tracked ignore script");
 assert(ignoreBuild.includes('path.startsWith("scripts/")'), "Vercel should skip CI/tooling script-only changes instead of rebuilding the application");
 
-for (const script of ["build", "audit:env", "audit:api", "audit:routes", "audit:platform", "security:audit", "test", "test:e2e", "test:e2e:ci", "test:e2e:staging"]) {
+for (const script of ["build", "audit:env", "audit:api", "audit:routes", "audit:platform", "security:audit", "test", "test:e2e", "test:e2e:ci", "test:e2e:staging", "test:e2e:production"]) {
   assert(typeof pkg.scripts?.[script] === "string", `package.json must define npm script: ${script}`);
 }
 assert(ci.includes("npm run audit:platform"), "CI must execute the GitHub/Vercel platform contract audit");
@@ -74,7 +74,7 @@ assert(ci.includes("npm run test:e2e:ci") && ci.includes("npm run build"), "CI m
 assert(ci.includes("npm run test:e2e:ci") && !ci.includes("npm run test:e2e:staging") && !ci.includes("npm run test:e2e:production"), "CI must not run environment-specific Staging or Production E2E journeys");
 assert(ci.includes("@staging|@production"), "Fast CI must exclude Staging and Production-only E2E tests");
 assert(pkg.scripts?.["test:e2e:production"]?.includes("--grep @production"), "Production E2E script must select only @production tests");
-assert(pkg.scripts?.["test:e2e:ci"]?.includes("--grep-invert @staging"), "Fast E2E script must exclude only @staging tests");
+assert(pkg.scripts?.["test:e2e:ci"]?.includes("@staging|@production"), "Fast E2E script must exclude @staging and @production tests");
 assert(pkg.scripts?.["test:e2e:staging"]?.includes("--grep @staging"), "Staging E2E script must select @staging tests");
 
 assert(deploy.includes('workflows:\n      - "Credi Marketplace CI"'), "Deployment validation must follow the canonical Credi Marketplace CI workflow");
