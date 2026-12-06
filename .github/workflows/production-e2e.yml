@@ -40,6 +40,14 @@ jobs:
           hash -r
           test "$(npm --version)" = "11.19.1"
 
+      - name: Require execution from the default production branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "::error::Production E2E may only run from refs/heads/main."
+            exit 1
+          fi
       - name: Load and validate immutable Production target
         shell: bash
         run: |
