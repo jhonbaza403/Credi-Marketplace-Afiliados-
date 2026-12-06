@@ -78,6 +78,15 @@ for (const check of checks) {
   if (!Array.isArray(check.evidenceRequired) || check.evidenceRequired.length === 0) {
     fail(`Evidencia requerida ausente en ${check.id}.`);
   }
+  if (!check.owner || !check.ownerRole) fail(`Propietario o rol responsable ausente en ${check.id}.`);
+  if (!["P0", "P1", "P2", "P3"].includes(check.priority)) fail(`Prioridad inválida en ${check.id}.`);
+  if (!Array.isArray(check.validationEnvironments) || check.validationEnvironments.length === 0) {
+    fail(`Entornos de validación ausentes en ${check.id}.`);
+  }
+  if (!Array.isArray(check.dependencyIds) || check.dependencyIds.some((id) => !checks.some((candidate) => candidate.id === id))) {
+    fail(`Dependencia inexistente en ${check.id}.`);
+  }
+  if (check.dependencyIds.includes(check.id)) fail(`El criterio ${check.id} depende de sí mismo.`);
   const evidence = check.evidence ?? [];
   if (["VERIFIED", "CERTIFIED"].includes(check.status)) {
     certifiedChecks += 1;
@@ -107,6 +116,14 @@ for (const assessment of assessments) {
   if (!contract) {
     fail(`La jornada ${id} no existe en config/credi-journey-contracts.json.`);
     continue;
+  }
+  if (!assessment.owner || !assessment.ownerRole) fail(`Propietario o rol de jornada ausente en ${id}.`);
+  for (const dimensionId of expectedDimensions) {
+    const requiredChecks = assessment.requiredChecksByDimension?.[dimensionId] ?? [];
+    const expectedChecks = checks.filter((check) => check.dimension === dimensionId).map((check) => check.id);
+    if (JSON.stringify([...requiredChecks].sort()) !== JSON.stringify([...expectedChecks].sort())) {
+      fail(`La jornada ${id} no enlaza todos los criterios de ${dimensionId}.`);
+    }
   }
   for (const dimensionId of expectedDimensions) {
     const dimensionStatus = assessment.dimensionStatus?.[dimensionId];
