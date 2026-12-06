@@ -1,12 +1,13 @@
 import { expect, test } from "@playwright/test";
 
 const expectedOrigin = "https://credi-marketplace-afiliados.vercel.app";
-const expectedProjectRef = "fusnmvmveqdzmzohhlzm";
+const expectedProjectRef = process.env.CREDI_EXPECTED_SUPABASE_PROJECT_REF;
 
 test.describe("Credi Production — read-only deployment verification", () => {
   test("targets only the canonical Production app and Supabase project @production", async ({ request }) => {
     const configuredBaseUrl = process.env.PLAYWRIGHT_BASE_URL;
     expect(configuredBaseUrl, "Production target must be set by the deployment-target manifest").toBeTruthy();
+    expect(expectedProjectRef, "Production Supabase project ref must be loaded from the deployment-target manifest").toBe("fusnmvmveqdzmzohhlzm");
 
     const configuredUrl = new URL(configuredBaseUrl!);
     expect(configuredUrl.origin).toBe(expectedOrigin);
