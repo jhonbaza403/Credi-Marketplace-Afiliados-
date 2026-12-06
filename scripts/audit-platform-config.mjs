@@ -25,7 +25,7 @@ const ci = readRequired(".github/workflows/ci.yml");
 const deploy = readRequired(".github/workflows/deploy.yml");
 const preview = readRequired(".github/workflows/preview-gate.yml");
 const security = readRequired(".github/workflows/security.yml");
-const productionE2E = readRequired(".github/workflows/production-e2e.yml");
+const stagingE2E = readRequired(".github/workflows/staging-e2e.yml");
 const admin = readRequired(".github/workflows/vercel-platform-admin.yml");
 const ignoreBuild = readRequired("scripts/vercel-ignore-build.mjs");
 
@@ -38,7 +38,7 @@ const requiredWorkflowFiles = [
   ".github/workflows/ci.yml",
   ".github/workflows/deploy.yml",
   ".github/workflows/preview-gate.yml",
-  ".github/workflows/production-e2e.yml",
+  ".github/workflows/staging-e2e.yml",
   ".github/workflows/secrets.yml",
   ".github/workflows/security.yml",
   ".github/workflows/codeql.yml",
@@ -53,22 +53,41 @@ assert(vercel.buildCommand === "npm run build", "Vercel build command must call 
 assert(vercel.ignoreCommand === "node scripts/vercel-ignore-build.mjs", "Vercel ignoreCommand must reference the tracked ignore script");
 assert(ignoreBuild.includes('path.startsWith("scripts/")'), "Vercel should skip CI/tooling script-only changes instead of rebuilding the application");
 
-for (const script of ["build", "audit:env", "audit:api", "audit:routes", "audit:platform", "security:audit", "test", "test:e2e"]) {
+for (const script of ["build", "audit:env", "audit:api", "audit:routes", "audit:platform", "security:audit", "test", "test:e2e", "test:e2e:ci", "test:e2e:staging"]) {
   assert(typeof pkg.scripts?.[script] === "string", `package.json must define npm script: ${script}`);
 }
 assert(ci.includes("npm run audit:platform"), "CI must execute the GitHub/Vercel platform contract audit");
 assert(ci.includes("npm ci --dry-run --ignore-scripts --no-audit --no-fund"), "CI must validate the committed lockfile without regenerating it");
 assert(!ci.includes("npm install --package-lock-only"), "CI must not regenerate the lockfile before validating it");
-assert(ci.includes("npm run test:e2e") && ci.includes("npm run build"), "CI must keep browser E2E and production build as hard gates");
+assert(ci.includes("npm run test:e2e:ci") && ci.includes("npm run build"), "CI must keep fast browser E2E and production build as hard gates");
+assert(ci.includes("npm run test:e2e:ci") && !ci.includes("npm run test:e2e:staging"), "CI must not run Staging-tagged infrastructure E2E journeys");
+assert(pkg.scripts?.["test:e2e:ci"]?.includes("--grep-invert @staging"), "Fast E2E script must exclude only @staging tests");
+assert(pkg.scripts?.["test:e2e:staging"]?.includes("--grep @staging"), "Staging E2E script must select @staging tests");
 
 assert(deploy.includes('workflows:\n      - "Credi Marketplace CI"'), "Deployment validation must follow the canonical Credi Marketplace CI workflow");
 assert(deploy.includes("Vercel – credi-marketplace-afiliados"), "Production deployment validation must recognize the canonical Vercel status context");
 assert(preview.includes("ascii_downcase | startswith(\"vercel\")") && preview.includes("/check-runs") && preview.includes("contains(\"vercel\")"), "Pull-request preview validation must recognize both Vercel commit statuses and Vercel Check Runs");
 assert(preview.includes("build-rate-limit") && preview.includes("deployment build limit"), "Preview gate must explain provider-side Vercel build rate limits without reporting a false pass");
-assert(productionE2E.includes("workflow_dispatch:"), "Production E2E must remain manually triggered");
-for (const secret of ["E2E_BASE_URL", "E2E_OPERATION_ID", "E2E_LIVE_ROOM_ID", "E2E_STORAGE_STATE_JSON"]) {
-  assert(productionE2E.includes(`secrets.${secret}`), `Production E2E must validate its required secret: ${secret}`);
+assert(stagingE2E.includes("workflow_dispatch:"), "Staging E2E must support manual execution");
+assert(stagingE2E.includes("cron:"), "Staging E2E must support scheduled execution");
+assert(stagingE2E.includes("environment: staging"), "Staging E2E must bind to the protected staging environment");
+for (const secret of [
+  "E2E_STAGING_BASE_URL",
+  "E2E_STAGING_STORAGE_STATE_JSON",
+  "E2E_STAGING_OPERATION_ID",
+  "E2E_STAGING_LIVE_ROOM_ID",
+  "E2E_STAGING_USER_EMAIL",
+  "E2E_STAGING_USER_PASSWORD",
+  "E2E_STAGING_PEER_EMAIL",
+  "E2E_STAGING_PEER_PASSWORD",
+  "E2E_STAGING_CONVERSATION_ID",
+]) {
+  assert(stagingE2E.includes(`secrets.${secret}`), `Staging E2E must require its dedicated secret: ${secret}`);
 }
+assert(stagingE2E.includes('target.origin === production.origin'), "Staging E2E must reject the canonical production origin");
+assert(stagingE2E.includes('target.protocol !== "https:"'), "Staging E2E must require HTTPS");
+assert(stagingE2E.includes("npm run test:e2e:staging"), "Staging E2E workflow must execute the Staging-only test tier");
+assert(!ci.includes("production-e2e.yml"), "CI must not depend on the retired production-targeted E2E workflow");
 assert(admin.includes("secrets.VERCEL_TOKEN"), "Vercel administration workflow must require a dedicated VERCEL_TOKEN secret");
 assert(admin.includes('VERCEL_SCOPE: "bazwjhon-2554s-projects"'), "Vercel administration workflow must use the configured project scope");
 assert(admin.includes('VERCEL_PROJECT: "credi-marketplace-afiliados"'), "Vercel administration workflow must use the canonical project");
