@@ -59,8 +59,3 @@ integrationDescribe("Supabase local integration — read-only", () => {
   });
 });
 
-if (!integrationEnabled) {
-  describe("Supabase local integration — read-only", () => {
-    it.skip("requires SUPABASE_TEST_URL and SUPABASE_TEST_ANON_KEY for local Supabase only", () => {});
-  });
-}
