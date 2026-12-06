@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import type { CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-import { CANONICAL_APP_URL } from "@/lib/app-url";
+import { getAppUrl } from "@/lib/app-url";
 import { getAccountAccessState, nextRequiredSecurityStep } from "@/lib/auth/account-access";
 
 const PUBLIC_PREFIXES = [
@@ -69,10 +69,12 @@ function redirectToCanonicalHost(request: NextRequest): NextResponse | null {
   if (process.env.NODE_ENV !== "production") return null;
 
   const requestHost = request.nextUrl.hostname.toLowerCase();
-  const canonicalHost = new URL(CANONICAL_APP_URL).hostname.toLowerCase();
+  const canonicalUrl = new URL(getAppUrl());
+  const canonicalHost = canonicalUrl.hostname.toLowerCase();
   if (isDevelopmentHost(requestHost) || requestHost === canonicalHost) return null;
 
-  const canonicalUrl = new URL(CANONICAL_APP_URL);
+  // getAppUrl may return an explicitly configured Preview Staging origin, but
+  // only when VERCEL_ENV and the deployed Git branch match the configured pair.
   canonicalUrl.pathname = request.nextUrl.pathname;
   canonicalUrl.search = request.nextUrl.search;
   return NextResponse.redirect(canonicalUrl, 308);
