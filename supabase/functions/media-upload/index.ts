@@ -1,148 +1,215 @@
-import { createClient } from 'jsr:@supabase/supabase-js@2'
+import { createClient } from "jsr:@supabase/supabase-js@2";
+import {
+  allowedUploadOrigin,
+  isAllowedUploadMime,
+  isValidUploadSize,
+  matchesBucketPolicy,
+  maxUploadBytes,
+  resolveUploadPolicy,
+  sanitizeUploadFileName,
+} from "./policy.ts";
 
-const supabaseUrl = Deno.env.get('SUPABASE_URL')!
-const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
-const supabase = createClient(supabaseUrl, serviceRoleKey, { auth: { autoRefreshToken: false, persistSession: false } })
+const supabaseUrl = Deno.env.get("SUPABASE_URL");
+const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+if (!supabaseUrl || !serviceRoleKey) {
+  throw new Error("MEDIA_UPLOAD_SERVER_CONFIGURATION_MISSING");
+}
 
-const PUBLIC_BUCKET = 'marketplace-media'
-const PRIVATE_BUCKET = 'credichat-private'
-const ALLOWED = [
-  'image/jpeg', 'image/png', 'image/webp', 'image/gif',
-  'video/mp4', 'video/webm', 'video/quicktime',
-  'audio/aac', 'audio/flac', 'audio/m4a', 'audio/mp4', 'audio/mpeg', 'audio/ogg', 'audio/opus', 'audio/webm', 'audio/wav', 'audio/x-m4a', 'audio/x-wav',
-  'application/pdf',
-]
-const PRIVATE_CHAT_ALLOWED = new Set(ALLOWED)
-const PRIVATE_CHAT_MAX = 524288000
-const PUBLIC_MAX = 524288000
+const supabase = createClient(supabaseUrl, serviceRoleKey, {
+  auth: { autoRefreshToken: false, persistSession: false },
+});
+
+const PRIVATE_BUCKET = "credichat-private";
+const STORAGE_LIST_PAGE_SIZE = 100;
+const MAX_STORAGE_LIST_ENTRIES = 100_000;
 
 const JSON_HEADERS: Record<string, string> = {
-  'content-type': 'application/json; charset=utf-8',
-  'cache-control': 'no-store',
-  'access-control-allow-headers': 'authorization, x-client-info, apikey, content-type',
-  'access-control-allow-methods': 'POST, OPTIONS',
-  'access-control-max-age': '86400',
-}
+  "content-type": "application/json; charset=utf-8",
+  "cache-control": "no-store",
+  "access-control-allow-headers": "authorization, x-client-info, apikey, content-type",
+  "access-control-allow-methods": "POST, OPTIONS",
+  "access-control-max-age": "86400",
+};
 
-function allowedOrigin(origin: string | null) {
-  if (!origin) return null
-  if (origin === 'https://credi-marketplace-afiliados.vercel.app' || origin === 'http://localhost:3000' || origin === 'http://127.0.0.1:3000') return origin
-  if (/^https:\/\/credi-marketplace-afiliados-[a-z0-9-]+-bazwjhon-2554s-projects\.vercel\.app$/i.test(origin)) return origin
-  return null
-}
-
-function response(body: unknown, status = 200, origin: string | null = null) {
-  const headers = new Headers(JSON_HEADERS)
-  const safeOrigin = allowedOrigin(origin)
+function response(body: unknown, status: number, origin: string | null) {
+  const headers = new Headers(JSON_HEADERS);
+  const safeOrigin = allowedUploadOrigin(origin);
   if (safeOrigin) {
-    headers.set('access-control-allow-origin', safeOrigin)
-    headers.set('vary', 'Origin')
+    headers.set("access-control-allow-origin", safeOrigin);
+    headers.set("vary", "Origin");
   }
-  return new Response(JSON.stringify(body), { status, headers })
+  return new Response(JSON.stringify(body), { status, headers });
 }
 
-async function planStorageLimit(userId: string) {
-  const { data: sub } = await supabase
-    .from('subscriptions')
-    .select('plan_id,plans(code,limits)')
-    .eq('user_id', userId)
-    .in('status', ['active', 'trialing', 'past_due'])
-    .order('created_at', { ascending: false })
+async function planStorageLimit(userId: string): Promise<number> {
+  const { data: subscription, error: subscriptionError } = await supabase
+    .from("subscriptions")
+    .select("plan_id,plans(code,limits)")
+    .eq("user_id", userId)
+    .in("status", ["active", "trialing", "past_due"])
+    .order("created_at", { ascending: false })
     .limit(1)
-    .maybeSingle()
+    .maybeSingle();
 
-  if (sub?.plans && typeof sub.plans === 'object' && !Array.isArray(sub.plans)) {
-    const limits = (sub.plans as { limits?: unknown }).limits
-    if (limits && typeof limits === 'object' && !Array.isArray(limits)) {
-      const storageMb = Number((limits as Record<string, unknown>).storage_mb)
-      if (Number.isFinite(storageMb) && storageMb > 0) return storageMb
+  if (subscriptionError) throw new Error("PLAN_STORAGE_LOOKUP_FAILED");
+
+  if (subscription?.plans && typeof subscription.plans === "object" && !Array.isArray(subscription.plans)) {
+    const limits = (subscription.plans as { limits?: unknown }).limits;
+    if (limits && typeof limits === "object" && !Array.isArray(limits)) {
+      const storageMb = Number((limits as Record<string, unknown>).storage_mb);
+      if (Number.isFinite(storageMb) && storageMb > 0) return storageMb;
     }
   }
 
-  const { data: free } = await supabase.from('plans').select('limits').eq('code', 'free').eq('is_active', true).maybeSingle()
-  if (free?.limits && typeof free.limits === 'object' && !Array.isArray(free.limits)) {
-    const storageMb = Number((free.limits as Record<string, unknown>).storage_mb)
-    if (Number.isFinite(storageMb) && storageMb > 0) return storageMb
+  const { data: freePlan, error: freePlanError } = await supabase
+    .from("plans")
+    .select("limits")
+    .eq("code", "free")
+    .eq("is_active", true)
+    .maybeSingle();
+
+  if (freePlanError) throw new Error("FREE_PLAN_STORAGE_LOOKUP_FAILED");
+  if (freePlan?.limits && typeof freePlan.limits === "object" && !Array.isArray(freePlan.limits)) {
+    const storageMb = Number((freePlan.limits as Record<string, unknown>).storage_mb);
+    if (Number.isFinite(storageMb) && storageMb > 0) return storageMb;
   }
-  return 250
+
+  return 250;
 }
 
-async function privateStorageUsedBytes(userId: string) {
-  const prefix = `${userId}/`
-  const { data, error } = await supabase
-    .from('objects')
-    .select('metadata')
-    .eq('bucket_id', PRIVATE_BUCKET)
-    .like('name', `${prefix}%`)
-  if (error) throw error
-  return (data ?? []).reduce((total, row) => {
-    const metadata = row.metadata as Record<string, unknown> | null
-    const size = Number(metadata?.size ?? 0)
-    return total + (Number.isFinite(size) ? size : 0)
-  }, 0)
+async function privateStorageUsedBytes(userId: string): Promise<number> {
+  let offset = 0;
+  let totalBytes = 0;
+
+  while (true) {
+    const { data, error } = await supabase.storage.from(PRIVATE_BUCKET).list(userId, {
+      limit: STORAGE_LIST_PAGE_SIZE,
+      offset,
+      sortBy: { column: "name", order: "asc" },
+    });
+
+    if (error) throw new Error("PRIVATE_STORAGE_USAGE_LOOKUP_FAILED");
+    const items = data ?? [];
+
+    for (const item of items) {
+      const metadata = item.metadata as Record<string, unknown> | null;
+      const size = Number(metadata?.size ?? 0);
+      if (!Number.isFinite(size) || size < 0) throw new Error("PRIVATE_STORAGE_USAGE_INVALID");
+      totalBytes += size;
+    }
+
+    if (items.length < STORAGE_LIST_PAGE_SIZE) break;
+    offset += items.length;
+    if (offset >= MAX_STORAGE_LIST_ENTRIES) throw new Error("PRIVATE_STORAGE_LIST_LIMIT_EXCEEDED");
+  }
+
+  return totalBytes;
 }
 
 Deno.serve(async (request) => {
-  const origin = request.headers.get('Origin')
-  if (request.method === 'OPTIONS') {
-    const headers = new Headers(JSON_HEADERS)
-    const safeOrigin = allowedOrigin(origin)
+  const origin = request.headers.get("Origin");
+  let stage = "request";
+  let context = "unknown";
+
+  if (request.method === "OPTIONS") {
+    const headers = new Headers(JSON_HEADERS);
+    const safeOrigin = allowedUploadOrigin(origin);
     if (safeOrigin) {
-      headers.set('access-control-allow-origin', safeOrigin)
-      headers.set('vary', 'Origin')
+      headers.set("access-control-allow-origin", safeOrigin);
+      headers.set("vary", "Origin");
     }
-    return new Response(null, { status: 204, headers })
-  }
-  if (request.method !== 'POST') return response({ error: 'METHOD_NOT_ALLOWED' }, 405, origin)
-
-  const auth = request.headers.get('Authorization')
-  if (!auth?.startsWith('Bearer ')) return response({ error: 'UNAUTHORIZED' }, 401, origin)
-
-  const token = auth.slice('Bearer '.length)
-  const { data: userData, error: userError } = await supabase.auth.getUser(token)
-  if (userError || !userData.user) return response({ error: 'UNAUTHORIZED' }, 401, origin)
-
-  let payload: { fileName?: string; contentType?: string; context?: string; fileSize?: number }
-  try { payload = await request.json() } catch { return response({ error: 'INVALID_JSON' }, 400, origin) }
-
-  const fileName = String(payload.fileName ?? '').trim()
-  const contentType = String(payload.contentType ?? '').trim().toLowerCase()
-  const context = String(payload.context ?? 'marketplace').trim().toLowerCase()
-  const fileSize = Number(payload.fileSize ?? 0)
-  if (!fileName || fileName.length > 180) return response({ error: 'INVALID_FILE_NAME' }, 400, origin)
-  if (!ALLOWED.includes(contentType)) return response({ error: 'UNSUPPORTED_MEDIA_TYPE' }, 415, origin)
-  if (!Number.isSafeInteger(fileSize) || fileSize <= 0) return response({ error: 'INVALID_FILE_SIZE' }, 400, origin)
-
-  const isPrivateChat = context === 'credibusiness-chat'
-  const bucket = isPrivateChat ? PRIVATE_BUCKET : PUBLIC_BUCKET
-  const bucketLimit = isPrivateChat ? PRIVATE_CHAT_MAX : PUBLIC_MAX
-  const allowedForContext = isPrivateChat
-    ? PRIVATE_CHAT_ALLOWED
-    : new Set(ALLOWED.filter((type) => type.startsWith('image/') || type.startsWith('video/') || type.startsWith('audio/')))
-  if (!allowedForContext.has(contentType)) return response({ error: 'UNSUPPORTED_MEDIA_TYPE' }, 415, origin)
-  if (fileSize > bucketLimit) return response({ error: 'FILE_TOO_LARGE' }, 413, origin)
-
-  if (isPrivateChat) {
-    const storageMb = await planStorageLimit(userData.user.id)
-    const limitBytes = Math.floor(storageMb * 1024 * 1024)
-    const usedBytes = await privateStorageUsedBytes(userData.user.id)
-    if (usedBytes + fileSize > limitBytes) return response({ error: 'PLAN_STORAGE_LIMIT_REACHED', storageMb, usedBytes, requestedBytes: fileSize }, 413, origin)
+    return new Response(null, { status: 204, headers });
   }
 
-  const safeName = fileName.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/-+/g, '-').slice(-120)
-  const path = `${userData.user.id}/${crypto.randomUUID()}-${safeName}`
-  const publicBucket = !isPrivateChat
+  if (request.method !== "POST") return response({ error: "METHOD_NOT_ALLOWED" }, 405, origin);
 
-  const { data: bucketData, error: bucketError } = await supabase.storage.getBucket(bucket)
-  if (bucketError && /not found|does not exist/i.test(bucketError.message)) {
-    const { error: createError } = await supabase.storage.createBucket(bucket, { public: publicBucket, fileSizeLimit: bucketLimit, allowedMimeTypes: [...allowedForContext] })
-    if (createError && !/already exists/i.test(createError.message)) return response({ error: 'BUCKET_ERROR' }, 500, origin)
-  } else if (!bucketError && bucketData) {
-    const { error: updateError } = await supabase.storage.updateBucket(bucket, { public: publicBucket, fileSizeLimit: bucketLimit, allowedMimeTypes: [...allowedForContext] })
-    if (updateError) return response({ error: 'BUCKET_CONFIG_ERROR' }, 500, origin)
+  try {
+    stage = "authenticate";
+    const authorization = request.headers.get("Authorization");
+    if (!authorization?.startsWith("Bearer ")) return response({ error: "UNAUTHORIZED" }, 401, origin);
+    const token = authorization.slice("Bearer ".length).trim();
+    if (!token) return response({ error: "UNAUTHORIZED" }, 401, origin);
+
+    const { data: authData, error: authError } = await supabase.auth.getUser(token);
+    if (authError || !authData.user) return response({ error: "UNAUTHORIZED" }, 401, origin);
+
+    stage = "parse_payload";
+    let payload: Record<string, unknown>;
+    try {
+      const body: unknown = await request.json();
+      if (!body || typeof body !== "object" || Array.isArray(body)) {
+        return response({ error: "INVALID_JSON" }, 400, origin);
+      }
+      payload = body as Record<string, unknown>;
+    } catch {
+      return response({ error: "INVALID_JSON" }, 400, origin);
+    }
+
+    context = typeof payload.context === "string" ? payload.context.trim().toLowerCase() : "marketplace";
+    const policy = resolveUploadPolicy(context);
+    if (!policy) return response({ error: "INVALID_UPLOAD_CONTEXT" }, 400, origin);
+
+    const fileName = typeof payload.fileName === "string" ? payload.fileName.trim() : "";
+    const contentType = typeof payload.contentType === "string" ? payload.contentType.trim().toLowerCase() : "";
+    if (!fileName || fileName.length > 180) return response({ error: "INVALID_FILE_NAME" }, 400, origin);
+    if (!isAllowedUploadMime(policy, contentType)) return response({ error: "UNSUPPORTED_MEDIA_TYPE" }, 415, origin);
+    if (!isValidUploadSize(payload.fileSize, policy, contentType)) {
+      return response({ error: "FILE_TOO_LARGE_OR_INVALID_SIZE", maxBytes: maxUploadBytes(policy, contentType) }, 413, origin);
+    }
+
+    if (policy.context === "credibusiness-chat") {
+      stage = "plan_storage_limit";
+      const storageMb = await planStorageLimit(authData.user.id);
+      const quotaBytes = Math.floor(storageMb * 1024 * 1024);
+      stage = "private_storage_usage";
+      const usedBytes = await privateStorageUsedBytes(authData.user.id);
+      if (usedBytes + payload.fileSize > quotaBytes) {
+        return response({
+          error: "PLAN_STORAGE_LIMIT_REACHED",
+          storageMb,
+          usedBytes,
+          requestedBytes: payload.fileSize,
+        }, 413, origin);
+      }
+    }
+
+    stage = "storage_bucket_validation";
+    const { data: bucket, error: bucketError } = await supabase.storage.getBucket(policy.bucket);
+    if (bucketError || !bucket) {
+      console.error("[media-upload] required bucket unavailable", { stage, context, bucket: policy.bucket });
+      return response({ error: "BUCKET_NOT_CONFIGURED" }, 503, origin);
+    }
+
+    if (!matchesBucketPolicy(bucket, policy)) {
+      console.error("[media-upload] bucket policy mismatch", { stage, context, bucket: policy.bucket });
+      return response({ error: "BUCKET_CONFIG_MISMATCH" }, 503, origin);
+    }
+
+    const safeName = sanitizeUploadFileName(fileName);
+    const objectPath = `${authData.user.id}/${crypto.randomUUID()}-${safeName}`;
+
+    // Bucket creation and policy changes are administrative operations. Never call
+    // createBucket/updateBucket from the user upload path.
+    stage = "storage.create_signed_upload_url";
+    const { data: signed, error: signedError } = await supabase.storage
+      .from(policy.bucket)
+      .createSignedUploadUrl(objectPath);
+
+    if (signedError || !signed) {
+      console.error("[media-upload] signed upload URL failed", { stage, context, bucket: policy.bucket });
+      return response({ error: "UPLOAD_URL_ERROR" }, 503, origin);
+    }
+
+    return response({
+      bucket: policy.bucket,
+      path: objectPath,
+      token: signed.token,
+      private: !policy.isPublic,
+      maxBytes: maxUploadBytes(policy, contentType),
+    }, 200, origin);
+  } catch (error) {
+    const code = error instanceof Error ? error.message : "MEDIA_UPLOAD_INTERNAL_ERROR";
+    console.error("[media-upload] request failed", { stage, context, code });
+    return response({ error: "MEDIA_UPLOAD_UNAVAILABLE", stage }, 503, origin);
   }
-
-  const { data, error } = await supabase.storage.from(bucket).createSignedUploadUrl(path)
-  if (error || !data) return response({ error: 'UPLOAD_URL_ERROR' }, 500, origin)
-  return response({ bucket, path, token: data.token, private: isPrivateChat }, 200, origin)
-})
+});
