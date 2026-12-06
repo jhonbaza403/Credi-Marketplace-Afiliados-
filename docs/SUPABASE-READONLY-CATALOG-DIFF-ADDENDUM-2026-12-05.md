@@ -178,18 +178,30 @@ P1 denotes a potential functional/security/financial integrity blocker. Priority
 
 ## 6. Required next sequence
 
-1. Recover original SQL for all 14 remote history records that lack a same-version file in the local branch (6 Production, 8 Staging). Search repository history/branches and retain provenance; an aggregate `db diff` cannot reconstruct chronology.
-2. Complete SQL/catalog mapping for the 12 Production-only and 33 Staging-only version IDs.
-3. Produce isolated backups and restore both projects to disposable local targets; record PostgreSQL/tool versions and restore logs.
-4. Re-run the RLS, helper ACL, trigger and financial test matrices on the restored copies.
-5. Produce a reviewed Staging-only migration plan that preserves all 14 Staging-only tables, the spatial bucket, the LIVE policies, and the vote-mode trigger unless a separately approved product decision changes them.
-6. Reconcile only after restore evidence and explicit approval. Production remains read-only and outside this remediation.
+1. **Historical SQL recovery is complete.** The 14 remote records are mapped to 8 unique SQL blobs archived under `docs/recovered-sql-history/`; all six Production/Staging version pairs were proven byte-identical by matching Git blob SHA and fetched content. The provenance manifest records source branches and hashes. The archive is outside `supabase/migrations/` and must remain evidence-only.
+2. Complete the effect mapping for the 12 Production-only and 33 Staging-only version IDs against the restored catalogs; source recovery does not prove which DDL effects are still present.
+3. Produce isolated database backups and restore both projects to separate disposable local targets; record PostgreSQL/tool versions, checksums and restore logs. The owning Supabase organization is currently on the Free plan, so do not assume automatic daily platform backups exist.
+4. Separately export and validate Storage object bodies, bucket configuration, Edge Function source, Auth/provider configuration, secrets inventory (names only in reports), Realtime membership and platform settings. Database dumps do not contain Storage object bodies or all platform configuration.
+5. Re-run the RLS, helper ACL, trigger, wallet/ledger, Checkout, KYC, Storage and LIVE write-path test matrices on the restored copies.
+6. Produce a reviewed Staging-only migration plan that preserves all 14 Staging-only tables, the spatial bucket, the LIVE policies, and the vote-mode trigger unless a separately approved product decision changes them.
+7. Reconcile only after restore evidence and explicit approval. Production remains read-only and outside this remediation.
 
 ## 7. Repository CI snapshot
 
-PR #124 remained open and unmerged at the inspected head `6a392a405bf9824ee6e873a649199b37e6762383`.
+PR #124 remained open and unmerged at the inspected head `3e997b0400b02bed078d15de540bfce77404b935`.
 
-At that head, CI, CodeQL, marketplace security, dependency security, and secret detection succeeded. Preview Gate failed at its “Wait for Vercel Preview status” step; the Vercel status context reported `build-rate-limit`. This is an external Preview availability/build-limit blocker, not evidence that the database migrations or catalog remediation ran. No claim is made that Preview E2E or production deployment passed.
+At that head, marketplace security, dependency security, CodeQL and secret detection had succeeded; CI was still in progress; Preview Gate was pending. The separate Vercel status context reported `build-rate-limit`, while the Vercel Deployments context reported success. These are separate signals: a successful Vercel deployment context does not clear the failed/pending Preview Gate. No claim is made that Preview E2E or production deployment passed.
+
+## 7. Historical SQL recovery status — complete
+
+The historical SQL sources are now recovered and archived:
+
+- 6 version pairs (12 remote history rows) have byte-identical SQL across Production/Staging, with matching Git blob SHA for each pair.
+- 2 additional Staging-only SQL sources were recovered: `20261126224746_provision_compliance_and_marketplace_storage_buckets.sql` and `20261130123250_credi_spatial_assets.sql`.
+- The 8 unique files are in `docs/recovered-sql-history/`, not `supabase/migrations/`.
+- See `docs/recovered-sql-history/README.md` for source branches, SHA-1 blob hashes, byte counts and remote version mapping.
+
+This completes source recovery, **not** chronological execution proof or schema-effect verification. The local SHA-256 backup manifest and isolated restore are still pending.
 
 ## Final invariant
 
