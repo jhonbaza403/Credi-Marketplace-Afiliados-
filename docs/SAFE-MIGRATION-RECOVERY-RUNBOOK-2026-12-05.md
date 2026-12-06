@@ -36,8 +36,11 @@ docker version
 Definir las connection strings localmente desde un gestor seguro o variables de entorno. No imprimirlas, pegarlas en chat, escribirlas en archivos versionados ni pasarlas como argumentos visibles en logs de CI.
 
 ```powershell
-$env:CREDI_STAGING_DB_URL = Read-Host "Introduce la connection string de Staging"
-$env:CREDI_PRODUCTION_DB_URL = Read-Host "Introduce la connection string de Production"
+# Cargar ambas variables desde un gestor seguro (por ejemplo, variables de entorno de sesión).
+# No escribir la contraseña en el historial del shell ni imprimir las variables.
+if (-not $env:CREDI_STAGING_DB_URL -or -not $env:CREDI_PRODUCTION_DB_URL) {
+  throw "Define las connection strings en el entorno seguro antes de continuar."
+}
 ```
 
 No usar `supabase link` en esta fase. `--db-url` identifica explícitamente el origen y reduce el riesgo de apuntar por error al proyecto equivocado.
