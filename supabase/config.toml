@@ -53,3 +53,11 @@ enabled = false
 # Health is a public liveness endpoint and does not require a user JWT.
 [functions.health]
 verify_jwt = false
+
+# KYC document upload requires an authenticated user JWT.
+[functions.kyc-upload]
+verify_jwt = true
+
+# Media upload also requires an authenticated user JWT; the handler validates the bearer token.
+[functions.media-upload]
+verify_jwt = true
