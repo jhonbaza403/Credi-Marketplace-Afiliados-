@@ -78,31 +78,8 @@ Production has six recorded versions that do not exist as exact version prefixes
 - `20261126225559` — fix_kyc_private_storage_contract
 - `20261126225706` — fix_kyc_case_variable_ambiguity
 
-Staging has eight recorded versions absent from the repository branch and one same-version naming mismatch:
+Staging has eight recorded versions absent from the repository branch:
 
-- `20260924134300` — wallet_journals_and_refund_schema
-- `20260924134854` — settlement_account_bindings_base
-- `20260924134855` — settlement_audit_base
-- `20261002010000` — marketing_ads_and_audiences_core
-- `20261002020000` — profile_verification_photos
-- `20261002030000` — marketing_metrics_and_social_integrations
-- `20261002040000` — restore_financial_trigger_functions
-- `20261003020000` — ai_sessions_core
-- `20261012080000` — guard_social_moderation_fields
-- `20261012150000` — enable_live_realtime_publication
-- `20261031183000` — credi_professional_jobs_and_profiles
-- `20261101090000` — credi_secure_chat_groups
-- `20261102100000` — social_feed_preferences
-- `20261104040000` — restore_preview_commerce_rls_acl_parity
-- `20261104040100` — harden_trigger_function_search_paths
-- `20261104040200` — restore_credi_live_commerce_schema
-- `20261104040300` — platform_owner_profile_guard
-- `20261104040400` — fix_credi_pin_generation
-- `20261104040500` — restore_missing_preview_private_helpers
-- `20261104040600` — restore_private_identity_profile_photos
-- `20261106130555` — index_uncovered_foreign_keys_reconciliation
-- `20261106130610` — restrict_private_operational_tables
-- `20261106130629` — restrict_anon_operation_timeline
 - `20261126224643` — align_client_table_privileges
 - `20261126224746` — provision_compliance_and_marketplace_storage_buckets
 - `20261126225456` — align_social_advertising_rls_contract
@@ -111,10 +88,8 @@ Staging has eight recorded versions absent from the repository branch and one sa
 - `20261126225557` — fix_kyc_private_storage_contract
 - `20261126225704` — fix_kyc_case_variable_ambiguity
 - `20261130123250` — credi_spatial_assets
-- `20261203030943` — recorded as `20261202120000_credi_live_studio_modules`
-- `20261203031117` — live_studio_advisor_hardening
 
-The eight missing versions and one naming mismatch above may be historical migrations that were renamed, retimestamped, superseded or omitted from the branch. They must be mapped to SQL content and resulting schema before any history repair.
+Staging also records version `20261203030943` under the name `20261202120000_credi_live_studio_modules`, while the repository uses the same version prefix with the name `credi_live_studio_modules`. Treat this as a naming/history mismatch that requires SQL and schema inspection, not as proof that the migration is absent.
 
 ## 4. Database advisor snapshot
 
