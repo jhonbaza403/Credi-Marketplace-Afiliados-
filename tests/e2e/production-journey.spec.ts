@@ -57,6 +57,7 @@ test.describe("Credi Staging journey — synthetic operation and LIVE metadata",
         && event.metadata?.e2e_fixture === FIXTURE_KEY,
       );
       expect(fixtureEvent, `Missing synthetic Staging trace event: ${eventType}`).toBeTruthy();
+      if (!fixtureEvent) throw new Error(`Missing synthetic Staging trace event: ${eventType}`);
       expect(fixtureEvent.status).toBe("success");
       expect(fixtureEvent.metadata.synthetic).toBe(true);
       expect(fixtureEvent.metadata.no_funds_moved).toBe(true);
@@ -66,7 +67,6 @@ test.describe("Credi Staging journey — synthetic operation and LIVE metadata",
       ["error", "failed"].includes(String(event.status ?? "")),
     );
     expect(failures, "The synthetic operation contains failed/error stages").toHaveLength(0);
-    expect(body.data?.order_id).toBeTruthy();
     expect(body.data?.order_id).toBeTruthy();
   });
 
