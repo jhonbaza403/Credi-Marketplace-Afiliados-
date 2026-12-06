@@ -76,6 +76,28 @@ async function ensureAdminTestUser(admin, publishableKey, supabaseUrl, email, pa
       app_metadata: { credi_staging_e2e: true },
     });
     user = ensureSuccess(created, "Create " + fullName);
+  } else {
+    if (user.app_metadata?.credi_staging_e2e !== true) {
+      throw new Error(
+        "Refusing to modify an existing Auth user that is not already marked as a CREDI Staging E2E identity: " + fullName,
+      );
+    }
+    const updated = await admin.auth.admin.updateUserById(user.id, {
+      password,
+      user_metadata: {
+        ...(user.user_metadata ?? {}),
+        full_name: fullName,
+        credi_staging_fixture: FIXTURE_KEY,
+      },
+      app_metadata: {
+        ...(user.app_metadata ?? {}),
+        credi_staging_e2e: true,
+      },
+    });
+    if (updated.error || !updated.data.user) {
+      throw new Error("Unable to refresh the credentials for the dedicated Staging identity " + fullName + ".");
+    }
+    user = updated.data.user;
   }
 
   ensureSuccess(
@@ -203,16 +225,9 @@ async function main() {
     }).select("id").single();
     conversation = ensureSuccess(inserted, "Create the dedicated Staging conversation");
   } else {
-    ensureSuccess(
-      await admin.from("conversations").update({
-        metadata: {
-          ...(conversation.metadata && typeof conversation.metadata === "object" ? conversation.metadata : {}),
-          e2e_fixture: FIXTURE_KEY,
-          synthetic: true,
-        },
-      }).eq("id", conversation.id),
-      "Mark the dedicated Staging conversation",
-    );
+    if (conversation.metadata?.e2e_fixture !== FIXTURE_KEY) {
+      throw new Error("Refusing to adopt an existing direct conversation not marked as this E2E fixture.");
+    }
   }
 
   ensureSuccess(
@@ -229,6 +244,14 @@ async function main() {
   const operationId = deterministicUuid("operation");
   const orderId = deterministicUuid("order");
   const liveRoomId = deterministicUuid("live-room");
+
+  const existingOrder = ensureSuccess(
+    await admin.from("orders").select("id,notes").eq("id", orderId).maybeSingle(),
+    "Check deterministic Staging order fixture ID",
+  );
+  if (existingOrder && !String(existingOrder.notes ?? "").includes("[" + FIXTURE_KEY + "]")) {
+    throw new Error("Refusing to overwrite an order that is not marked as the CREDI Staging E2E fixture.");
+  }
 
   ensureSuccess(
     await admin.from("orders").upsert(
@@ -248,7 +271,7 @@ async function main() {
         affiliate_commission: 0,
         region: "GLOBAL",
         payment_status: "pending",
-        notes: "Synthetic CREDI Staging E2E fixture. Zero value; no charge, webhook, wallet movement or settlement.",
+        notes: "[credi-staging-e2e-v1] Synthetic zero-value fixture; no charge, webhook, wallet movement or settlement.",
       },
       { onConflict: "id" },
     ),
@@ -286,10 +309,27 @@ async function main() {
       order_id: orderId,
     },
   }));
+  const existingEvents = ensureSuccess(
+    await admin.from("operation_events")
+      .select("id,metadata")
+      .in("id", events.map((event) => event.id)),
+    "Check deterministic Staging operation event IDs",
+  ) ?? [];
+  if (existingEvents.some((event) => event.metadata?.e2e_fixture !== FIXTURE_KEY)) {
+    throw new Error("Refusing to overwrite operation events not marked as CREDI Staging E2E fixtures.");
+  }
   ensureSuccess(
     await admin.from("operation_events").upsert(events, { onConflict: "id" }),
     "Upsert synthetic Staging operation trace events",
   );
+
+  const existingRoom = ensureSuccess(
+    await admin.from("chat_live_rooms").select("id,metadata").eq("id", liveRoomId).maybeSingle(),
+    "Check deterministic Staging LIVE room ID",
+  );
+  if (existingRoom && existingRoom.metadata?.e2e_fixture !== FIXTURE_KEY) {
+    throw new Error("Refusing to overwrite a LIVE room that is not marked as this E2E fixture.");
+  }
 
   ensureSuccess(
     await admin.from("chat_live_rooms").upsert(
