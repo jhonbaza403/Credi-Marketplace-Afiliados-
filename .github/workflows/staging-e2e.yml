@@ -135,7 +135,7 @@ jobs:
           if (target.protocol !== "https:") throw new Error("Staging E2E must use HTTPS.");
           if (productionOrigins.has(target.origin)) throw new Error("Refusing to run stateful E2E tests against production.");
           if (target.username || target.password || target.search || target.hash) {
-            throw new Error("E2E_STAGING_BASE_URL must not contain credentials, query, or fragment.");
+            throw new Error("PLAYWRIGHT_BASE_URL must not contain credentials, query, or fragment.");
           }
           if (!/^[a-z0-9]{20}$/.test(projectRef)) throw new Error("Invalid Staging Supabase project ref.");
           if (projectRef === "fusnmvmveqdzmzohhlzm") throw new Error("Refusing the known production Supabase project ref.");
