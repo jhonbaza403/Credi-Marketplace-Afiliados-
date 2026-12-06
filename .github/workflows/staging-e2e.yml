@@ -55,7 +55,7 @@ jobs:
             "E2E_STAGING_SUPABASE_URL=" + supabase.origin,
             "E2E_STAGING_SUPABASE_PROJECT_REF=" + target.supabaseProjectRef,
             "E2E_STAGING_SUPABASE_PUBLISHABLE_KEY=" + target.supabasePublishableKey,
-          ].join("\\n") + "\\n";
+          ].join("\n") + "\n";
           fs.appendFileSync(process.env.GITHUB_ENV, env, { encoding: "utf8", mode: 0o600 });
           console.log("Validated Staging Preview origin: " + app.host);
           console.log("Validated isolated Supabase project: " + target.supabaseProjectRef);
