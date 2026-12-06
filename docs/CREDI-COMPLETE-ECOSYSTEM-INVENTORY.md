@@ -67,7 +67,7 @@ Este informe se genera desde el árbol físico completo del repositorio; no se l
 - **Developer SDK:** SDKs/entrypoints para JavaScript, Python y TypeScript.
 - **Funciones Edge:** health y media-upload, además de políticas compartidas de carga.
 - **Presentación y recursos:** estilos de lectura/superficies premium, assets SVG/PNG, manifest PWA, robots/sitemap y archivos .well-known.
-- **Ingeniería y seguridad:** workflows CI, deployment, Preview, E2E de producción, CodeQL, dependency review, secret detection y security audit; scripts de inventario, rutas, API, menú, entorno, migraciones, seguridad, trazabilidad, gobierno y grafo.
+- **Ingeniería y seguridad:** workflows CI, deployment, Preview, E2E de producción, CodeQL, dependency review, secret detection y security audit; scripts de inventario, preparación de ecosistema, rutas, API, menú, entorno, migraciones, seguridad, trazabilidad, gobierno y grafo.
 
 ## 4. Dominios del producto detectados por huella de archivos
 
