@@ -84,7 +84,7 @@ El número de archivos no equivale al número de casos ni demuestra cobertura de
 - Workflows GitHub Actions: **9**.
 - Scripts bajo scripts/: **15**.
 - Auditorías existentes: estructura, inventarios, preparación de ecosistema, rutas/API, menú, entorno, configuración de plataforma, seguridad y migraciones Supabase.
-- Documentación bajo docs/: **51** archivos; incluye CREDI MASTER PREPARATION CHECKLIST.
+- Documentación bajo docs/: **51** archivos.
 
 Los documentos de arquitectura, auditorías, hardening, CREDI 100M, LIVE, Social, migraciones y compliance son referencias complementarias. Las afirmaciones de estado deben contrastarse con el código y los checks actuales; los snapshots históricos no deben confundirse con el estado del día.
 
