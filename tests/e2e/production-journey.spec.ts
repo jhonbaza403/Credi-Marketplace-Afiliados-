@@ -15,7 +15,7 @@ test.describe("Credi production journey — real operation verification", () => 
     storageState: storageState!,
   });
 
-  test("measures the financial operation from Stripe webhook to wallet and notification", async ({ request }) => {
+  test("measures the financial operation from Stripe webhook to wallet and notification @staging", async ({ request }) => {
     const response = await request.get(`/api/operations/${operationId}`);
     expect(response.status()).toBe(200);
 
@@ -56,7 +56,7 @@ test.describe("Credi production journey — real operation verification", () => 
     expect(body.data?.order_id).toBeTruthy();
   });
 
-  test("measures LIVE transport, replay/media metadata and real-time chat", async ({ request }) => {
+  test("measures LIVE transport, replay/media metadata and real-time chat @staging", async ({ request }) => {
     const liveResponse = await request.get("/api/live");
     expect(liveResponse.status()).toBe(200);
 
