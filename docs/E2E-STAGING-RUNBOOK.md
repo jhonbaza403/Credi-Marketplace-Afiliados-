@@ -20,7 +20,9 @@ The workflow generates fresh random passwords for the two reserved accounts duri
 The public Staging app and Supabase values are versioned in the deployment-target manifest. The same values have been created as branch-specific Preview variables in Vercel:
 `CREDI_STAGING_APP_URL`, `CREDI_STAGING_GIT_BRANCH`, `NEXT_PUBLIC_SUPABASE_URL`, and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. The publishable key is public by design and remains subject to RLS; it is not a service-role credential. A new Vercel Preview deployment is required for runtime code to receive changed environment variables.
 
-The remaining external prerequisite for the real audio/video E2E is `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` as server-only Vercel Preview variables scoped to this branch. Their values have not been supplied/configured by this workflow. Do not copy Production credentials or expose them through `NEXT_PUBLIC_*`.
+The Staging app also needs a server-only administrative key because `src/lib/supabase/admin.ts` resolves `SUPABASE_SECRET_KEY` first and falls back to `SUPABASE_SERVICE_ROLE_KEY`. Configure a key for the Staging project only as an encrypted Vercel Preview variable, scoped to this branch. The same Staging key (or another approved Staging-only administrative key) is required as GitHub Environment secret `E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY` for Auth/fixture provisioning. Never use the Production Supabase key in either location.
+
+The remaining external prerequisite for the real audio/video E2E is `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` as server-only Vercel Preview variables scoped to this branch. Their values have not been supplied/configured. Do not copy Production credentials or expose them through `NEXT_PUBLIC_*`.
 
 The fixture provisioner uses the reserved identities `credi-e2e-user@credi-marketplace.test` and `credi-e2e-peer@credi-marketplace.test`. These identities are created only in the explicitly selected Staging Auth project. The provisioner rejects the known production Supabase ref `fusnmvmveqdzmzohhlzm`, checks that the Supabase URL matches the supplied project ref and refuses any `.test`-domain mismatch.
 
