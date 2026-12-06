@@ -11,13 +11,13 @@ test("verifies the Staging host and authenticated Supabase project before data j
   expect(baseURL, "PLAYWRIGHT_BASE_URL is required").toBeTruthy();
 
   const expectedOrigin = new URL(baseURL!).origin;
-  await page.goto("/login?next=%2F", { waitUntil: "domcontentloaded" });
+  await page.goto("/login?next=/chat", { waitUntil: "domcontentloaded" });
   expect(new URL(page.url()).origin, "Preview redirected away from its configured Staging origin").toBe(expectedOrigin);
 
   await page.getByLabel("Correo electrónico").fill(email!);
   await page.getByLabel("Contraseña").fill(password!);
   await page.getByRole("button", { name: "Ingresar al portal" }).click();
-  await page.waitForURL((url) => url.pathname === "/", { timeout: 20_000 });
+  await page.waitForURL(/\\/chat(?:\\?|$)/, { timeout: 20_000 });
 
   expect(new URL(page.url()).origin, "Authenticated session left the configured Staging origin").toBe(expectedOrigin);
 
