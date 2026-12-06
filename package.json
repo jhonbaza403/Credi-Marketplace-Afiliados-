@@ -28,9 +28,10 @@
     "audit:platform": "node scripts/audit-platform-config.mjs",
     "audit:api": "node scripts/audit-api-security.mjs",
     "audit:menu": "node scripts/audit-menu-routes.mjs",
-    "test:e2e:ci": "playwright test --grep-invert @staging",
+    "test:e2e:ci": "playwright test --grep-invert '@staging|@production'",
     "test:e2e:staging": "playwright test --grep @staging --grep-invert @preflight",
-    "test:e2e:staging:preflight": "playwright test tests/e2e/staging-environment-preflight.spec.ts"
+    "test:e2e:staging:preflight": "playwright test tests/e2e/staging-environment-preflight.spec.ts",
+    "test:e2e:production": "playwright test --grep @production"
   },
   "dependencies": {
     "@google/genai": "2.24.0",
