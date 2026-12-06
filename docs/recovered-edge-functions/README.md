@@ -37,16 +37,18 @@ The SHA-256 values above are the Supabase deployment bundle hashes returned by t
 
 - Production v10 avoids changing an existing bucket during upload and uses paginated Storage listing for private-chat usage accounting.
 - Staging v5 adds a spatial-model context and permits GLB model uploads to product-spatial, but its existing-bucket code updates the bucket using a context-specific MIME list. This can narrow the configured bucket MIME allowlist during a user upload.
-- The active repository function source does not match either deployed version, lacks the spatial-model context and also calls updateBucket in the upload flow.
-- A canonical implementation must preserve administrative bucket settings, validate the requested context and MIME type, enforce file-size/storage quota, paginate safely, restrict CORS origins, produce signed upload URLs and log failures without exposing tokens or personal data.
+- The active repository branch now contains a candidate canonical media-upload source and `policy.ts`: three whitelisted contexts (marketplace, private Chat, spatial GLB), paginated Storage API listing for private quota, exact pre-provisioned bucket validation, no per-upload bucket mutation, strict CORS allowlist and signed upload URL generation.
+- Unit coverage has been added in `tests/unit/media-upload-policy.test.ts`, but has not yet been executed in CI or locally.
+- The active source is not deployed in either Supabase project. Production v10 and Staging v5 remain unchanged.
+- Remaining gap: the preflight `fileSize` is supplied by the client. A secure completion/verification step must reconcile the actual uploaded object size against plan quota before declaring quota enforcement complete.
 
-Do not deploy the Production or Staging capture unchanged as the final canonical source. Use them as reviewed inputs to a new source-controlled implementation and automated tests.
+The deployed Production and Staging captures remain evidence-only; the current active source is a candidate requiring CI, isolated integration tests, and an authorized Staging rollout after backup/restore gates.
 
 ### kyc-upload
 
 - Production v3 and Staging v2 report the same deployment SHA-256.
 - The exact recovered Production v3 source is now also copied to the active `supabase/functions/kyc-upload/` tree. It remains source-only and has not been deployed.
-- Recover it into active source control only after reviewing authentication, allowed document types/MIME types, size limits, private-bucket assertions, signed upload URL behavior, ownership and tests.
+- Review authentication, allowed document types/MIME types, size limits, private-bucket assertions, signed upload URL behavior, ownership and tests before deploying.
 
 ### health
 
@@ -57,6 +59,6 @@ Do not deploy the Production or Staging capture unchanged as the final canonical
 ## Required next steps
 
 1. Diff the captured sources against the current repository and retain this evidence archive.
-2. Build canonical media-upload and kyc-upload sources in active source control with unit/integration tests.
+2. Complete and test the canonical media-upload source and the recovered kyc-upload source in the active repository.
 3. Validate signed upload flow, Storage bucket invariance, CORS allowlist, ownership, MIME, size, quota, error paths and object policy under synthetic test identities.
 4. Only after backup/restore gates and explicit authorization, deploy to Staging first and re-run E2E. Production remains separately gated and read-only until its own release authorization.
