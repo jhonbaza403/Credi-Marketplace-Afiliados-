@@ -23,10 +23,6 @@ jobs:
       CI: "true"
       NODE_ENV: test
       NEXT_TELEMETRY_DISABLED: "1"
-      PLAYWRIGHT_BASE_URL: ${{ secrets.E2E_STAGING_BASE_URL }}
-      E2E_STAGING_SUPABASE_URL: ${{ secrets.E2E_STAGING_SUPABASE_URL }}
-      E2E_STAGING_SUPABASE_PROJECT_REF: ${{ secrets.E2E_STAGING_SUPABASE_PROJECT_REF }}
-      E2E_STAGING_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.E2E_STAGING_SUPABASE_PUBLISHABLE_KEY }}
       E2E_USER_EMAIL: credi-e2e-user@credi-marketplace.test
       E2E_USER_PASSWORD: ${{ secrets.E2E_STAGING_USER_PASSWORD }}
       E2E_PEER_EMAIL: credi-e2e-peer@credi-marketplace.test
@@ -36,6 +32,35 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+
+      - name: Load immutable Staging target
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require("node:fs");
+          const config = JSON.parse(fs.readFileSync("config/credi-deployment-targets.json", "utf8"));
+          const target = config.staging;
+          const app = new URL(target.appUrl);
+          const supabase = new URL(target.supabaseUrl);
+
+          if (target.gitBranch !== "feat/credi-livekit-multitransport-mainline-20261205") throw new Error("Staging branch mismatch.");
+          if (app.protocol !== "https:" || app.origin !== "https://credi-marketplace-afilia-git-6ec9d9-credi-marketplace-afiliados.vercel.app") throw new Error("Staging Preview origin mismatch.");
+          if (target.supabaseProjectRef !== "yjxybhpubxhblfyfzlmk") throw new Error("Staging Supabase ref mismatch.");
+          if (supabase.origin !== "https://yjxybhpubxhblfyfzlmk.supabase.co") throw new Error("Staging Supabase URL mismatch.");
+          if (!String(target.supabasePublishableKey ?? "").startsWith("sb_publishable_")) throw new Error("Staging publishable key is missing or invalid.");
+
+          const env = [
+            "PLAYWRIGHT_BASE_URL=" + app.origin,
+            "E2E_STAGING_SUPABASE_URL=" + supabase.origin,
+            "E2E_STAGING_SUPABASE_PROJECT_REF=" + target.supabaseProjectRef,
+            "E2E_STAGING_SUPABASE_PUBLISHABLE_KEY=" + target.supabasePublishableKey,
+          ].join("\\n") + "\\n";
+          fs.appendFileSync(process.env.GITHUB_ENV, env, { encoding: "utf8", mode: 0o600 });
+          console.log("Validated Staging Preview origin: " + app.host);
+          console.log("Validated isolated Supabase project: " + target.supabaseProjectRef);
+          console.log("Publishable key loaded from the public deployment manifest; no service-role value was read.");
+          NODE
 
       - name: Setup Node.js 24
         uses: actions/setup-node@v6
