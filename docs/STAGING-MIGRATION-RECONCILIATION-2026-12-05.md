@@ -128,7 +128,32 @@ All listed public tables in both projects had RLS enabled. This table-name inven
 
 The warnings require inspection of function bodies, caller contracts, grants, RLS policy predicates and migrations. Do not blanket-revoke RPCs or drop indexes: some SECURITY DEFINER functions may be intentional, and some indexes may be needed for production workloads not yet exercised.
 
-## 6. Safe reconciliation sequence
+## 6. Live catalog comparison (read-only)
+
+A second comparison queried the live PostgreSQL catalogs directly in both projects. It compared public table column definitions, constraints, indexes, RLS policy expressions, triggers, and function-definition hashes.
+
+- The table/column/constraint comparison found **no column-definition or constraint-definition differences** among the 165 Production public tables that also exist in Staging.
+- Staging has the 14 additional LIVE/spatial tables listed above. Production has no public table absent from Staging.
+- Across shared public tables, **29 table objects differ in at least one of indexes, policies or triggers**:
+  - 8 tables have index-definition differences.
+  - 18 tables have RLS policy differences.
+  - 10 tables have trigger differences.
+  - These groups overlap; they are not additive.
+- Both projects expose 100 public functions by signature, but **48 function signatures differ by presence or definition hash**:
+  - Production-only: `pay_settlement_allocation(uuid,text)`, `reverse_settlement_allocation(uuid,text,text)`.
+  - Staging-only: `cast_live_poll_vote(uuid,uuid)`, `credi_live_accept_guest_invite(text)`.
+  - The remaining 44 differences are same-signature function bodies that are not byte-identical.
+- Every inspected public table has RLS enabled. The catalog also reports `FORCE ROW LEVEL SECURITY = false` for these tables. This is normal for many Supabase designs but means table owners and privileged roles can bypass RLS; it is not proof of correct policy behavior.
+- These catalog comparisons are stronger than table-name matching, but they do not yet compare every schema outside public, role grants/default privileges, publication membership, Storage bucket configuration/object policies, Auth settings, secrets, or application-level behavior.
+
+### Implications
+
+1. **Do not mark all missing migrations as applied.** The function drift includes settlement functions in Production that are absent from Staging, and LIVE guest/poll functions in Staging that are absent from Production. Blind `migration repair` would conceal real functional differences.
+2. **Do not delete the 14 Staging-only tables.** Their presence is paired with Staging-only LIVE functions; first capture the owning SQL, grants, policies, dependencies and application callers, then formalize the intended feature set.
+3. **Do not copy the full Staging schema into Production.** Production-only settlement functions may be financially significant; they must be retained and reconciled deliberately.
+4. **Do not assume a migration name edit fixes a checksum.** Supabase migration history stores version/name metadata; the exact SQL and resulting catalog state must be reviewed. The Staging row at version `20261203030943` is named `20261202120000_credi_live_studio_modules`, while the repository file uses `credi_live_studio_modules`. Preserve the remote record until its SQL provenance is established.
+
+## 7. Safe reconciliation sequence
 
 1. Take and verify schema/data backups for both existing projects before DDL. Keep Production read-only during this work.
 2. Retrieve every SQL file implicated above from the branch and identify any historical SQL that exists only in applied Staging/Production histories.
@@ -138,6 +163,6 @@ The warnings require inspection of function bodies, caller contracts, grants, RL
 6. Apply only reviewed, idempotent changes to Staging, then verify schema/catalog state and rerun the read-only migration parity gate.
 7. Only after Staging parity and backup verification, continue with E2E fixture provisioning. Production migration planning is a separate, reviewed release and must not be coupled to test seeding.
 
-## 7. What was not changed
+## 8. What was not changed
 
 This inspection was read-only. No SQL, migration, seed, Auth user, conversation, payment, wallet ledger, LIVE provider session, or Production data was written. Do not run `migration repair`, `db push`, `migration up`, or fixture provisioning until the reconciliation plan has been reviewed and backups verified.
