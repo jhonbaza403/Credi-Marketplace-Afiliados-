@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   staging-e2e:
-    name: Supabase + Chat/Media + Financial/LIVE journeys
+    name: Supabase + Chat/Media + Synthetic Finance + LIVE Metadata
     runs-on: ubuntu-latest
     environment: staging
     timeout-minutes: 45
@@ -24,15 +24,13 @@ jobs:
       NODE_ENV: test
       NEXT_TELEMETRY_DISABLED: "1"
       PLAYWRIGHT_BASE_URL: ${{ secrets.E2E_STAGING_BASE_URL }}
-      E2E_STORAGE_STATE_PATH: /tmp/credi-staging-storage-state.json
-      E2E_STORAGE_STATE_JSON: ${{ secrets.E2E_STAGING_STORAGE_STATE_JSON }}
-      E2E_OPERATION_ID: ${{ secrets.E2E_STAGING_OPERATION_ID }}
-      E2E_LIVE_ROOM_ID: ${{ secrets.E2E_STAGING_LIVE_ROOM_ID }}
-      E2E_USER_EMAIL: ${{ secrets.E2E_STAGING_USER_EMAIL }}
+      E2E_STAGING_SUPABASE_URL: ${{ secrets.E2E_STAGING_SUPABASE_URL }}
+      E2E_STAGING_SUPABASE_PROJECT_REF: ${{ secrets.E2E_STAGING_SUPABASE_PROJECT_REF }}
+      E2E_STAGING_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.E2E_STAGING_SUPABASE_PUBLISHABLE_KEY }}
+      E2E_USER_EMAIL: credi-e2e-user@credi-marketplace.test
       E2E_USER_PASSWORD: ${{ secrets.E2E_STAGING_USER_PASSWORD }}
-      E2E_PEER_EMAIL: ${{ secrets.E2E_STAGING_PEER_EMAIL }}
+      E2E_PEER_EMAIL: credi-e2e-peer@credi-marketplace.test
       E2E_PEER_PASSWORD: ${{ secrets.E2E_STAGING_PEER_PASSWORD }}
-      E2E_CONVERSATION_ID: ${{ secrets.E2E_STAGING_CONVERSATION_ID }}
       CREDI_PRODUCTION_URL: ${{ vars.CREDI_PRODUCTION_URL }}
 
     steps:
@@ -53,66 +51,65 @@ jobs:
           hash -r
           test "$(npm --version)" = "11.19.1"
 
-      - name: Validate isolated Staging target and fixtures
+      - name: Validate isolated Staging target and credentials
         shell: bash
+        env:
+          E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           set -euo pipefail
 
           required=(
             PLAYWRIGHT_BASE_URL
-            E2E_STORAGE_STATE_JSON
-            E2E_OPERATION_ID
-            E2E_LIVE_ROOM_ID
-            E2E_USER_EMAIL
+            E2E_STAGING_SUPABASE_URL
+            E2E_STAGING_SUPABASE_PROJECT_REF
+            E2E_STAGING_SUPABASE_PUBLISHABLE_KEY
+            E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY
             E2E_USER_PASSWORD
-            E2E_PEER_EMAIL
             E2E_PEER_PASSWORD
-            E2E_CONVERSATION_ID
           )
 
           for key in "${required[@]}"; do
             if [[ -z "${!key:-}" ]]; then
-              echo "::error::Missing required Staging secret/variable: ${key}"
+              echo "::error::Missing required Staging secret: ${key}"
               exit 1
             fi
           done
 
+          if [[ "${#E2E_USER_PASSWORD}" -lt 20 || "${#E2E_PEER_PASSWORD}" -lt 20 ]]; then
+            echo "::error::Staging E2E passwords must contain at least 20 characters."
+            exit 1
+          fi
+
           node <<'NODE'
-          const fs = require("node:fs");
           const target = new URL(process.env.PLAYWRIGHT_BASE_URL);
           const production = new URL(
             process.env.CREDI_PRODUCTION_URL || "https://credi-marketplace-afiliados.vercel.app"
           );
+          const projectRef = process.env.E2E_STAGING_SUPABASE_PROJECT_REF;
+          const supabase = new URL(process.env.E2E_STAGING_SUPABASE_URL);
 
-          if (target.protocol !== "https:") {
-            throw new Error("Staging E2E must use HTTPS.");
-          }
-          if (target.origin === production.origin) {
-            throw new Error("Refusing to run stateful E2E tests against the configured production origin.");
-          }
+          if (target.protocol !== "https:") throw new Error("Staging E2E must use HTTPS.");
+          if (target.origin === production.origin) throw new Error("Refusing to run stateful E2E tests against production.");
           if (target.username || target.password || target.search || target.hash) {
-            throw new Error("E2E_STAGING_BASE_URL must be a clean origin or path without credentials, query, or fragment.");
+            throw new Error("E2E_STAGING_BASE_URL must not contain credentials, query, or fragment.");
           }
-
-          const state = JSON.parse(process.env.E2E_STORAGE_STATE_JSON);
-          if (!state || !Array.isArray(state.cookies) || !Array.isArray(state.origins)) {
-            throw new Error("E2E_STAGING_STORAGE_STATE_JSON is not a valid Playwright storage state.");
+          if (!/^[a-z0-9]{20}$/.test(projectRef)) throw new Error("Invalid Staging Supabase project ref.");
+          if (projectRef === "fusnmvmveqdzmzohhlzm") throw new Error("Refusing the known production Supabase project ref.");
+          if (supabase.protocol !== "https:" || supabase.hostname !== projectRef + ".supabase.co") {
+            throw new Error("Staging Supabase URL does not match the explicitly selected Staging project ref.");
           }
-
-          for (const key of ["E2E_OPERATION_ID", "E2E_LIVE_ROOM_ID", "E2E_CONVERSATION_ID"]) {
-            if (!process.env[key].trim()) throw new Error(`Missing fixture identifier: ${key}`);
-          }
-
-          fs.writeFileSync(
-            process.env.E2E_STORAGE_STATE_PATH,
-            process.env.E2E_STORAGE_STATE_JSON,
-            { mode: 0o600 }
-          );
-          console.log(`Validated isolated Staging host: ${target.host}`);
+          console.log("Validated isolated Staging web origin: " + target.host);
+          console.log("Validated isolated Staging Supabase project: " + projectRef);
           NODE
 
       - name: Install dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Provision isolated Staging fixtures
+        shell: bash
+        env:
+          E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/provision-staging-e2e.mjs --apply
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
