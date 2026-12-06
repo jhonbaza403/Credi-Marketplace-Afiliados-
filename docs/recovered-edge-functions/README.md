@@ -18,6 +18,10 @@ No function was deployed, replaced, disabled or configured during capture.
 
 The identical kyc-upload deployment SHA across the two environments is consistent with matching deployed code. The function version numbers differ, so preserve both records in the deployment ledger.
 
+## Active source-control recovery
+
+The Production v3 `kyc-upload/index.ts` and `deno.json` have been copied to `supabase/functions/kyc-upload/` without editing their contents. `supabase/config.toml` now explicitly sets `verify_jwt = true` for `kyc-upload` and `media-upload`. This is a Git source change only. It does not update either deployed function. The archived copy under this directory remains the provenance reference.
+
 ## Archive contents
 
 - media-upload/production-v10/index.ts and deno.json
@@ -41,7 +45,7 @@ Do not deploy the Production or Staging capture unchanged as the final canonical
 ### kyc-upload
 
 - Production v3 and Staging v2 report the same deployment SHA-256.
-- The current repository does not contain this function source in supabase/functions.
+- The exact recovered Production v3 source is now also copied to the active `supabase/functions/kyc-upload/` tree. It remains source-only and has not been deployed.
 - Recover it into active source control only after reviewing authentication, allowed document types/MIME types, size limits, private-bucket assertions, signed upload URL behavior, ownership and tests.
 
 ### health
