@@ -28,8 +28,7 @@ test.describe("Credi LIVE — LiveKit webhook HTTP boundary", () => {
     const response = await request.get("/api/live/livekit-webhook");
     expect(response.status()).toBe(405);
   });
-  test("keeps Studio host controls behind authenticated same-origin access", async ({ request, baseURL }) => {
-    const origin = baseURL ?? "http://127.0.0.1:3000";
+  test("keeps Studio host controls behind authentication when Origin is omitted", async ({ request }) => {
     const roomId = "11111111-1111-4111-8111-111111111111";
     const actions = [
       { action: "guest.invite", roomId, email: "guest@example.test" },
@@ -42,16 +41,16 @@ test.describe("Credi LIVE — LiveKit webhook HTTP boundary", () => {
     for (const payload of actions) {
       const response = await request.post("/api/live/studio", {
         data: payload,
-        headers: { origin, "content-type": "application/json" },
+        headers: { "content-type": "application/json" },
       });
       expect(response.status(), payload.action).toBe(401);
     }
   });
 
-  test("does not issue host, guest or viewer transport tokens without a session", async ({ request, baseURL }) => {
+  test("does not issue host, guest or viewer transport tokens without a session", async ({ request }) => {
     const response = await request.post("/api/live/transport", {
       data: { roomId: "11111111-1111-4111-8111-111111111111", mode: "viewer" },
-      headers: { origin: baseURL ?? "http://127.0.0.1:3000", "content-type": "application/json" },
+      headers: { "content-type": "application/json" },
     });
     expect(response.status()).toBe(401);
     await expect(response.json()).resolves.toMatchObject({ success: false, code: "UNAUTHENTICATED" });
