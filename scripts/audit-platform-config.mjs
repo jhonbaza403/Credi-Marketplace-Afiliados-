@@ -137,6 +137,9 @@ assert(stagingProvisioner.includes('no_funds_moved: true'), "Staging financial f
 assert(stagingProvisioner.includes('credi-staging-fixture://metadata-only/'), "Staging LIVE fixture must be clearly metadata-only");
 assert(stagingRunbook.includes("does not certify LiveKit publication"), "Staging runbook must not overstate metadata-only LIVE coverage");
 assert(stagingRunbook.includes("TWILIO_ACCOUNT_SID") && stagingRunbook.includes("TWILIO_AUTH_TOKEN"), "Staging runbook must require branch-scoped server-only TURN credentials");
+assert(stagingRunbook.includes("SUPABASE_SECRET_KEY") && stagingRunbook.includes("SUPABASE_SERVICE_ROLE_KEY"), "Staging runbook must document the server-only admin key required by createAdminClient");
+assert(stagingRunbook.includes("E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY") && stagingRunbook.includes("E2E_STAGING_DATABASE_URL"), "Staging runbook must identify the two remaining GitHub Environment secrets");
+assert(stagingRunbook.includes("fresh random passwords for the two reserved accounts"), "Staging runbook must document ephemeral per-run test account credentials");
 assert(stagingRunbook.includes("/api/chat/turn"), "Staging runbook must document the authenticated TURN readiness contract");
 assert(appUrl.includes('process.env.VERCEL_ENV !== "preview"'), "Staging app URL exception must be limited to Vercel Preview");
 assert(appUrl.includes("CREDI_STAGING_GIT_BRANCH") && appUrl.includes("VERCEL_GIT_COMMIT_REF"), "Staging origin must require an exact Vercel Git branch match");
