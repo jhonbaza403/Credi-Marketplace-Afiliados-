@@ -1,35 +1,14 @@
-import { createHash } from "node:crypto";
 import { appendFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
+import { deterministicUuid } from "./lib/deterministic-uuid.mjs";
 
 const FIXTURE_KEY = "credi-staging-e2e-v1";
 const PRODUCTION_SUPABASE_REF = "fusnmvmveqdzmzohhlzm";
-const UUID_NAMESPACE = Buffer.from("6ba7b8119dad11d180b400c04fd430c8", "hex");
 
 function required(name) {
   const value = process.env[name]?.trim();
   if (!value) throw new Error("Missing required Staging environment variable: " + name);
   return value;
-}
-
-function deterministicUuid(name) {
-  // UUIDv8 custom name-based identifier: SHA-256 is used instead of the SHA-1
-  // required by UUIDv5. The namespace and fixture key provide domain separation.
-  const digest = createHash("sha256")
-    .update(UUID_NAMESPACE)
-    .update(FIXTURE_KEY + ":" + name)
-    .digest();
-  const bytes = Buffer.from(digest.subarray(0, 16));
-  bytes[6] = (bytes[6] & 0x0f) | 0x80;
-  bytes[8] = (bytes[8] & 0x3f) | 0x80;
-  const hex = bytes.toString("hex");
-  return [
-    hex.slice(0, 8),
-    hex.slice(8, 12),
-    hex.slice(12, 16),
-    hex.slice(16, 20),
-    hex.slice(20, 32),
-  ].join("-");
 }
 
 function assertTestIdentity(email, label) {
