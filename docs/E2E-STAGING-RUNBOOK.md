@@ -30,7 +30,8 @@ Because the application enforces one canonical host, a Preview deployment needs 
 2. Add `CREDI_STAGING_APP_URL` in the **Preview** environment, scoped only to the exact Git branch `feat/credi-livekit-multitransport-mainline-20261205`. Use the HTTPS origin assigned to the isolated Staging Preview deployment.
 3. Add `CREDI_STAGING_GIT_BRANCH` in that same branch-specific Preview scope, with the exact branch value `feat/credi-livekit-multitransport-mainline-20261205`.
 4. Configure that branch's Preview Supabase public URL/key to the same isolated Supabase project whose ref is supplied to the GitHub Staging Environment. Do not copy Production database credentials or payment secrets into this Preview scope.
-5. Set GitHub Environment secret `E2E_STAGING_BASE_URL` to the exact same HTTPS origin as `CREDI_STAGING_APP_URL`.
+5. Configure `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` as server-only **Preview** environment variables scoped to this same exact branch. The WebRTC call manager obtains ICE/TURN credentials from `/api/chat/turn`; without valid Twilio credentials the two-account audio/video test cannot establish calls. Do not prefix these credentials with `NEXT_PUBLIC_`, do not put them in the GitHub Actions environment, and do not reuse Production credentials.
+6. Set GitHub Environment secret `E2E_STAGING_BASE_URL` to the exact same HTTPS origin as `CREDI_STAGING_APP_URL`.
 
 The application resolves the alternate origin only when `VERCEL_ENV=preview` and `VERCEL_GIT_COMMIT_REF` exactly equals `CREDI_STAGING_GIT_BRANCH`. Other Preview branches and Production continue to use the canonical public domain. Create a new Preview deployment after changing Vercel environment variables; existing deployments do not inherit later environment-variable changes.
 
@@ -68,7 +69,7 @@ The financial test does **not** create or verify a real Stripe charge, Stripe we
 
 The LIVE test verifies the metadata/API response contract only. Its room has a `credi-staging-fixture://metadata-only/...` marker, empty media, no replay URL and metadata stating that no provider session exists. It does not certify LiveKit publication, Cloudflare playback, recording, replay or production LIVE delivery. A separate provider-backed staging test is required for those claims.
 
-The two-account chat test sends a uniquely marked message and establishes audio/video calls using Playwright fake media devices. Keep the fixture conversation isolated and apply a retention policy to its generated messages and call records.
+The two-account chat test sends a uniquely marked message and establishes audio/video calls using Playwright fake media devices. Before calling, it verifies that `/api/chat/turn` returns HTTP 200 and at least one usable ICE server. Keep the fixture conversation isolated and apply a retention policy to its generated messages and call records.
 
 ## Safety boundaries
 
