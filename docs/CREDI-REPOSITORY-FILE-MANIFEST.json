@@ -3,9 +3,9 @@
   "generatedBy": "scripts/generate-credi-complete-inventory.mjs",
   "purpose": "Manifesto físico completo. La presencia de un archivo prueba descubrimiento, no funcionalidad ni certificación.",
   "counts": {
-    "files": 895,
+    "files": 898,
     "directories": 366,
-    "entries": 1261
+    "entries": 1264
   },
   "roots": {
     ".github": {
@@ -17,11 +17,11 @@
       "directories": 9
     },
     "config": {
-      "files": 2,
+      "files": 3,
       "directories": 0
     },
     "docs": {
-      "files": 50,
+      "files": 51,
       "directories": 5
     },
     "public": {
@@ -29,7 +29,7 @@
       "directories": 2
     },
     "scripts": {
-      "files": 14,
+      "files": 15,
       "directories": 0
     },
     "sdk": {
@@ -55,9 +55,9 @@
     ".example": 1,
     ".gitignore": 1,
     ".js": 1,
-    ".json": 9,
-    ".md": 51,
-    ".mjs": 17,
+    ".json": 10,
+    ".md": 52,
+    ".mjs": 18,
     ".node-version": 1,
     ".nvmrc": 1,
     ".png": 1,
@@ -556,6 +556,12 @@
       "surface": "domain-contract-or-configuration"
     },
     {
+      "path": "config/credi-preparation-checklist.json",
+      "root": "config",
+      "extension": ".json",
+      "surface": "domain-contract-or-configuration"
+    },
+    {
       "path": "docs/api.md",
       "root": "docs",
       "extension": ".md",
@@ -671,6 +677,12 @@
     },
     {
       "path": "docs/CREDI-INTELLIGENCE-GRAPH.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/CREDI-MASTER-PREPARATION-CHECKLIST.md",
       "root": "docs",
       "extension": ".md",
       "surface": "documentation-or-audit"
@@ -814,6 +826,18 @@
       "surface": "documentation-or-audit"
     },
     {
+      "path": "docs/SUPABASE_MIGRATIONS_GOVERNANCE.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/supabase-migrations-audit.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
       "path": "docs/supabase/migration-archive/20261012080000_guard_social_moderation_fields.sql.disabled",
       "root": "docs",
       "extension": ".disabled",
@@ -839,18 +863,6 @@
     },
     {
       "path": "docs/supabase/production-preview-promotion-audit-2026-11-06.md",
-      "root": "docs",
-      "extension": ".md",
-      "surface": "documentation-or-audit"
-    },
-    {
-      "path": "docs/SUPABASE_MIGRATIONS_GOVERNANCE.md",
-      "root": "docs",
-      "extension": ".md",
-      "surface": "documentation-or-audit"
-    },
-    {
-      "path": "docs/supabase-migrations-audit.md",
       "root": "docs",
       "extension": ".md",
       "surface": "documentation-or-audit"
@@ -964,7 +976,19 @@
       "surface": "repository-governance-or-build-config"
     },
     {
+      "path": "scripts-verify.mjs",
+      "root": "(root)",
+      "extension": ".mjs",
+      "surface": "engineering-tooling"
+    },
+    {
       "path": "scripts/audit-api-security.mjs",
+      "root": "scripts",
+      "extension": ".mjs",
+      "surface": "engineering-tooling"
+    },
+    {
+      "path": "scripts/audit-credi-preparation-checklist.mjs",
       "root": "scripts",
       "extension": ".mjs",
       "surface": "engineering-tooling"
@@ -1044,12 +1068,6 @@
     {
       "path": "scripts/verify-structure.mjs",
       "root": "scripts",
-      "extension": ".mjs",
-      "surface": "engineering-tooling"
-    },
-    {
-      "path": "scripts-verify.mjs",
-      "root": "(root)",
       "extension": ".mjs",
       "surface": "engineering-tooling"
     },
@@ -1138,13 +1156,13 @@
       "surface": "application-route-or-page"
     },
     {
-      "path": "src/app/(public)/affiliate/page.tsx",
+      "path": "src/app/(public)/affiliate-ai/page.tsx",
       "root": "src",
       "extension": ".tsx",
       "surface": "application-route-or-page"
     },
     {
-      "path": "src/app/(public)/affiliate-ai/page.tsx",
+      "path": "src/app/(public)/affiliate/page.tsx",
       "root": "src",
       "extension": ".tsx",
       "surface": "application-route-or-page"
@@ -3388,6 +3406,12 @@
       "surface": "shared-library"
     },
     {
+      "path": "src/lib/security.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
       "path": "src/lib/security/audit.ts",
       "root": "src",
       "extension": ".ts",
@@ -3431,12 +3455,6 @@
     },
     {
       "path": "src/lib/security/webhook-url.ts",
-      "root": "src",
-      "extension": ".ts",
-      "surface": "shared-library"
-    },
-    {
-      "path": "src/lib/security.ts",
       "root": "src",
       "extension": ".ts",
       "surface": "shared-library"
@@ -3598,6 +3616,12 @@
       "surface": "shared-library"
     },
     {
+      "path": "src/lib/validation.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
       "path": "src/lib/validation/auth.ts",
       "root": "src",
       "extension": ".ts",
@@ -3623,12 +3647,6 @@
     },
     {
       "path": "src/lib/validation/product.ts",
-      "root": "src",
-      "extension": ".ts",
-      "surface": "shared-library"
-    },
-    {
-      "path": "src/lib/validation.ts",
       "root": "src",
       "extension": ".ts",
       "surface": "shared-library"
@@ -5518,15 +5536,15 @@
       "surface": "database-migration"
     },
     {
-      "path": "supabase/seed/README.md",
-      "root": "supabase",
-      "extension": ".md",
-      "surface": "repository-governance-or-build-config"
-    },
-    {
       "path": "supabase/seed.sql",
       "root": "supabase",
       "extension": ".sql",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "supabase/seed/README.md",
+      "root": "supabase",
+      "extension": ".md",
       "surface": "repository-governance-or-build-config"
     },
     {
