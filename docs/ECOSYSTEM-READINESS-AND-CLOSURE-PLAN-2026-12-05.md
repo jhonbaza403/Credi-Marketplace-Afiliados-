@@ -28,14 +28,11 @@ This document consolidates the work required to bring the CREDI ecosystem to a v
 
 ### Backup implication of the current Supabase plan
 
-The organization currently reports the Free plan. Supabase documentation states automatic daily database backups are included for Pro, Team and Enterprise; Free projects should regularly export backups using the CLI and maintain off-site copies. Therefore **do not assume that either project has an automatic daily backup available**. Confirm the Dashboard backup inventory, then create manual encrypted backups and restore them locally.
+The organization currently reports the Free plan. Supabase states daily automatic database backups are available on Pro, Team and Enterprise; Free projects have no automatic daily backup and should export manually with the CLI. **Do not assume that either existing project has an automatic daily backup available.** Confirm the Dashboard inventory and create manual encrypted exports. <a/> [Source: Supabase Database Backups](https://supabase.com/docs/guides/platform/backups) · [Free plan backup FAQ](https://supabase.com/kb/faqs/platform/free-plan-backups).
 
-A PostgreSQL database dump is not a full Supabase platform backup. Storage object bodies are not included in database backups. Edge Functions, Auth provider/settings, secrets, Realtime settings, bucket settings and platform configuration require separate capture and validation.
+The current Supabase CLI v4 uses `--remote=<project-ref|URL>`; `--db-url`, `--linked`, `--project-ref` and `--local` are deprecated in v3 and removed in v4. The documented `db dump` defaults exclude Supabase-managed schemas such as `auth` and `storage`; the runbook therefore requires a `--dry-run` with `--schema=auth,storage` and manual inspection before considering those schemas covered. Never count them as backed up until the generated dump proves the expected tables are included and the local restore verifies them. [Source: current CLI db dump reference](https://supabase.com/docs/reference/cli/supabase-config).
 
-Official references:
-- [Supabase Database Backups](https://supabase.com/docs/guides/platform/backups)
-- [Backup and Restore using the CLI](https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore)
-- [Restore to a new project — scope and omissions](https://supabase.com/docs/guides/platform/clone-project)
+A PostgreSQL dump does not include Storage API object bodies even where Storage metadata rows are present. Edge Functions, Auth provider settings, secrets, Realtime settings, bucket settings and other platform configuration require separate capture and validation. Keep objects, identity records and backups encrypted outside the repository. [Source: Supabase backup scope](https://supabase.com/docs/guides/platform/backups).
 
 ## 2. Historical migration source recovery
 
@@ -109,6 +106,8 @@ Supabase Advisor checks completed for the two projects; findings below are warni
 
 ### Edge Function divergence
 
+The exact deployed Edge Function source bundles have now been preserved as evidence outside the active deployment path: [recovered Edge Function source archive](recovered-edge-functions/README.md). The archive does not constitute a deployment or canonical code approval.
+
 | Function | Production | Staging | Source state |
 |---|---|---|---|
 | media-upload | Active v10, SHA be809987… | Active v5, SHA cf5506d6… | Repository source SHA ea6c12bb… is not identical to either deployed function |
@@ -158,7 +157,7 @@ The current package manifest specifies Next.js 16.5.0, React 19.2.8, TypeScript 
 | Gate | Exit evidence | Current status |
 |---|---|---|
 | G0 — Historical sources | 14 remote rows mapped to 8 archived SQL sources; six paired sources hash-identical | **Complete** |
-| G1 — Backups | Encrypted role/schema/data dumps, Storage object inventory/export, platform config export, SHA-256 manifest | **Blocked: not executed** |
+| G1 — Backups | Encrypted role/schema/data exports; dry-run-verified Auth/Storage schema coverage; Storage object bodies; platform config; Edge Functions; SHA-256 manifest | **Blocked: not executed** |
 | G2 — Restore | Independent local restore of Production and Staging; integrity counts and application-level smoke | **Blocked: not executed** |
 | G3 — Catalog verification | RLS, functions, grants, defaults, triggers, constraints, indexes, Storage, Realtime diff against restored copies | **Partially inspected remotely; local restore pending** |
 | G4 — Canonical design | Per-version migration disposition; source-of-truth decisions for Chat, affiliate, wallet, LIVE and spatial controls | **Pending** |
@@ -169,15 +168,15 @@ The current package manifest specifies Next.js 16.5.0, React 19.2.8, TypeScript 
 
 ## 8. Current repository/CI snapshot
 
-- PR #124 is open and unmerged, head 3e997b0400b02bed078d15de540bfce77404b935.
-- At the latest check: Marketplace Security, Dependency Security, CodeQL and Secret Detection had succeeded; Marketplace CI was still in progress; Preview Gate was pending.
-- The Vercel status context reported build-rate-limit; the Vercel Deployments context separately reported success. Do not equate that deployment status with a passed Preview Gate.
+- PR #124 is open and unmerged. Its head moves as recovery/runbook evidence is committed; verify the current head and checks before treating any result as final.
+- Earlier checks showed Marketplace Security, Dependency Security, CodeQL and Secret Detection passing; Marketplace CI was in progress; Preview Gate was pending or failed depending on commit.
+- The Vercel status context reported `build-rate-limit`; a Vercel Deployments context separately reported success. Do not equate that deployment status with a passed Preview Gate.
 - No merge, production rollout or Supabase migration was performed by this report.
 
 ## 9. Ordered closure plan
 
-1. Complete local encrypted PostgreSQL dumps from both existing projects; include roles and schemas/data, then produce SHA-256 checksums.
-2. Export a separate Storage object inventory and object bodies, plus platform config and Edge Function sources. Store secrets separately in a secret manager; report names, not values.
+1. Complete local encrypted PostgreSQL dumps from both existing projects using the current CLI's explicit `--remote=<project-ref>` form; capture roles, business schema and data. Run `db dump --dry-run --schema=auth,storage` and verify whether the actual generated dump includes those managed schemas before counting Auth/Storage metadata as backed up. Produce SHA-256 checksums.
+2. Export a separate Storage object inventory and object bodies, plus platform config and Edge Function sources. The deployed Edge Function sources have been archived in `docs/recovered-edge-functions/`; capture any remaining versions/config separately. Store secrets separately in a secret manager; report names, not values.
 3. Restore both DB backups into separate local Docker/Supabase targets and run structural plus row-count integrity checks. Never restore one environment over the other.
 4. Compare the archived historical SQL effects and all 12/33 cross-environment migration differences against those restored catalogs. Produce per-version dispositions: already present, partially present, absent, superseded or unsafe/needs review.
 5. Produce a canonical permission and behavior matrix for Chat, affiliate self-referral, KYC, Storage, wallet ledger/refund, Checkout, LIVE moderation and webhook idempotency.
