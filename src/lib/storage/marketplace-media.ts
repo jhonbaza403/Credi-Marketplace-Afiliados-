@@ -63,9 +63,14 @@ export async function uploadMarketplaceMedia(file: File, kind?: MarketplaceMedia
       UNSUPPORTED_MEDIA_TYPE: 'El formato del archivo no está permitido.',
       INVALID_FILE_SIZE: 'El tamaño del archivo no es válido.',
       FILE_TOO_LARGE: 'El archivo supera el límite permitido por el servicio de carga.',
+      FILE_TOO_LARGE_OR_INVALID_SIZE: 'El archivo supera el máximo permitido o su tamaño no es válido.',
+      INVALID_UPLOAD_CONTEXT: 'El contexto de carga no está permitido.',
+      BUCKET_NOT_CONFIGURED: 'El bucket marketplace-media no está aprovisionado. La carga está bloqueada hasta corregir su configuración.',
+      BUCKET_CONFIG_MISMATCH: 'La configuración del bucket marketplace-media no coincide con la política de carga autorizada.',
       BUCKET_ERROR: 'El almacenamiento de medios no está disponible. Revisa la configuración del bucket marketplace-media.',
       BUCKET_CONFIG_ERROR: 'No se pudo validar la configuración del almacenamiento de medios.',
       UPLOAD_URL_ERROR: 'No se pudo generar el enlace seguro de carga. Revisa la función media-upload en Supabase.',
+      MEDIA_UPLOAD_UNAVAILABLE: 'El servicio de carga no está disponible. Inténtalo más tarde o contacta con soporte.'
     }
     throw new Error(messageByCode[code] || 'No fue posible preparar la carga. Comprueba la sesión y que la función media-upload esté desplegada en el proyecto Supabase conectado.')
   }
