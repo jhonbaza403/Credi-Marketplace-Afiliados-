@@ -29,7 +29,7 @@ Because the application enforces one canonical host, a Preview deployment needs 
 1. Enable **Automatically expose System Environment Variables** so runtime code can compare `VERCEL_ENV` and `VERCEL_GIT_COMMIT_REF`.
 2. Add `CREDI_STAGING_APP_URL` in the **Preview** environment, scoped only to the exact Git branch `feat/credi-livekit-multitransport-mainline-20261205`. Use the HTTPS origin assigned to the isolated Staging Preview deployment.
 3. Add `CREDI_STAGING_GIT_BRANCH` in that same branch-specific Preview scope, with the exact branch value `feat/credi-livekit-multitransport-mainline-20261205`.
-4. Configure that branch's Preview Supabase public URL/key to the same isolated Supabase project whose ref is supplied to the GitHub Staging Environment. Do not copy Production database credentials or payment secrets into this Preview scope.
+4. Configure `NEXT_PUBLIC_SUPABASE_URL` as `https://<E2E_STAGING_SUPABASE_PROJECT_REF>.supabase.co` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` with that exact isolated Staging project's publishable key, scoped only to this Preview branch. This is the Supabase project the application itself must use; do not inherit Production Supabase values.
 5. Configure `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` as server-only **Preview** environment variables scoped to this same exact branch. The WebRTC call manager obtains ICE/TURN credentials from `/api/chat/turn`; without valid Twilio credentials the two-account audio/video test cannot establish calls. Do not prefix these credentials with `NEXT_PUBLIC_`, do not put them in the GitHub Actions environment, and do not reuse Production credentials.
 6. Set GitHub Environment secret `E2E_STAGING_BASE_URL` to the exact same HTTPS origin as `CREDI_STAGING_APP_URL`.
 
@@ -54,7 +54,9 @@ The two users are assigned the `admin` role only inside the isolated Staging Sup
 
 ## What the tests actually prove
 
-The nine tagged tests comprise:
+The Staging workflow first runs an isolated-target preflight, then executes the nine tagged domain journeys. The preflight logs in with the dedicated `.test` user, confirms the browser remains on the exact Staging origin, and checks that the Supabase SSR session cookie is named for `E2E_STAGING_SUPABASE_PROJECT_REF` (`sb-<project_ref>-auth-token`). It reads cookie names only, never token values. If the Preview deployment uses Production or another Supabase project, the workflow stops before any connector/catalog/finance/LIVE journey runs.
+
+The nine tagged domain tests comprise:
 
 - Four first-party connector route journeys.
 - One provider-card destination check.
@@ -84,7 +86,8 @@ The two-account chat test sends a uniquely marked message and establishes audio/
 ## Commands
 
 - Fast CI: `npm run test:e2e:ci`
-- Staging-only: `npm run test:e2e:staging`
+- Staging target preflight: `npm run test:e2e:staging:preflight`
+- Staging-only domain journeys: `npm run test:e2e:staging`
 - Provisioner read-only validation: `node scripts/provision-staging-e2e.mjs --dry-run`
 - Provision Staging fixtures: `node scripts/provision-staging-e2e.mjs --apply`
 
