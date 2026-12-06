@@ -15,7 +15,7 @@ test.use({ launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-
 test.describe('Credi real chat + audio/video E2E', () => {
   test.skip(!ready, 'Real media E2E requires two dedicated test accounts and E2E_CONVERSATION_ID.')
 
-  test('exchanges a real message and establishes audio and video calls', async ({ browser, baseURL }) => {
+  test('exchanges a real message and establishes audio and video calls @staging', async ({ browser, baseURL }) => {
     test.skip(!baseURL, 'PLAYWRIGHT_BASE_URL is required for the real production-style E2E.')
 
     const launch = {
@@ -43,6 +43,27 @@ test.describe('Credi real chat + audio/video E2E', () => {
         login(a, process.env.E2E_USER_EMAIL!, process.env.E2E_USER_PASSWORD!),
         login(b, process.env.E2E_PEER_EMAIL!, process.env.E2E_PEER_PASSWORD!),
       ])
+
+      const turnReadiness = await a.evaluate(async () => {
+        const response = await fetch('/api/chat/turn', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { Accept: 'application/json' },
+          cache: 'no-store',
+        })
+        const payload = await response.json().catch(() => ({})) as {
+          iceServers?: Array<{ urls?: string | string[] }>
+        }
+        const iceServers = Array.isArray(payload.iceServers) ? payload.iceServers : []
+        return {
+          status: response.status,
+          hasUsableIceServers: iceServers.some((server) =>
+            Array.isArray(server.urls) ? server.urls.length > 0 : Boolean(server.urls),
+          ),
+        }
+      })
+      expect(turnReadiness.status, 'Staging TURN endpoint must be configured and authenticated').toBe(200)
+      expect(turnReadiness.hasUsableIceServers, 'Staging TURN endpoint must return usable ICE servers').toBe(true)
 
       const conversation = process.env.E2E_CONVERSATION_ID!
       await Promise.all([

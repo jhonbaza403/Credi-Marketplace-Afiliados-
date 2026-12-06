@@ -33,7 +33,26 @@ export function isSameOrigin(
   const requestOrigin =
     new URL(request.url).origin
 
-  return origin === requestOrigin
+  if (origin === requestOrigin) return true
+
+  // Keep CI diagnostics server-side only; never weaken the origin decision or
+  // reflect request metadata into the API response.
+  if (process.env.NODE_ENV === "test") {
+    const originHost = (() => {
+      try { return new URL(origin).host } catch { return "invalid-origin" }
+    })()
+    const requestUrl = new URL(request.url)
+    console.warn("[credi-csrf] same-origin mismatch", {
+      originHost,
+      requestOriginHost: requestUrl.host,
+      requestProtocol: requestUrl.protocol,
+      host: request.headers.get("host"),
+      forwardedHost: request.headers.get("x-forwarded-host"),
+      forwardedProto: request.headers.get("x-forwarded-proto"),
+    })
+  }
+
+  return false
 }
 
 export function assertSameOrigin(

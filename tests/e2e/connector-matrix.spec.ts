@@ -21,7 +21,7 @@ const connectorMatrix = [
 
 test.describe("Credi connector matrix", () => {
   for (const entry of connectorMatrix) {
-    test(`${entry.route} exposes real first-party connectors`, async ({ page }) => {
+    test(`${entry.route} exposes real first-party connectors @staging`, async ({ page }) => {
       const response = await page.goto(entry.route, { waitUntil: "domcontentloaded" });
       expect(response, `No HTTP response for ${entry.route}`).not.toBeNull();
       const status = response?.status() ?? 0;
@@ -34,7 +34,7 @@ test.describe("Credi connector matrix", () => {
     });
   }
 
-  test("provider cards generate direct chat and company destinations when data exists", async ({ page }) => {
+  test("provider cards generate direct chat and company destinations when data exists @staging", async ({ page }) => {
     await page.goto("/proveedores-verificados", { waitUntil: "domcontentloaded" });
     if (!process.env.PLAYWRIGHT_BASE_URL) test.skip(true, "Provider data requires a configured production Supabase target.");
     const cardContacts = page.locator('a[href^="/chat?to="]');

@@ -31,6 +31,7 @@ test.describe("Credi unified portal", () => {
   });
 
   test("solutions menu exposes implemented first-party destinations", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const nav = page.getByRole("navigation", { name: "Navegación principal" });
     await nav.getByRole("button", { name: /Soluciones/ }).click();

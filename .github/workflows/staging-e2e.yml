@@ -1,0 +1,210 @@
+name: Credi Staging Integration E2E
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "35 3 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: credi-staging-integration-e2e
+  cancel-in-progress: false
+
+jobs:
+  staging-e2e:
+    name: Supabase + Chat/Media + Synthetic Finance + LIVE Metadata
+    runs-on: ubuntu-latest
+    environment: staging
+    timeout-minutes: 45
+
+    env:
+      CI: "true"
+      NODE_ENV: test
+      NEXT_TELEMETRY_DISABLED: "1"
+      E2E_USER_EMAIL: credi-e2e-user@credi-marketplace.test
+      E2E_PEER_EMAIL: credi-e2e-peer@credi-marketplace.test
+      CREDI_PRODUCTION_URL: ${{ vars.CREDI_PRODUCTION_URL }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Load immutable Staging target
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require("node:fs");
+          const config = JSON.parse(fs.readFileSync("config/credi-deployment-targets.json", "utf8"));
+          const target = config.staging;
+          const app = new URL(target.appUrl);
+          const supabase = new URL(target.supabaseUrl);
+
+          if (target.gitBranch !== "feat/credi-livekit-multitransport-mainline-20261205") throw new Error("Staging branch mismatch.");
+          if (app.protocol !== "https:" || app.origin !== "https://credi-marketplace-afilia-git-6ec9d9-credi-marketplace-afiliados.vercel.app") throw new Error("Staging Preview origin mismatch.");
+          if (target.supabaseProjectRef !== "yjxybhpubxhblfyfzlmk") throw new Error("Staging Supabase ref mismatch.");
+          if (supabase.origin !== "https://yjxybhpubxhblfyfzlmk.supabase.co") throw new Error("Staging Supabase URL mismatch.");
+          if (!String(target.supabasePublishableKey ?? "").startsWith("sb_publishable_")) throw new Error("Staging publishable key is missing or invalid.");
+
+          const env = [
+            "PLAYWRIGHT_BASE_URL=" + app.origin,
+            "E2E_STAGING_SUPABASE_URL=" + supabase.origin,
+            "E2E_STAGING_SUPABASE_PROJECT_REF=" + target.supabaseProjectRef,
+            "E2E_STAGING_SUPABASE_PUBLISHABLE_KEY=" + target.supabasePublishableKey,
+          ].join("\n") + "\n";
+          fs.appendFileSync(process.env.GITHUB_ENV, env, { encoding: "utf8", mode: 0o600 });
+          console.log("Validated Staging Preview origin: " + app.host);
+          console.log("Validated isolated Supabase project: " + target.supabaseProjectRef);
+          console.log("Publishable key loaded from the public deployment manifest; no service-role value was read.");
+          NODE
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Install exact npm version
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global npm@11.19.1
+          hash -r
+          test "$(npm --version)" = "11.19.1"
+
+      - name: Generate ephemeral credentials for reserved Staging identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const crypto = require("node:crypto");
+          const fs = require("node:fs");
+          const userPassword = crypto.randomBytes(32).toString("base64url");
+          const peerPassword = crypto.randomBytes(32).toString("base64url");
+          fs.appendFileSync(
+            process.env.GITHUB_ENV,
+            "E2E_USER_PASSWORD=" + userPassword + "\n" +
+            "E2E_PEER_PASSWORD=" + peerPassword + "\n",
+            { encoding: "utf8", mode: 0o600 },
+          );
+          console.log("Generated fresh ephemeral passwords for the two reserved .test identities; values are not logged.");
+          NODE
+
+      - name: Validate isolated Staging target and credentials
+        shell: bash
+        env:
+          E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+
+          required=(
+            PLAYWRIGHT_BASE_URL
+            E2E_STAGING_SUPABASE_URL
+            E2E_STAGING_SUPABASE_PROJECT_REF
+            E2E_STAGING_SUPABASE_PUBLISHABLE_KEY
+            E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY
+            E2E_USER_PASSWORD
+            E2E_PEER_PASSWORD
+          )
+
+          for key in "${required[@]}"; do
+            if [[ -z "${!key:-}" ]]; then
+              echo "::error::Missing required Staging secret: ${key}"
+              exit 1
+            fi
+          done
+
+          if [[ "${#E2E_USER_PASSWORD}" -lt 20 || "${#E2E_PEER_PASSWORD}" -lt 20 ]]; then
+            echo "::error::Staging E2E passwords must contain at least 20 characters."
+            exit 1
+          fi
+
+          node <<'NODE'
+          const target = new URL(process.env.PLAYWRIGHT_BASE_URL);
+          const productionOrigins = new Set([
+            "https://credi-marketplace-afiliados.vercel.app",
+          ]);
+          if (process.env.CREDI_PRODUCTION_URL) {
+            productionOrigins.add(new URL(process.env.CREDI_PRODUCTION_URL).origin);
+          }
+          const projectRef = process.env.E2E_STAGING_SUPABASE_PROJECT_REF;
+          const supabase = new URL(process.env.E2E_STAGING_SUPABASE_URL);
+
+          if (target.protocol !== "https:") throw new Error("Staging E2E must use HTTPS.");
+          if (productionOrigins.has(target.origin)) throw new Error("Refusing to run stateful E2E tests against production.");
+          if (target.username || target.password || target.search || target.hash) {
+            throw new Error("PLAYWRIGHT_BASE_URL must not contain credentials, query, or fragment.");
+          }
+          if (!/^[a-z0-9]{20}$/.test(projectRef)) throw new Error("Invalid Staging Supabase project ref.");
+          if (projectRef === "fusnmvmveqdzmzohhlzm") throw new Error("Refusing the known production Supabase project ref.");
+          if (supabase.protocol !== "https:" || supabase.hostname !== projectRef + ".supabase.co") {
+            throw new Error("Staging Supabase URL does not match the explicitly selected Staging project ref.");
+          }
+          console.log("Validated isolated Staging web origin: " + target.host);
+          console.log("Validated isolated Staging Supabase project: " + projectRef);
+          NODE
+
+      - name: Verify the deployed Preview runtime before any Staging writes
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const target = new URL(process.env.PLAYWRIGHT_BASE_URL);
+          const expectedRef = process.env.E2E_STAGING_SUPABASE_PROJECT_REF;
+          if (target.origin !== "https://credi-marketplace-afilia-git-6ec9d9-credi-marketplace-afiliados.vercel.app") {
+            throw new Error("Runtime preflight refused an unknown Staging Preview origin.");
+          }
+          const response = await fetch(new URL("/api/health", target), {
+            redirect: "manual",
+            signal: AbortSignal.timeout(15000),
+            headers: { Accept: "application/json", "Cache-Control": "no-store" },
+          });
+          if (response.status !== 200) throw new Error("Staging Preview health endpoint is not healthy: HTTP " + response.status);
+          const health = await response.json();
+          if (health.service !== "credi-marketplace" || health.environment !== "preview" || health.status !== "ok") {
+            throw new Error("Staging Preview health contract or environment is invalid.");
+          }
+          if (health.supabaseProjectRef !== expectedRef || expectedRef !== "yjxybhpubxhblfyfzlmk") {
+            throw new Error("Staging Preview runtime is not connected to the isolated Supabase project. No fixtures will be written.");
+          }
+          if (health.checks?.database !== "operational") throw new Error("Staging Preview database is not operational.");
+          console.log("Verified live Preview runtime is connected to isolated Supabase project " + expectedRef + ".");
+          console.log("No account, conversation, operation or LIVE fixture has been written before this check.");
+          NODE
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Validate Staging migration history (read-only)
+        shell: bash
+        env:
+          E2E_STAGING_DATABASE_URL: ${{ secrets.E2E_STAGING_DATABASE_URL }}
+        run: node scripts/check-staging-migration-parity.mjs
+
+      - name: Provision isolated Staging fixtures
+        shell: bash
+        env:
+          E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/provision-staging-e2e.mjs --apply
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify the Preview origin and Supabase project
+        run: npm run test:e2e:staging:preflight -- --reporter=line
+
+      - name: Run Staging-tagged E2E journeys
+        run: npm run test:e2e:staging -- --reporter=line
+
+      - name: Upload Playwright diagnostics
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: credi-staging-e2e-${{ github.run_id }}
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7

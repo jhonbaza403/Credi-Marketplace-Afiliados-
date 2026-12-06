@@ -1,4 +1,4 @@
-name: Credi Production E2E
+name: Credi Production E2E — Read-only Smoke
 
 on:
   workflow_dispatch:
@@ -6,52 +6,93 @@ on:
 permissions:
   contents: read
 
-env:
-  CI: "true"
-  NEXT_TELEMETRY_DISABLED: "1"
-  NODE_ENV: test
-  PLAYWRIGHT_BASE_URL: ${{ secrets.E2E_BASE_URL }}
-  E2E_STORAGE_STATE_PATH: /tmp/credi-e2e-storage-state.json
-  E2E_OPERATION_ID: ${{ secrets.E2E_OPERATION_ID }}
-  E2E_LIVE_ROOM_ID: ${{ secrets.E2E_LIVE_ROOM_ID }}
+concurrency:
+  group: credi-production-readonly-e2e
+  cancel-in-progress: false
 
 jobs:
-  production-e2e:
-    name: Real LIVE + media + financial journey
+  production-readonly-e2e:
+    name: Canonical Production + Supabase target
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    environment: production
+    timeout-minutes: 20
+
+    env:
+      CI: "true"
+      NODE_ENV: test
+      NEXT_TELEMETRY_DISABLED: "1"
 
     steps:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Validate required production E2E secrets
-        shell: bash
-        env:
-          E2E_STORAGE_STATE_JSON: ${{ secrets.E2E_STORAGE_STATE_JSON }}
-        run: |
-          set -euo pipefail
-          test -n "${PLAYWRIGHT_BASE_URL}" || { echo "::error::Missing E2E_BASE_URL"; exit 1; }
-          test -n "${E2E_OPERATION_ID}" || { echo "::error::Missing E2E_OPERATION_ID"; exit 1; }
-          test -n "${E2E_LIVE_ROOM_ID}" || { echo "::error::Missing E2E_LIVE_ROOM_ID"; exit 1; }
-          test -n "${E2E_STORAGE_STATE_JSON}" || { echo "::error::Missing E2E_STORAGE_STATE_JSON"; exit 1; }
-          printf '%s' "${E2E_STORAGE_STATE_JSON}" > "${E2E_STORAGE_STATE_PATH}"
-          node -e "JSON.parse(require('fs').readFileSync(process.env.E2E_STORAGE_STATE_PATH, 'utf8'));"
-
-      - name: Setup Node 24
+      - name: Setup Node.js 24
         uses: actions/setup-node@v6
         with:
-          node-version: 24
-          cache: npm
+          node-version-file: .nvmrc
+          package-manager-cache: false
 
-      - name: Install npm
-        run: npm install --global npm@11.19.1
+      - name: Install exact npm version
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global npm@11.19.1
+          hash -r
+          test "$(npm --version)" = "11.19.1"
+
+      - name: Require execution from the default production branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "::error::Production E2E may only run from refs/heads/main."
+            exit 1
+          fi
+      - name: Load and validate immutable Production target
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require("node:fs");
+          const targets = JSON.parse(fs.readFileSync("config/credi-deployment-targets.json", "utf8"));
+          const target = targets.production;
+          const app = new URL(target.appUrl);
+          const supabase = new URL(target.supabaseUrl);
+
+          if (target.environment !== "production") throw new Error("Production target environment mismatch.");
+          if (app.origin !== "https://credi-marketplace-afiliados.vercel.app") throw new Error("Production app origin mismatch.");
+          if (target.supabaseProjectRef !== "fusnmvmveqdzmzohhlzm") throw new Error("Production Supabase project ref mismatch.");
+          if (supabase.origin !== "https://fusnmvmveqdzmzohhlzm.supabase.co") throw new Error("Production Supabase URL mismatch.");
+          if (target.writeEnabledE2E !== false) throw new Error("Production E2E must remain read-only.");
+          if (target.sessionSecretsRequired !== false) throw new Error("Production smoke must not require privileged account sessions.");
+
+          const env = [
+            "PLAYWRIGHT_BASE_URL=" + target.appUrl,
+            "CREDI_EXPECTED_SUPABASE_PROJECT_REF=" + target.supabaseProjectRef,
+          ].join("\n") + "\n";
+          fs.appendFileSync(process.env.GITHUB_ENV, env, { encoding: "utf8", mode: 0o600 });
+
+          console.log("Validated canonical Production origin: " + app.host);
+          console.log("Validated Production Supabase ref: " + target.supabaseProjectRef);
+          console.log("Production E2E mode: read-only; no account, order, wallet, payment, webhook or LIVE fixture writes.");
+          NODE
 
       - name: Install dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
 
-      - name: Install Playwright
+      - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Run real production journey
-        run: npx playwright test tests/e2e/production-journey.spec.ts --reporter=line
+      - name: Run read-only Production E2E
+        run: npm run test:e2e:production -- --reporter=line
+
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: credi-production-e2e-${{ github.run_id }}
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7

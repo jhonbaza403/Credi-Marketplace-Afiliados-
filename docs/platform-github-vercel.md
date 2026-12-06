@@ -22,7 +22,7 @@ La aplicación no debe depender de Netlify para compilar, desplegar o validar un
 | `.github/workflows/secrets.yml` | Detección de secretos comprometidos | Gitleaks y GitHub Actions |
 | `.github/workflows/codeql.yml` | Análisis estático de seguridad | CodeQL en JavaScript/TypeScript |
 | `.github/workflows/dependency-review.yml` | Auditoría de dependencias en PR | Revisión de árbol y política de seguridad |
-| `.github/workflows/production-e2e.yml` | Pruebas manuales del recorrido LIVE/media/transacción en un entorno de prueba controlado | Secretos E2E explícitos; nunca debe usar operaciones financieras reales |
+| `.github/workflows/production-e2e.yml` | Smoke E2E manual y de solo lectura sobre el dominio canónico y el destino Supabase real | GitHub Environment `production`; verifica `/api/health`, `database=operational` y el project ref; no crea datos ni usa sesiones privilegiadas |
 | `.github/workflows/vercel-platform-admin.yml` | Tareas administrativas manuales opcionales sobre Vercel | Token dedicado y alcance mínimo; revisar cambios antes de aplicar dominios, firewall o máquinas |
 
 ## Contrato de despliegue Vercel
@@ -38,13 +38,26 @@ La integración Git de Vercel es la encargada de crear los despliegues reales. E
 | Nombre | Uso | Política |
 | --- | --- | --- |
 | `VERCEL_TOKEN` | Workflow manual de administración Vercel | Opcional para CI estándar; crear como secret de repositorio/entorno, con acceso mínimo al scope `bazwjhon-2554s-projects` y al proyecto `credi-marketplace-afiliados` |
-| `E2E_BASE_URL` | URL HTTPS del entorno de prueba para E2E de producción | Obligatorio solo al lanzar el workflow manual |
-| `E2E_OPERATION_ID` | Identificador de operación/dataset de prueba | Obligatorio solo en E2E manual; no debe representar una operación con dinero real |
-| `E2E_LIVE_ROOM_ID` | Sala LIVE reservada para la prueba | Obligatorio solo en E2E manual y perteneciente a un entorno controlado |
-| `E2E_STORAGE_STATE_JSON` | Estado de sesión de Playwright para cuenta de prueba | Guardar como secret, nunca en Git; utilizar una cuenta de mínimo privilegio y rotar cuando corresponda |
+| `E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY` | Aprovisionamiento idempotente de fixtures | Secret exclusivo del Environment `staging`; solo se inyecta al provisionador |
+| `E2E_STAGING_DATABASE_URL` | Comparación del historial de migraciones | Secret exclusivo del Environment `staging`; solo se inyecta al paso de consulta de solo lectura |
+| `SUPABASE_SECRET_KEY` o `SUPABASE_SERVICE_ROLE_KEY` | `createAdminClient()` del backend CREDI en Staging | Pendiente de una clave administrativa del proyecto Staging, cifrada y limitada a la rama Preview; nunca copiar Producción ni usar `NEXT_PUBLIC_*` |
+| `TWILIO_ACCOUNT_SID` / `TWILIO_AUTH_TOKEN` | TURN para audio/vídeo E2E | Pendientes de configuración como variables server-only de Vercel Preview para la rama Staging; nunca incluir en logs ni `NEXT_PUBLIC_*` |
 
 `GITHUB_TOKEN` lo proporciona GitHub Actions a cada ejecución. No se debe crear manualmente un token con más permisos para sustituirlo. Los workflows deben conservar permisos mínimos por archivo.
 
+## Destinos E2E verificados
+
+El archivo `config/credi-deployment-targets.json` define los destinos canónicos. Producción apunta a `https://credi-marketplace-afiliados.vercel.app` y Supabase `fusnmvmveqdzmzohhlzm`. Staging apunta al proyecto aislado `yjxybhpubxhblfyfzlmk` y a la rama E2E declarada en ese manifiesto.
+
+En Vercel se han configurado para **Production** las variables públicas `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_APP_URL` y `NEXT_PUBLIC_SITE_URL` con los valores canónicos del proyecto `fusnmvmveqdzmzohhlzm` y el dominio `https://credi-marketplace-afiliados.vercel.app`. No se han leído ni cambiado claves privadas de Producción.
+
+En Vercel se han configurado para **Preview**, limitadas a la rama `feat/credi-livekit-multitransport-mainline-20261205`, `CREDI_STAGING_APP_URL`, `CREDI_STAGING_GIT_BRANCH`, `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` apuntando al proyecto aislado `yjxybhpubxhblfyfzlmk`. El despliegue Preview READY que sirvió como origen fue creado antes de estos últimos cambios; hace falta una nueva compilación para que las variables se reflejen en el runtime. Vercel sigue aplicando el límite de builds, por lo que no se declara desplegada la configuración nueva hasta verificar un deployment posterior.
+
+El workflow `production-e2e.yml` usa el GitHub Environment `production` y solo realiza peticiones GET. Verifica que Vercel responda como Producción, que la base de datos esté operativa y que el proyecto Supabase conectado por el runtime sea el project ref canónico. No necesita `E2E_STORAGE_STATE_JSON`, cuentas, conversación, IDs de operación ni sala LIVE. Esos datos no se deben crear ni consultar en Producción para hacer pasar un test.
+
+GitHub crea automáticamente el Environment `production` cuando un workflow que lo referencia se ejecuta por primera vez. Antes de ejecutar el workflow desde la rama por defecto, configura revisores requeridos y restringe las ramas permitidas en **Settings → Environments → production**. La conexión actual permite crear el workflow, pero no configurar ni leer secretos o reglas de protección de GitHub. Este smoke no depende de secretos.
+
+El workflow manual estará disponible en Actions después de que `.github/workflows/production-e2e.yml` llegue a la rama por defecto. No se fusiona el PR solo para habilitarlo.
 ## Variables del proyecto Vercel
 
 Las variables de la aplicación se configuran en **Vercel Project Settings → Environment Variables**, separadas por Production, Preview y Development según el uso. El template local `.env.example` contiene nombres y placeholders; no es la fuente de valores productivos.

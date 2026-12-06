@@ -27,7 +27,11 @@
     "audit:env": "node scripts/audit-env.mjs",
     "audit:platform": "node scripts/audit-platform-config.mjs",
     "audit:api": "node scripts/audit-api-security.mjs",
-    "audit:menu": "node scripts/audit-menu-routes.mjs"
+    "audit:menu": "node scripts/audit-menu-routes.mjs",
+    "test:e2e:ci": "playwright test --grep-invert '@staging|@production'",
+    "test:e2e:staging": "playwright test --grep @staging --grep-invert @preflight",
+    "test:e2e:staging:preflight": "playwright test tests/e2e/staging-environment-preflight.spec.ts",
+    "test:e2e:production": "playwright test --grep @production"
   },
   "dependencies": {
     "@google/genai": "2.24.0",
@@ -45,7 +49,10 @@
     "zod": "4.6.7",
     "openai": "7.23.0",
     "@vercel/analytics": "2.0.1",
-    "@vercel/speed-insights": "2.0.0"
+    "@vercel/speed-insights": "2.0.0",
+    "@livekit/protocol": "1.54.1",
+    "livekit-client": "2.25.0",
+    "livekit-server-sdk": "2.20.1"
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "16.5.0",
