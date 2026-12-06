@@ -68,11 +68,9 @@ function main() {
         maxBuffer: 8 * 1024 * 1024,
       },
     );
-  } catch (error) {
-    const stderr = error && typeof error === "object" && "stderr" in error
-      ? String(error.stderr ?? "")
-      : "";
-    throw new Error("Supabase read-only migration history query failed. " + stderr.slice(-2000));
+  } catch {
+    // Do not echo the connection string or any CLI diagnostics that might include it.
+    throw new Error("Supabase read-only migration history query failed. Check the Staging database connectivity and CLI permissions without exposing the connection string.");
   }
 
   const rows = parseMigrationList(output);
