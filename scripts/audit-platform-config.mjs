@@ -26,6 +26,10 @@ const deploy = readRequired(".github/workflows/deploy.yml");
 const preview = readRequired(".github/workflows/preview-gate.yml");
 const security = readRequired(".github/workflows/security.yml");
 const stagingE2E = readRequired(".github/workflows/staging-e2e.yml");
+const productionE2E = readRequired(".github/workflows/production-e2e.yml");
+const productionSmoke = readRequired("tests/e2e/production-readonly.spec.ts");
+const healthRoute = readRequired("src/app/api/health/route.ts");
+const deploymentTargetsText = readRequired("config/credi-deployment-targets.json");
 const stagingProvisioner = readRequired("scripts/provision-staging-e2e.mjs");
 const stagingMigrationParity = readRequired("scripts/check-staging-migration-parity.mjs");
 const stagingRunbook = readRequired("docs/E2E-STAGING-RUNBOOK.md");
@@ -45,6 +49,7 @@ const requiredWorkflowFiles = [
   ".github/workflows/deploy.yml",
   ".github/workflows/preview-gate.yml",
   ".github/workflows/staging-e2e.yml",
+  ".github/workflows/production-e2e.yml",
   ".github/workflows/secrets.yml",
   ".github/workflows/security.yml",
   ".github/workflows/codeql.yml",
@@ -66,7 +71,9 @@ assert(ci.includes("npm run audit:platform"), "CI must execute the GitHub/Vercel
 assert(ci.includes("npm ci --dry-run --ignore-scripts --no-audit --no-fund"), "CI must validate the committed lockfile without regenerating it");
 assert(!ci.includes("npm install --package-lock-only"), "CI must not regenerate the lockfile before validating it");
 assert(ci.includes("npm run test:e2e:ci") && ci.includes("npm run build"), "CI must keep fast browser E2E and production build as hard gates");
-assert(ci.includes("npm run test:e2e:ci") && !ci.includes("npm run test:e2e:staging"), "CI must not run Staging-tagged infrastructure E2E journeys");
+assert(ci.includes("npm run test:e2e:ci") && !ci.includes("npm run test:e2e:staging") && !ci.includes("npm run test:e2e:production"), "CI must not run environment-specific Staging or Production E2E journeys");
+assert(ci.includes("@staging|@production"), "Fast CI must exclude Staging and Production-only E2E tests");
+assert(pkg.scripts?.["test:e2e:production"]?.includes("--grep @production"), "Production E2E script must select only @production tests");
 assert(pkg.scripts?.["test:e2e:ci"]?.includes("--grep-invert @staging"), "Fast E2E script must exclude only @staging tests");
 assert(pkg.scripts?.["test:e2e:staging"]?.includes("--grep @staging"), "Staging E2E script must select @staging tests");
 
@@ -77,6 +84,27 @@ assert(preview.includes('if [ -z "${STATE}" ]; then'), "A pending Vercel deploym
 assert(preview.includes('contains("comment")'), "Preview gate must exclude comment-only Vercel checks");
 assert(preview.includes('startswith("vercel – credi-marketplace-afiliados")'), "Fallback check runs must be constrained to the canonical Vercel project");
 assert(preview.includes("build-rate-limit") && preview.includes("deployment build limit"), "Preview gate must explain provider-side Vercel build rate limits without reporting a false pass");
+
+let deploymentTargets = {};
+try { deploymentTargets = JSON.parse(deploymentTargetsText); } catch { failures.push("CREDI deployment target manifest is not valid JSON"); }
+const productionTarget = deploymentTargets.production ?? {};
+const stagingTarget = deploymentTargets.staging ?? {};
+assert(productionTarget.appUrl === "https://credi-marketplace-afiliados.vercel.app", "Production deployment manifest must point to the canonical CREDI domain");
+assert(productionTarget.supabaseUrl === "https://fusnmvmveqdzmzohhlzm.supabase.co" && productionTarget.supabaseProjectRef === "fusnmvmveqdzmzohhlzm", "Production deployment manifest must point to the verified Production Supabase project");
+assert(productionTarget.writeEnabledE2E === false && productionTarget.sessionSecretsRequired === false, "Production E2E target must prohibit fixture writes and privileged session secrets");
+assert(stagingTarget.supabaseUrl === "https://yjxybhpubxhblfyfzlmk.supabase.co" && stagingTarget.supabaseProjectRef === "yjxybhpubxhblfyfzlmk", "Staging deployment manifest must point to the isolated Preview Supabase project");
+assert(stagingTarget.migrationParityRequired === true && stagingTarget.writeEnabledE2E === true, "Staging E2E must require migration parity before synthetic writes");
+assert(productionE2E.includes("workflow_dispatch:"), "Production E2E must be manually triggered");
+assert(productionE2E.includes("environment: production"), "Production E2E must bind to the production GitHub Environment");
+assert(productionE2E.includes("npm run test:e2e:production"), "Production E2E must execute the read-only Production smoke suite");
+assert(productionE2E.includes("config/credi-deployment-targets.json"), "Production E2E must load its immutable app and Supabase destinations from the manifest");
+for (const forbidden of ["E2E_STORAGE_STATE_JSON", "E2E_OPERATION_ID", "E2E_LIVE_ROOM_ID", "E2E_USER_PASSWORD", "E2E_PEER_PASSWORD"]) {
+  assert(!productionE2E.includes(forbidden), "Production E2E must not use privileged sessions or synthetic business fixtures: " + forbidden);
+}
+assert(productionSmoke.includes("@production") && productionSmoke.includes("CREDI_EXPECTED_SUPABASE_PROJECT_REF"), "Production smoke must verify the configured Supabase project ref");
+assert(productionSmoke.includes("/api/health") && productionSmoke.includes("checks?.database"), "Production smoke must verify the live app database health");
+assert(healthRoute.includes("supabaseProjectRef: supabaseProjectRef(supabaseUrl)"), "Health endpoint must report the public Supabase project ref used by the app");
+
 assert(stagingE2E.includes("workflow_dispatch:"), "Staging E2E must support manual execution");
 assert(stagingE2E.includes("cron:"), "Staging E2E must support scheduled execution");
 assert(stagingE2E.includes("environment: staging"), "Staging E2E must bind to the protected staging environment");
