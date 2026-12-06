@@ -1,0 +1,192 @@
+# CREDI — ecosystem readiness and closure plan (2026-12-05)
+
+## Executive state
+
+This document consolidates the work required to bring the CREDI ecosystem to a verified, releasable state. Source recovery, catalog inspection, runtime testing, restoration proof, deployment verification and production release are separate evidence classes.
+
+**Current operating boundary**
+
+- Production Supabase fusnmvmveqdzmzohhlzm: read-only. No schema, history, data, Auth, Storage, Realtime, function or provider changes.
+- Staging Supabase yjxybhpubxhblfyfzlmk: no writes until a full recovery test is complete and the user explicitly authorizes a Staging rollout.
+- The existing two Supabase projects are retained. No replacement project was created.
+- The 14 Staging-only tables and product-spatial bucket remain preserved.
+- E2E fixture provisioning is blocked.
+- R2 remains disabled.
+- No real payment, wallet transfer, settlement, LIVE provider session or replay certification was performed.
+
+## 1. Verified environment inventory
+
+| Layer | Canonical configuration | Current evidence |
+|---|---|---|
+| Web application | Vercel / credi-marketplace-afiliados | Project and canonical URL are documented; this report does not certify every route |
+| Production database | fusnmvmveqdzmzohhlzm | ACTIVE_HEALTHY, PostgreSQL 17.11 |
+| Staging database | yjxybhpubxhblfyfzlmk | ACTIVE_HEALTHY, PostgreSQL 17.11 |
+| Supabase organization | bazwjhon-2554's projects | Current plan reports Free / tier_free |
+| Payments | Stripe | Test-mode and webhook certification still require explicit end-to-end evidence |
+| LIVE transport | LiveKit + Cloudflare Stream delivery | Provider project configuration is known; real publish/playback/replay certification not established |
+| Object storage | Supabase Storage; R2 remains off | Bucket catalogs inspected; complete Storage object backup not verified |
+
+### Backup implication of the current Supabase plan
+
+The organization currently reports the Free plan. Supabase documentation states automatic daily database backups are included for Pro, Team and Enterprise; Free projects should regularly export backups using the CLI and maintain off-site copies. Therefore **do not assume that either project has an automatic daily backup available**. Confirm the Dashboard backup inventory, then create manual encrypted backups and restore them locally.
+
+A PostgreSQL database dump is not a full Supabase platform backup. Storage object bodies are not included in database backups. Edge Functions, Auth provider/settings, secrets, Realtime settings, bucket settings and platform configuration require separate capture and validation.
+
+Official references:
+- [Supabase Database Backups](https://supabase.com/docs/guides/platform/backups)
+- [Backup and Restore using the CLI](https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore)
+- [Restore to a new project — scope and omissions](https://supabase.com/docs/guides/platform/clone-project)
+
+## 2. Historical migration source recovery
+
+**Completed — source provenance.**
+
+All 14 remote migration history rows without a same-version file in the current branch now map to **8 unique recovered SQL sources**:
+
+- Six Production/Staging version pairs (12 remote history rows) have byte-identical SQL. Each pair has the exact same Git blob SHA and fetched content.
+- Two additional sources are Staging-only: the compliance/marketplace Storage bucket migration and the CREDI Spatial Assets migration.
+- The eight source files are archived under docs/recovered-sql-history/, outside supabase/migrations/. They cannot be treated by Supabase CLI as newly pending migrations.
+- The mapping, original branches, Git blob SHAs, file sizes and record relationships are in [the recovery manifest](recovered-sql-history/README.md).
+
+This proves source recovery and identity of the six version pairs. It does **not** prove the order in which the remote statements executed, that every statement succeeded, or that effects remain unchanged in the current catalog. The remaining effect verification belongs on local restored copies.
+
+## 3. Database drift still requiring reconciliation
+
+### Migration ledger
+
+- Production history: 231 rows.
+- Staging history: 252 rows.
+- Common version IDs: 219.
+- Production-only version IDs: 12.
+- Staging-only version IDs: 33.
+
+Do not force these counts into parity using bulk migration repair. History repair changes metadata, not schema. Every history entry needs a per-version effect classification after source and catalog evidence.
+
+### Current structural catalog
+
+| Catalog | Production | Staging |
+|---|---:|---:|
+| Public base tables | 165 | 179 |
+| Public RLS policies | 313 | 347 |
+| Public non-internal triggers | 79 | 80 |
+| Storage buckets | 5 | 6 |
+
+All 165 Production public tables were present in Staging. Staging retains 14 additional public tables: 13 LIVE Studio tables and product_spatial_assets. Preserve them; do not delete objects to produce artificial equality.
+
+### Priority technical findings
+
+| Priority | Domain | Observed condition | Required proof |
+|---|---|---|---|
+| P1 | CrediChat RLS | Several Staging policies resolve credichat_is_member to public helper without authenticated EXECUTE, while Production uses private helper | Restored authenticated/unauthenticated allow-deny matrix |
+| P1 | Call participants | Production participant policy passes call ID to helper whose first parameter is a conversation ID | Isolated call/conversation membership tests |
+| P1 | Affiliate attribution | Self-referral trigger is SECURITY DEFINER in Production and invoker-security in Staging | Test buyer, affiliate owner and unrelated identity under RLS |
+| P1 | Wallet journal | Journal validation trigger bodies differ in DELETE handling | Disposable balanced/unbalanced journal tests for INSERT/UPDATE/DELETE |
+| P1/P2 | LIVE product pinning | Staging checks product active/stock/vendor/store active; Production policies are less restrictive | Product decision plus owner/stock/store status matrix |
+| P2 | Affiliate/B2B access | Production has admin-read policy branches absent in Staging on some operational records | Explicit admin data-access decision |
+| P2 | Realtime | Production has an extra internal Realtime publication membership | Verify managed Supabase runtime requirements |
+| P2 | Spatial assets | Staging-only public 50 MiB bucket and owner policies | Preserve, inspect object inventory and decide privacy contract |
+
+There are also differences in 8 sets of indexes, 18 policy sets and 10 trigger sets (groups overlap), and 48 differences among 100 public function signatures by presence or body hash. Some hash differences are formatting-only; they are not automatically defects.
+
+See:
+- [Read-only catalog diff addendum](SUPABASE-READONLY-CATALOG-DIFF-ADDENDUM-2026-12-05.md)
+- [Migration correspondence map](MIGRATION-CORRESPONDENCE-MAP-2026-12-05.md)
+- [Safe migration and recovery runbook](SAFE-MIGRATION-RECOVERY-RUNBOOK-2026-12-05.md)
+
+## 4. Security and operational observations
+
+Supabase Advisor checks completed for the two projects; findings below are warnings to review, not confirmed exploits.
+
+### Production
+- Leaked-password protection is disabled.
+- Six SECURITY DEFINER RPCs are callable by authenticated users, including KYC identity submission, wallet refund and Chat group operations.
+- Four social tables have multiple permissive SELECT policies.
+
+### Staging
+- Nineteen SECURITY DEFINER functions are callable by authenticated users; this set includes negotiation/B2B award, wallet transfer/refund, Chat and operation timeline functions.
+- Two duplicate-index groups were reported (idempotency_keys, order_status_history).
+- Four social tables have multiple permissive SELECT policies.
+
+### Edge Function divergence
+
+| Function | Production | Staging | Source state |
+|---|---|---|---|
+| media-upload | Active v10, SHA be809987… | Active v5, SHA cf5506d6… | Repository source SHA ea6c12bb… is not identical to either deployed function |
+| kyc-upload | Active v3, SHA 30075c47… | Active v2, same SHA 30075c47… | Function deployed but not present in the current repository's supabase/functions tree |
+| health | Active v2, verify_jwt=false | Not listed | Repository has a health function source |
+
+Production's deployed media-upload code avoids rewriting an existing bucket on each upload and paginates private Storage usage. Staging's deployed v5 adds spatial-model uploads, but its existing-bucket branch calls updateBucket using the MIME allowlist for the current request context. This can narrow a bucket's configured MIME set during a normal upload. The current repository source also calls updateBucket in the upload hot path and does not include spatial-model support. This requires a reviewed canonical implementation; do not hot-deploy a quick change to either active project.
+
+The Staging and Production kyc-upload hashes match byte-for-byte, but the source is missing from the repository. Recover it into source control after review, including its import map and tests, before treating it as maintainable production code.
+
+## 5. Application, routes and automated tests
+
+### Route inventory
+
+ROUTE_REGISTRY.md is a schema/template, not a complete registry. It explicitly says routes must be generated from source and none are certified by the template. The next code-quality block must run the repository route/API audit, generate every App Router page, API route, webhook and server action into the registry, then annotate authentication, authorization, roles, data sensitivity, owner and test evidence.
+
+### Test coverage evidence
+
+- Unit tests exist for account access, database test runtime, LiveKit transport UI, LiveKit webhook, security hardening, social publishing, and R2 presigning.
+- The current Supabase integration test is a placeholder checking NODE_ENV; it does not prove a real database integration.
+- E2E specs exist for production read-only smoke, Staging environment preflight, chat media, security, LIVE API, operation observability and public journeys. Their presence does not mean they have passed.
+- The Staging E2E provisioner defaults to dry-run and uses explicitly marked synthetic identities and a zero-value order, but it writes multiple Auth/profile/chat/commerce/operation/LIVE metadata records when explicitly run with --apply. It must remain blocked until restoration proof and explicit approval.
+- The Production E2E spec is read-only and tests health/public GET routes only; it is not a Production write-test and must stay read-only.
+
+### Toolchain and documentation consistency
+
+The current package manifest specifies Next.js 16.5.0, React 19.2.8, TypeScript 6.0.3, Node 24 and npm 11. The README still advertises Next.js 16.3.x. Align documentation with the actual lockfile/runtime after CI verification; do not downgrade dependencies to match stale prose.
+
+## 6. LIVE, payments and media release gates
+
+### CREDI-LIVE
+
+- The Staging database has the 13 LIVE Studio module tables and the extra vote-mode trigger. Preserve them.
+- Migration 20261205210000_credi_live_studio_write_path_hardening.sql is not recorded as applied in either environment; the Staging live write path did not yet include all of its moderation restriction checks during prior catalog inspection.
+- 20261205230000_credi_live_webhook_idempotency.sql is not recorded as applied in either environment.
+- LiveKit project configuration exists, but no current real provider publish, audience playback, multi-guest, reconnect, webhook replay or recorded replay certification has been demonstrated here.
+- Cloudflare Stream delivery and provider secrets need separate verification. R2 must remain off.
+
+### Commerce, affiliate and finance
+
+- 20261201120000, 20261201130000 and 20261205220000 affiliate referral/commission guard migrations are not recorded in either environment.
+- Production-only settlement RPCs are financially sensitive and need separate review.
+- Stripe checkout handlers, webhook signatures, idempotency, refund flow, settlement and tax calculations need sandbox end-to-end verification with zero-value or test-mode instruments. No real charge or financial entry should be used as a readiness shortcut.
+
+## 7. Required execution gates
+
+| Gate | Exit evidence | Current status |
+|---|---|---|
+| G0 — Historical sources | 14 remote rows mapped to 8 archived SQL sources; six paired sources hash-identical | **Complete** |
+| G1 — Backups | Encrypted role/schema/data dumps, Storage object inventory/export, platform config export, SHA-256 manifest | **Blocked: not executed** |
+| G2 — Restore | Independent local restore of Production and Staging; integrity counts and application-level smoke | **Blocked: not executed** |
+| G3 — Catalog verification | RLS, functions, grants, defaults, triggers, constraints, indexes, Storage, Realtime diff against restored copies | **Partially inspected remotely; local restore pending** |
+| G4 — Canonical design | Per-version migration disposition; source-of-truth decisions for Chat, affiliate, wallet, LIVE and spatial controls | **Pending** |
+| G5 — Staging correction | Approved, incremental, reversible Staging-only migrations/functions; post-change re-audit | **Blocked** |
+| G6 — Isolated E2E | Two .test identities, direct conversation, synthetic operation trace, zero-value order, metadata-only LIVE fixture; real authenticated journey tests | **Blocked** |
+| G7 — Preview release | Exact commit successfully built/deployed, Preview Gate and critical E2E pass | **Blocked by Vercel build-rate-limit / Preview Gate** |
+| G8 — Production release | Separate reviewed release plan, backups, explicit authorization, canary and rollback | **Not authorized** |
+
+## 8. Current repository/CI snapshot
+
+- PR #124 is open and unmerged, head 3e997b0400b02bed078d15de540bfce77404b935.
+- At the latest check: Marketplace Security, Dependency Security, CodeQL and Secret Detection had succeeded; Marketplace CI was still in progress; Preview Gate was pending.
+- The Vercel status context reported build-rate-limit; the Vercel Deployments context separately reported success. Do not equate that deployment status with a passed Preview Gate.
+- No merge, production rollout or Supabase migration was performed by this report.
+
+## 9. Ordered closure plan
+
+1. Complete local encrypted PostgreSQL dumps from both existing projects; include roles and schemas/data, then produce SHA-256 checksums.
+2. Export a separate Storage object inventory and object bodies, plus platform config and Edge Function sources. Store secrets separately in a secret manager; report names, not values.
+3. Restore both DB backups into separate local Docker/Supabase targets and run structural plus row-count integrity checks. Never restore one environment over the other.
+4. Compare the archived historical SQL effects and all 12/33 cross-environment migration differences against those restored catalogs. Produce per-version dispositions: already present, partially present, absent, superseded or unsafe/needs review.
+5. Produce a canonical permission and behavior matrix for Chat, affiliate self-referral, KYC, Storage, wallet ledger/refund, Checkout, LIVE moderation and webhook idempotency.
+6. Build one canonical media-upload implementation from the better-supported Production safety behavior plus reviewed spatial support; move kyc-upload source into the repository. Add automated tests before deployment.
+7. Generate and complete ROUTE_REGISTRY.md; turn the placeholder database integration test into a true isolated Supabase/Postgres integration suite.
+8. Only after gates G1–G4 and explicit approval, apply reviewed incremental corrections to Staging, then re-audit it.
+9. Provision the synthetic Staging E2E fixtures only after Staging correction and restore proof; run complete commerce, affiliate, B2B, Chat, LIVE, payments test-mode, Storage and social journeys.
+10. Clear Vercel Preview rate limiting, pass Preview Gate and all CI/security checks, then prepare a separate Production change plan. No Production write is implied by any earlier gate.
+
+## Final invariants
+
+**Production remains read-only. Staging remains unchanged until restore proof and explicit authorization. All 14 Staging-only tables and the spatial bucket are preserved. R2 remains disabled. No E2E fixtures, migrations, history repairs, DDL, DML, Auth provisioning, real payments, wallet/settlement actions, LIVE provider operations or production deployment were performed as part of this audit.**
