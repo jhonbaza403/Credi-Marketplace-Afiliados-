@@ -184,6 +184,21 @@ La decisión provisional es **preservar las 14 tablas**, no limpiarlas. Las 13 t
 
 Formalizar cada objeto con migración versionada y políticas/índices/triggers/grants correspondientes. El bucket `product-spatial` y sus objetos/políticas requieren un plan Storage aparte. No promover a Production hasta certificar permisos, retención, acceso y flujo de carga.
 
+## 9A. Prueba de integración REST local
+
+El repositorio incluye una prueba de integración de solo lectura que consulta la tabla pública `categories` y comprueba que un cliente anónimo no obtenga filas de `kyc_cases` ni `wallet_ledger`. La prueba rechaza hosts remotos y solo acepta loopback en el puerto local 54321.
+
+Con la stack local ya iniciada y sus variables locales en el entorno de la terminal:
+
+```powershell
+$env:SUPABASE_TEST_URL = "http://127.0.0.1:54321"
+# Definir SUPABASE_TEST_ANON_KEY a partir del valor local de Supabase;
+# no pegarlo en el repositorio ni en este chat.
+npm run test:integration
+```
+
+No usar URL de Production o Staging. La suite no crea usuarios ni filas; solo realiza SELECTs. El comando requiere ambas variables y falla explícitamente si faltan. La prueba todavía debe ejecutarse en el entorno local y guardarse como evidencia antes de desbloquear E2E completo.
+
 ## 10. Criterios de desbloqueo E2E
 
 - Backup de ambos entornos creado y restaurado en local sin errores.
