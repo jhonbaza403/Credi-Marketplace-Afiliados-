@@ -13,12 +13,14 @@ function required(name) {
 }
 
 function deterministicUuid(name) {
-  const digest = createHash("sha1")
+  // UUIDv8 custom name-based identifier: SHA-256 is used instead of the SHA-1
+  // required by UUIDv5. The namespace and fixture key provide domain separation.
+  const digest = createHash("sha256")
     .update(UUID_NAMESPACE)
     .update(FIXTURE_KEY + ":" + name)
     .digest();
   const bytes = Buffer.from(digest.subarray(0, 16));
-  bytes[6] = (bytes[6] & 0x0f) | 0x50;
+  bytes[6] = (bytes[6] & 0x0f) | 0x80;
   bytes[8] = (bytes[8] & 0x3f) | 0x80;
   const hex = bytes.toString("hex");
   return [
