@@ -75,6 +75,17 @@ jobs:
             exit 1
           fi
 
+      - name: Set up Deno for Edge Functions
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+          cache: true
+
+      - name: Type-check Supabase Edge Functions
+        run: |
+          deno check --config supabase/functions/media-upload/deno.json supabase/functions/media-upload/index.ts
+          deno check --config supabase/functions/kyc-upload/deno.json supabase/functions/kyc-upload/index.ts
+
       - name: Validate repository contract
         shell: bash
         run: |
