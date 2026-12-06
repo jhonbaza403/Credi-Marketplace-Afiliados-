@@ -48,6 +48,8 @@ Esta es una condición obligatoria del checklist, no una recomendación:
 | `BLOCKED` | Un defecto o dependencia impide avanzar. |
 | `NOT_APPLICABLE` | Excepción justificada y aprobada; no sirve para ocultar brechas. |
 
+Cada criterio tiene además propietario/rol responsable, prioridad, dependencias, entornos válidos, SHA, fecha y revisor. El propietario queda como `UNASSIGNED` hasta que se asigne un responsable real. Las 23 jornadas enlazan los criterios que deben superarse en cada dimensión.
+
 **No se permite elevar estados por presencia de archivos.** Para `VERIFIED` se exige fuente, resultado, SHA, entorno y fecha. Para `CERTIFIED` se exige además revisor y referencia de aprobación.
 
 ## 5. Alcance de evaluación
