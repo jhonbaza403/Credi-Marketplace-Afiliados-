@@ -85,8 +85,8 @@ jobs:
           const peerPassword = crypto.randomBytes(32).toString("base64url");
           fs.appendFileSync(
             process.env.GITHUB_ENV,
-            "E2E_USER_PASSWORD=" + userPassword + "\\n" +
-            "E2E_PEER_PASSWORD=" + peerPassword + "\\n",
+            "E2E_USER_PASSWORD=" + userPassword + "\n" +
+            "E2E_PEER_PASSWORD=" + peerPassword + "\n",
             { encoding: "utf8", mode: 0o600 },
           );
           console.log("Generated fresh ephemeral passwords for the two reserved .test identities; values are not logged.");
