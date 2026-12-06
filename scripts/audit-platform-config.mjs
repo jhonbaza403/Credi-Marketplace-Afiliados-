@@ -27,6 +27,7 @@ const preview = readRequired(".github/workflows/preview-gate.yml");
 const security = readRequired(".github/workflows/security.yml");
 const stagingE2E = readRequired(".github/workflows/staging-e2e.yml");
 const stagingProvisioner = readRequired("scripts/provision-staging-e2e.mjs");
+const stagingMigrationParity = readRequired("scripts/check-staging-migration-parity.mjs");
 const stagingRunbook = readRequired("docs/E2E-STAGING-RUNBOOK.md");
 const stagingPreflight = readRequired("tests/e2e/staging-environment-preflight.spec.ts");
 const appUrl = readRequired("src/lib/app-url.ts");
@@ -80,6 +81,9 @@ assert(stagingE2E.includes("workflow_dispatch:"), "Staging E2E must support manu
 assert(stagingE2E.includes("cron:"), "Staging E2E must support scheduled execution");
 assert(stagingE2E.includes("environment: staging"), "Staging E2E must bind to the protected staging environment");
 assert(stagingE2E.includes("node scripts/provision-staging-e2e.mjs --apply"), "Staging E2E must provision dedicated fixtures before the heavy tests");
+assert(stagingE2E.includes("node scripts/check-staging-migration-parity.mjs"), "Staging E2E must enforce read-only migration parity before fixture provisioning");
+assert(stagingMigrationParity.includes("supabase@3.5.0") && stagingMigrationParity.includes(`"migration", "list"`), "Staging parity must use the pinned Supabase CLI migration list command");
+assert(stagingMigrationParity.includes("No migration, repair, push, or schema mutation was executed"), "Staging migration parity must remain read-only");
 assert(stagingE2E.includes("E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY"), "Staging E2E must inject a dedicated Staging service-role key into the provisioning step");
 assert(!stagingE2E.includes("E2E_STAGING_STORAGE_STATE_JSON"), "Staging E2E must create test sessions from dedicated accounts rather than static storage state");
 assert(stagingE2E.includes("E2E_STAGING_SUPABASE_PROJECT_REF"), "Staging E2E must explicitly select its Supabase project ref");
@@ -102,6 +106,7 @@ for (const secret of [
   "E2E_STAGING_SUPABASE_PROJECT_REF",
   "E2E_STAGING_SUPABASE_PUBLISHABLE_KEY",
   "E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY",
+  "E2E_STAGING_DATABASE_URL",
   "E2E_STAGING_USER_PASSWORD",
   "E2E_STAGING_PEER_PASSWORD",
 ]) {
