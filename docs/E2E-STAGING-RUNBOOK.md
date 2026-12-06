@@ -44,6 +44,14 @@ Never reuse production users, sessions, conversation IDs, LIVE rooms or financia
 
 The currently inspected Preview project `credi-preview-isolated` is active, but its applied migration history diverges from PR #124. The exact version lists and controlled reconciliation requirements are recorded in [STAGING-MIGRATION-RECONCILIATION-2026-12-05.md](./STAGING-MIGRATION-RECONCILIATION-2026-12-05.md). Do not run fixture provisioning until that drift has been reviewed and the read-only version parity gate passes.
 
+## Production destination — read-only E2E
+
+The verified Production Supabase project is `fusnmvmveqdzmzohhlzm` at `https://fusnmvmveqdzmzohhlzm.supabase.co`. The canonical app origin is `https://credi-marketplace-afiliados.vercel.app`. Both values are recorded in `config/credi-deployment-targets.json`; the Production health endpoint reports the public project ref actually used by the runtime.
+
+The separate `.github/workflows/production-e2e.yml` is a manual, read-only smoke. It verifies the canonical app origin, Production runtime mode, operational database, and exact Supabase project ref, plus public routes. It does not create test accounts, a conversation, a financial operation, a LIVE room, a message, or any payment. It deliberately does not require the former `E2E_BASE_URL`, `E2E_OPERATION_ID`, `E2E_LIVE_ROOM_ID` or `E2E_STORAGE_STATE_JSON` secrets: storing an administrator session in GitHub and seeding financial/LIVE fixtures into Production are not safe substitutes for isolated Staging E2E.
+
+The GitHub Environment `production` is created automatically the first time its workflow runs. Configure required reviewers and branch restrictions before dispatching it from the default branch. The workflow itself makes no writes.
+
 ## Fixture provisioning
 
 Before fixture provisioning, `scripts/check-staging-migration-parity.mjs` runs the pinned Supabase CLI 3.5.0 `migration list` against `E2E_STAGING_DATABASE_URL`. It compares local and remote migration version sets and fails closed on any mismatch. This is a read-only history query; it never runs `migration repair`, `db push`, `migration up`, or applies SQL. Supabase documents that migration history comparison uses the version timestamps; matching history does not, by itself, prove byte-for-byte SQL or schema equivalence.
