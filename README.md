@@ -54,11 +54,12 @@ El producto, catálogo, relación comercial, oferta, afiliación, reputación y 
 
 ## Stack canónico
 
-- **Next.js 16.3.x App Router**
-- **React 19**
-- **TypeScript**
+- **Next.js 16.5.0 App Router**
+- **React 19.2.8**
+- **TypeScript 6.0.3**
 - **Tailwind CSS 4**
-- **Node.js 24.x LTS / npm 11.x**
+- **Node.js 24.x / npm 11.19.1**
+- **Deno 2.x** para verificación de Supabase Edge Functions
 - **Supabase**: PostgreSQL, Auth, RLS, Storage y funciones
 - **Vercel**
 - **Stripe** para pagos cuando corresponda, sujeto a configuración de entorno y webhooks verificados
@@ -67,6 +68,8 @@ El producto, catálogo, relación comercial, oferta, afiliación, reputación y 
 Node.js 24 es el runtime objetivo del proyecto. Next.js 16 usa Turbopack de forma predeterminada para desarrollo y build, por lo que no se mantiene un script duplicado para activar Turbopack manualmente.
 
 No se utiliza Pages Router ni un backend .NET como parte de la aplicación principal. OpenNext no forma parte del despliegue de Vercel.
+
+La integración Supabase de prueba usa únicamente la stack local (`http://127.0.0.1:54321`) y una clave `anon` local. El comando `npm run test:integration` rechaza destinos remotos. No usarlo contra Production ni Staging.
 
 ## Arquitectura
 
