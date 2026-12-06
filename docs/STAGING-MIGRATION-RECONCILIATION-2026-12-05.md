@@ -14,7 +14,7 @@ Projects checked: Production and Staging both returned `ACTIVE_HEALTHY`. The tab
 
 ## 1. Repository migrations absent from Production
 
-These 29 local versions are not recorded as applied in Production. The `staging applied` column shows whether the same exact version is recorded in Staging.
+These 30 local versions are not recorded as applied in Production. The `staging applied` column shows whether the same exact version is recorded in Staging.
 
 | Version | Migration | Staging applied |
 |---|---|---|
@@ -78,7 +78,7 @@ Production has six recorded versions that do not exist as exact version prefixes
 - `20261126225559` — fix_kyc_private_storage_contract
 - `20261126225706` — fix_kyc_case_variable_ambiguity
 
-Staging has eight recorded versions absent from the repository branch:
+Staging has eight recorded versions absent from the repository branch and one same-version naming mismatch:
 
 - `20260924134300` — wallet_journals_and_refund_schema
 - `20260924134854` — settlement_account_bindings_base
@@ -114,7 +114,7 @@ Staging has eight recorded versions absent from the repository branch:
 - `20261203030943` — recorded as `20261202120000_credi_live_studio_modules`
 - `20261203031117` — live_studio_advisor_hardening
 
-The Staging list above is deliberately shown in full because some versions may be historical migrations that were renamed, retimestamped, superseded or omitted from the branch. They must be mapped to SQL content and resulting schema before any history repair.
+The eight missing versions and one naming mismatch above may be historical migrations that were renamed, retimestamped, superseded or omitted from the branch. They must be mapped to SQL content and resulting schema before any history repair.
 
 ## 4. Database advisor snapshot
 
