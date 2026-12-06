@@ -8,16 +8,19 @@ The workflow can be started manually or runs nightly at 03:35 UTC **after this w
 
 ## Required GitHub Environment configuration
 
-Create the GitHub Actions Environment named `staging`. Require approval for manual execution if the repository's deployment policy requires it. Configure these environment secrets:
+Create the GitHub Actions Environment named `staging`. The branch Preview origin and public Supabase target are already configured in Vercel for `feat/credi-livekit-multitransport-mainline-20261205`; the workflow loads these public values from `config/credi-deployment-targets.json`.
 
-- `E2E_STAGING_BASE_URL`: HTTPS URL for the Staging deployment, never production.
-- `E2E_STAGING_SUPABASE_URL`: HTTPS URL of the isolated Staging Supabase project.
-- `E2E_STAGING_SUPABASE_PROJECT_REF`: project ref for that same Staging Supabase project.
-- `E2E_STAGING_SUPABASE_PUBLISHABLE_KEY`: Staging project's publishable/anon key.
-- `E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY`: Staging-only service-role key. It is injected only into the preflight and fixture-provisioning steps, not exposed to browser tests.
-- `E2E_STAGING_DATABASE_URL`: dedicated Staging Postgres connection string. It is injected only into the read-only migration-history check and must identify the same project ref. Never use a Production connection string.
-- `E2E_STAGING_USER_PASSWORD`: password (at least 20 characters) for the dedicated first test account.
-- `E2E_STAGING_PEER_PASSWORD`: password (at least 20 characters) for the second test account.
+Only two GitHub Environment secrets remain necessary:
+
+- `E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY`: service-role key for the isolated Staging project only. It is injected only into the account/fixture provisioner step, never into browser E2E.
+- `E2E_STAGING_DATABASE_URL`: dedicated Postgres connection string for the same Staging project. It is injected only into the read-only migration-history comparison step.
+
+The workflow generates fresh random passwords for the two reserved accounts during each run. Passwords are written to the job environment without logging them and are not stored as permanent GitHub secrets. The provisioner updates passwords only on Auth users already marked `app_metadata.credi_staging_e2e=true`; it refuses to take over an unrelated account.
+
+The public Staging app and Supabase values are versioned in the deployment-target manifest. The same values have been created as branch-specific Preview variables in Vercel:
+`CREDI_STAGING_APP_URL`, `CREDI_STAGING_GIT_BRANCH`, `NEXT_PUBLIC_SUPABASE_URL`, and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. The publishable key is public by design and remains subject to RLS; it is not a service-role credential. A new Vercel Preview deployment is required for runtime code to receive changed environment variables.
+
+The remaining external prerequisite for the real audio/video E2E is `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` as server-only Vercel Preview variables scoped to this branch. Their values have not been supplied/configured by this workflow. Do not copy Production credentials or expose them through `NEXT_PUBLIC_*`.
 
 The fixture provisioner uses the reserved identities `credi-e2e-user@credi-marketplace.test` and `credi-e2e-peer@credi-marketplace.test`. These identities are created only in the explicitly selected Staging Auth project. The provisioner rejects the known production Supabase ref `fusnmvmveqdzmzohhlzm`, checks that the Supabase URL matches the supplied project ref and refuses any `.test`-domain mismatch.
 
@@ -25,16 +28,16 @@ Optionally configure the GitHub Environment variable `CREDI_PRODUCTION_URL` with
 
 ## Vercel Preview origin isolation
 
-Because the application enforces one canonical host, a Preview deployment needs an explicit branch-scoped Staging origin before it can serve the Staging workflow. In the Vercel project `credi-marketplace-afiliados`:
+Because the application enforces one canonical host, Staging uses a branch-scoped Preview origin. The four required Preview variables have already been created in Vercel for `feat/credi-livekit-multitransport-mainline-20261205`:
 
-1. Enable **Automatically expose System Environment Variables** so runtime code can compare `VERCEL_ENV` and `VERCEL_GIT_COMMIT_REF`.
-2. Add `CREDI_STAGING_APP_URL` in the **Preview** environment, scoped only to the exact Git branch `feat/credi-livekit-multitransport-mainline-20261205`. Use the HTTPS origin assigned to the isolated Staging Preview deployment.
-3. Add `CREDI_STAGING_GIT_BRANCH` in that same branch-specific Preview scope, with the exact branch value `feat/credi-livekit-multitransport-mainline-20261205`.
-4. Configure `NEXT_PUBLIC_SUPABASE_URL` as `https://<E2E_STAGING_SUPABASE_PROJECT_REF>.supabase.co` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` with that exact isolated Staging project's publishable key, scoped only to this Preview branch. This is the Supabase project the application itself must use; do not inherit Production Supabase values.
-5. Configure `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` as server-only **Preview** environment variables scoped to this same exact branch. The WebRTC call manager obtains ICE/TURN credentials from `/api/chat/turn`; without valid Twilio credentials the two-account audio/video test cannot establish calls. Do not prefix these credentials with `NEXT_PUBLIC_`, do not put them in the GitHub Actions environment, and do not reuse Production credentials.
-6. Set GitHub Environment secret `E2E_STAGING_BASE_URL` to the exact same HTTPS origin as `CREDI_STAGING_APP_URL`.
+- `CREDI_STAGING_APP_URL` → `https://credi-marketplace-afilia-git-6ec9d9-credi-marketplace-afiliados.vercel.app`
+- `CREDI_STAGING_GIT_BRANCH` → the exact branch name.
+- `NEXT_PUBLIC_SUPABASE_URL` → `https://yjxybhpubxhblfyfzlmk.supabase.co`.
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` → the active Staging publishable key from Supabase.
 
-The application resolves the alternate origin only when `VERCEL_ENV=preview` and `VERCEL_GIT_COMMIT_REF` exactly equals `CREDI_STAGING_GIT_BRANCH`. Other Preview branches and Production continue to use the canonical public domain. Create a new Preview deployment after changing Vercel environment variables; existing deployments do not inherit later environment-variable changes.
+System environment variables must remain exposed so runtime code can compare `VERCEL_ENV` and `VERCEL_GIT_COMMIT_REF`. The application resolves the alternate origin only when `VERCEL_ENV=preview` and `VERCEL_GIT_COMMIT_REF` exactly equals `CREDI_STAGING_GIT_BRANCH`. Other Preview branches and Production continue to use the canonical public domain.
+
+The current branch URL was discovered from a READY Vercel Preview deployment. The four variables have since been added; a fresh Preview build must pick them up. The real chat media E2E additionally needs `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` as server-only Preview variables for this same branch.
 
 Vercel documents branch-specific Preview variables and system variables in its official guides: [Environment variables](https://vercel.com/docs/environment-variables) and [System environment variables](https://vercel.com/docs/environment-variables/system-environment-variables).
 
