@@ -1,7 +1,7 @@
 name: Credi CodeQL SAST
 on:
   push:
-    branches: [main, develop]
+    branches: [main, develop, feat/credi-livekit-multitransport-mainline-20261205]
   pull_request:
     branches: [main]
   schedule:

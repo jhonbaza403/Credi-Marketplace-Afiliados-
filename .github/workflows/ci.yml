@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - develop
+      - feat/credi-livekit-multitransport-mainline-20261205
   pull_request:
     branches:
       - main
