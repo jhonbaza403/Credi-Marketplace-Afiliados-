@@ -117,6 +117,9 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
+      - name: Verify the Preview origin and Supabase project
+        run: npm run test:e2e:staging:preflight -- --reporter=line
+
       - name: Run Staging-tagged E2E journeys
         run: npm run test:e2e:staging -- --reporter=line
 
