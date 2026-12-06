@@ -40,7 +40,7 @@ jobs:
               CHECK_RUNS="$(gh api -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2026-03-10' "/repos/${REPOSITORY}/commits/${COMMIT_SHA}/check-runs")"
               # Use a deployment check only when the legacy Vercel commit status is absent.
               # Pending deployment statuses remain pending; comment-only checks are ignored.
-              VERCEL_CHECK="$(printf '%s' "${CHECK_RUNS}" | jq -c '[.check_runs[] | select(((.app.slug // "") | ascii_downcase) == "vercel") | select((((.name // "") | ascii_downcase) == "vercel" or ((.name // "") | ascii_downcase | startswith("vercel – credi-marketplace-afiliados")) or ((.name // "") | ascii_downcase | startswith("vercel - credi-marketplace-afiliados"))) and ((((.name // "") | ascii_downcase) | contains("comment")) | not))] | sort_by(.completed_at // .started_at // "") | last // {}')")
+              VERCEL_CHECK="$(printf '%s' "${CHECK_RUNS}" | jq -c '[.check_runs[] | select(((.app.slug // "") | ascii_downcase) == "vercel") | select((((.name // "") | ascii_downcase) == "vercel" or ((.name // "") | ascii_downcase | startswith("vercel – credi-marketplace-afiliados")) or ((.name // "") | ascii_downcase | startswith("vercel - credi-marketplace-afiliados"))) and ((((.name // "") | ascii_downcase) | contains("comment")) | not))] | sort_by(.completed_at // .started_at // "") | last // {}')"
               CHECK_STATUS="$(printf '%s' "${VERCEL_CHECK}" | jq -r '.status // ""')"
               CHECK_CONCLUSION="$(printf '%s' "${VERCEL_CHECK}" | jq -r '.conclusion // ""')"
               CHECK_URL="$(printf '%s' "${VERCEL_CHECK}" | jq -r '.html_url // ""')"
