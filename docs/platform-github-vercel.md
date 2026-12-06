@@ -38,11 +38,9 @@ La integración Git de Vercel es la encargada de crear los despliegues reales. E
 | Nombre | Uso | Política |
 | --- | --- | --- |
 | `VERCEL_TOKEN` | Workflow manual de administración Vercel | Opcional para CI estándar; crear como secret de repositorio/entorno, con acceso mínimo al scope `bazwjhon-2554s-projects` y al proyecto `credi-marketplace-afiliados` |
-| `E2E_STAGING_USER_PASSWORD` | Contraseña de la primera identidad de prueba Staging | Secret del GitHub Environment `staging`; cuenta reservada `.test`; no reutilizar en Producción |
-| `E2E_STAGING_PEER_PASSWORD` | Contraseña de la segunda identidad de prueba Staging | Secret del GitHub Environment `staging`; cuenta reservada `.test`; no reutilizar en Producción |
-| `E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY` | Aprovisionamiento idempotente de fixtures | Secret exclusivo de Staging; solo se inyecta al paso de aprovisionamiento |
-| `E2E_STAGING_DATABASE_URL` | Comparación de historial de migraciones | Secret exclusivo de Staging; solo se inyecta al paso de consulta de solo lectura |
-| `TWILIO_ACCOUNT_SID` / `TWILIO_AUTH_TOKEN` | TURN para audio/vídeo E2E | Variables server-only de Vercel Preview para la rama Staging; nunca incluir en logs ni `NEXT_PUBLIC_*` |
+| `E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY` | Aprovisionamiento idempotente de fixtures | Secret exclusivo del Environment `staging`; solo se inyecta al provisionador |
+| `E2E_STAGING_DATABASE_URL` | Comparación del historial de migraciones | Secret exclusivo del Environment `staging`; solo se inyecta al paso de consulta de solo lectura |
+| `TWILIO_ACCOUNT_SID` / `TWILIO_AUTH_TOKEN` | TURN para audio/vídeo E2E | Pendientes de configuración como variables server-only de Vercel Preview para la rama Staging; nunca incluir en logs ni `NEXT_PUBLIC_*` |
 
 `GITHUB_TOKEN` lo proporciona GitHub Actions a cada ejecución. No se debe crear manualmente un token con más permisos para sustituirlo. Los workflows deben conservar permisos mínimos por archivo.
 
