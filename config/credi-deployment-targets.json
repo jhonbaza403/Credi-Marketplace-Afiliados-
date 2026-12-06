@@ -1,0 +1,22 @@
+{
+  "production": {
+    "appUrl": "https://credi-marketplace-afiliados.vercel.app",
+    "supabaseUrl": "https://fusnmvmveqdzmzohhlzm.supabase.co",
+    "supabaseProjectRef": "fusnmvmveqdzmzohhlzm",
+    "environment": "production",
+    "writeEnabledE2E": false,
+    "sessionSecretsRequired": false,
+    "purpose": "manual read-only production health and public-route verification"
+  },
+  "staging": {
+    "appUrl": null,
+    "gitBranch": "feat/credi-livekit-multitransport-mainline-20261205",
+    "supabaseUrl": "https://yjxybhpubxhblfyfzlmk.supabase.co",
+    "supabaseProjectRef": "yjxybhpubxhblfyfzlmk",
+    "environment": "preview",
+    "writeEnabledE2E": true,
+    "migrationParityRequired": true,
+    "sessionSecretsRequired": true,
+    "purpose": "isolated synthetic integration fixtures and multi-account E2E"
+  }
+}
