@@ -9,7 +9,7 @@
     "purpose": "manual read-only production health and public-route verification"
   },
   "staging": {
-    "appUrl": null,
+    "appUrl": "https://credi-marketplace-afilia-git-6ec9d9-credi-marketplace-afiliados.vercel.app",
     "gitBranch": "feat/credi-livekit-multitransport-mainline-20261205",
     "supabaseUrl": "https://yjxybhpubxhblfyfzlmk.supabase.co",
     "supabaseProjectRef": "yjxybhpubxhblfyfzlmk",
@@ -17,6 +17,7 @@
     "writeEnabledE2E": true,
     "migrationParityRequired": true,
     "sessionSecretsRequired": true,
-    "purpose": "isolated synthetic integration fixtures and multi-account E2E"
+    "purpose": "isolated synthetic integration fixtures and multi-account E2E",
+    "supabasePublishableKey": "sb_publishable_FNI8YnN_ThfoDZyeI3q8Vg_LZ5jhK9D"
   }
 }
