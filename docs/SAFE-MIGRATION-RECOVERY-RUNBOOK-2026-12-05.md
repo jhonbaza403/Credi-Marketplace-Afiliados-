@@ -1,0 +1,144 @@
+# CREDI — procedimiento seguro de recuperación de drift (2026-12-05)
+
+**Estado: procedimiento preparado; NO ejecutado.** No ejecutar `db push`, `migration repair`, `db pull`, `apply_migration` ni E2E hasta cerrar las puertas de recuperación.
+
+## 0. Entornos autorizados
+
+| Uso | Proyecto | Regla |
+|---|---|---|
+| Captura Staging | `yjxybhpubxhblfyfzlmk` | Solo lectura remota durante captura |
+| Captura Production | `fusnmvmveqdzmzohhlzm` | Solo lectura, sin escritura en ningún momento |
+| Validación de restore | Supabase local en Docker, aislado | No usar los dos proyectos existentes como destino |
+
+No crear otro proyecto remoto Supabase. Los archivos de backup deben guardarse cifrados fuera del repositorio. No subir dumps de datos, roles, Auth ni documentos de usuarios a GitHub.
+
+## 1. Qué significan los 14 registros remotos
+
+Los 8 registros Staging y 6 Production sin archivo local exacto son **filas del historial remoto**, no necesariamente 14 cambios manuales independientes. Pueden representar migraciones eliminadas, renombradas, reversiones parciales o cambios cuyo SQL ya fue absorbido por otros archivos. No crear 14 archivos vacíos ni asumir que cada fila representa un DDL distinto.
+
+La fuente de verdad debe triangular:
+1. fila de historial y timestamp;
+2. SQL histórico recuperado de Git/artefactos/backup, si existe;
+3. catálogo actual del proyecto;
+4. diff entre catálogo remoto y shadow local reconstruido desde migraciones;
+5. efectos y permisos esperados.
+
+## 2. Preparación local sin vincular un destino por defecto
+
+Usar un checkout limpio de la rama del PR y verificar CLI/Docker:
+
+```powershell
+git status --short
+supabase --version
+docker version
+```
+
+Definir las connection strings localmente desde un gestor seguro o variables de entorno. No imprimirlas, pegarlas en chat, escribirlas en archivos versionados ni pasarlas como argumentos visibles en logs de CI.
+
+```powershell
+$env:CREDI_STAGING_DB_URL = Read-Host "Introduce la connection string de Staging"
+$env:CREDI_PRODUCTION_DB_URL = Read-Host "Introduce la connection string de Production"
+```
+
+No usar `supabase link` en esta fase. `--db-url` identifica explícitamente el origen y reduce el riesgo de apuntar por error al proyecto equivocado.
+
+## 3. Puerta A — respaldos previos a cualquier diff de esquema
+
+Para cada proyecto, ejecutar localmente y en directorios privados separados. No commitear los archivos:
+
+```powershell
+supabase db dump --db-url $env:CREDI_STAGING_DB_URL -f staging-roles.sql --role-only
+supabase db dump --db-url $env:CREDI_STAGING_DB_URL -f staging-schema.sql
+supabase db dump --db-url $env:CREDI_STAGING_DB_URL -f staging-data.sql --use-copy --data-only -x "storage.buckets_vectors" -x "storage.vector_indexes"
+
+supabase db dump --db-url $env:CREDI_PRODUCTION_DB_URL -f production-roles.sql --role-only
+supabase db dump --db-url $env:CREDI_PRODUCTION_DB_URL -f production-schema.sql
+supabase db dump --db-url $env:CREDI_PRODUCTION_DB_URL -f production-data.sql --use-copy --data-only -x "storage.buckets_vectors" -x "storage.vector_indexes"
+```
+
+Validar tamaño, fecha, checksums SHA-256, ausencia de errores y acceso restringido a los archivos. Conservarlos cifrados. No basta con que el comando termine: restaurar cada conjunto en una instancia Postgres/Supabase local aislada y comprobar tablas, constraints, funciones, políticas, triggers, roles y recuentos de datos de control.
+
+**Límites del dump:** no equivale a una copia integral de todo el producto Supabase. Storage objects, configuración de Auth/proveedores, secretos, Edge Functions, configuración Realtime y otros ajustes de plataforma requieren exportación/registro y restauración separados. Los buckets y la publicación Realtime se verifican por APIs/catálogos específicos. No afirmar recuperación integral hasta probar también esos componentes necesarios.
+
+La prueba de restauración debe ser independiente para Staging y Production. No restaurar Production encima de Staging ni viceversa. Si no se puede restaurar con éxito, detener el plan.
+
+## 4. Fase 1A — diff de Staging, sin aplicar DDL
+
+Con Docker y el shadow DB local disponibles:
+
+```powershell
+supabase db diff --db-url $env:CREDI_STAGING_DB_URL --use-pg-delta -f hotfix_staging_catalog_drift
+```
+
+El diff compara el esquema remoto con el shadow DB construido aplicando las migraciones locales. Es un diff agregado de estado, no una recuperación cronológica de las ocho filas históricas. Puede incluir diferencias de múltiples migraciones y proponer operaciones destructivas. Revisar el archivo línea por línea; nunca ejecutarlo automáticamente.
+
+Complementar con consultas específicas para:
+- `public`, `private`, `auth`, `storage` y extensiones permitidas;
+- columnas, tipos, defaults, constraints y secuencias;
+- índices, políticas RLS, triggers, funciones, vistas y ACL;
+- `storage.buckets`, políticas de `storage.objects`, objetos almacenados y límites MIME;
+- publicaciones Realtime y miembros de `supabase_realtime`;
+- roles, grants y default privileges.
+
+El motor legacy migra puede omitir cambios de publicaciones, buckets de Storage y vistas `security_invoker`; por eso se usa pg-delta si la versión instalada lo soporta y se realizan las verificaciones específicas aunque el diff no muestre cambios.
+
+## 5. Fase 1B — diff de Production, solo lectura
+
+Ejecutar de forma independiente, sin cambiar `supabase/config.toml` ni enlazar el proyecto por defecto:
+
+```powershell
+supabase db diff --db-url $env:CREDI_PRODUCTION_DB_URL --use-pg-delta -f hotfix_production_catalog_drift
+```
+
+Production permanece sin escrituras. No ejecutar `db push`, `migration repair`, `db pull`, SQL DDL, seed ni provisionamiento contra Production.
+
+Las dos funciones de liquidación exclusivas de Production son críticas: capturar definición, dependencias, ACL, propietario, search_path, llamadas y tablas afectadas. No recrearlas automáticamente a partir del diff sin revisión financiera y de seguridad.
+
+## 6. Clasificación y generación de migraciones históricas
+
+Cada sentencia de diff debe etiquetarse como:
+- `ADD`: objeto ausente del shadow y presente en remoto;
+- `ALTER`: definición diferente;
+- `DROP`: objeto local esperado que falta en remoto (no aplicar sin demostrar que es intencional);
+- `ACL/RLS`: permisos/políticas;
+- `PLATFORM`: buckets, objetos, Auth, Realtime o configuración no capturada de forma fiable por el diff.
+
+Crear archivos SQL solo después de separar cambios que ya están representados por migraciones locales. No duplicar objetos, no borrar objetos exclusivos de Staging y no copiar RPC financieros a ciegas. El SQL recuperado debe ser idempotente cuando sea razonable, tener precondiciones explícitas y pruebas de regresión.
+
+## 7. Puerta B — normalización del historial
+
+No editar directamente `supabase_migrations.schema_migrations`. No corregir el nombre LIVE cambiando filas manualmente.
+
+`supabase migration repair --status applied` inserta una fila en el historial remoto; no ejecuta ni verifica el SQL. Solo se puede usar después de demostrar, con catálogo y definición exacta, que el efecto completo de esa migración ya existe. Si la versión/name mismatch tiene el mismo timestamp pero etiqueta distinta, documentar el caso y probar el comportamiento de CLI en un clon local antes de decidir cualquier reparación.
+
+No reparar las 30 entradas Production como bloque. Cada versión requiere una evidencia y una decisión individual. Production no recibe escrituras durante este proyecto de reconciliación.
+
+## 8. Puerta C — Staging después de backup y revisión
+
+Solo después de:
+- restauración local demostrada;
+- diffs clasificados y revisados;
+- SQL histórico recuperado o reconstruido y revisado;
+- objetos exclusivos de Staging formalizados;
+- migraciones locales reproducibles desde cero;
+- aprobación explícita del usuario.
+
+Aplicar primero en un destino local desechable y después diseñar un plan de Staging con pasos pequeños, snapshot previo y rollback documentado. No usar `supabase db push` sobre el Staging actual hasta tener un plan exacto por versión, porque podría ejecutar operaciones destructivas o duplicar DDL. E2E sigue bloqueado hasta verificar la paridad posterior y la capacidad de recuperación.
+
+## 9. Decisión sobre las 14 tablas exclusivas de Staging
+
+La decisión provisional es **preservar las 14 tablas**, no limpiarlas. Las 13 tablas LIVE y `product_spatial_assets` son parte del trabajo funcional que se está auditando. No eliminarlas por diferencias de paridad.
+
+Formalizar cada objeto con migración versionada y políticas/índices/triggers/grants correspondientes. El bucket `product-spatial` y sus objetos/políticas requieren un plan Storage aparte. No promover a Production hasta certificar permisos, retención, acceso y flujo de carga.
+
+## 10. Criterios de desbloqueo E2E
+
+- Backup de ambos entornos creado y restaurado en local sin errores.
+- Diff Staging/Production archivado y revisado.
+- SQL original o reconstrucción documentada para los 14 registros remotos.
+- Catálogo completo y políticas/ACL comparadas.
+- Historial sin discrepancias no explicadas.
+- Staging actualizado y re-auditado con evidencia.
+- E2E limitado a Staging, con fixtures sintéticos y secretos de Staging.
+
+Hasta cumplirlos, E2E permanece bloqueado y Production permanece sin escritura.
