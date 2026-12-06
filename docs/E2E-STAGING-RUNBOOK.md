@@ -20,7 +20,21 @@ Create the GitHub Actions Environment named `staging`. Require approval for manu
 
 The fixture provisioner uses the reserved identities `credi-e2e-user@credi-marketplace.test` and `credi-e2e-peer@credi-marketplace.test`. These identities are created only in the explicitly selected Staging Auth project. The provisioner rejects the known production Supabase ref `fusnmvmveqdzmzohhlzm`, checks that the Supabase URL matches the supplied project ref and refuses any `.test`-domain mismatch.
 
-Optionally configure the environment variable `CREDI_PRODUCTION_URL` to the canonical production origin. The workflow also blocks the known production origin `https://credi-marketplace-afiliados.vercel.app` if that variable is absent.
+Optionally configure the GitHub Environment variable `CREDI_PRODUCTION_URL` with any additional production origin. The workflow always blocks the known production origin `https://credi-marketplace-afiliados.vercel.app`, even when the optional variable is set.
+
+## Vercel Preview origin isolation
+
+Because the application enforces one canonical host, a Preview deployment needs an explicit branch-scoped Staging origin before it can serve the Staging workflow. In the Vercel project `credi-marketplace-afiliados`:
+
+1. Enable **Automatically expose System Environment Variables** so runtime code can compare `VERCEL_ENV` and `VERCEL_GIT_COMMIT_REF`.
+2. Add `CREDI_STAGING_APP_URL` in the **Preview** environment, scoped only to the exact Git branch `feat/credi-livekit-multitransport-mainline-20261205`. Use the HTTPS origin assigned to the isolated Staging Preview deployment.
+3. Add `CREDI_STAGING_GIT_BRANCH` in that same branch-specific Preview scope, with the exact branch value `feat/credi-livekit-multitransport-mainline-20261205`.
+4. Configure that branch's Preview Supabase public URL/key to the same isolated Supabase project whose ref is supplied to the GitHub Staging Environment. Do not copy Production database credentials or payment secrets into this Preview scope.
+5. Set GitHub Environment secret `E2E_STAGING_BASE_URL` to the exact same HTTPS origin as `CREDI_STAGING_APP_URL`.
+
+The application resolves the alternate origin only when `VERCEL_ENV=preview` and `VERCEL_GIT_COMMIT_REF` exactly equals `CREDI_STAGING_GIT_BRANCH`. Other Preview branches and Production continue to use the canonical public domain. Create a new Preview deployment after changing Vercel environment variables; existing deployments do not inherit later environment-variable changes.
+
+Vercel documents branch-specific Preview variables and system variables in its official guides: [Environment variables](https://vercel.com/docs/environment-variables) and [System environment variables](https://vercel.com/docs/environment-variables/system-environment-variables).
 
 Never reuse production users, sessions, conversation IDs, LIVE rooms or financial operation IDs. Do not copy production Auth users or service-role credentials into Staging.
 
