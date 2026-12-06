@@ -91,7 +91,28 @@ Staging has eight recorded versions absent from the repository branch:
 
 Staging also records version `20261203030943` under the name `20261202120000_credi_live_studio_modules`, while the repository uses the same version prefix with the name `credi_live_studio_modules`. Treat this as a naming/history mismatch that requires SQL and schema inspection, not as proof that the migration is absent.
 
-## 4. Database advisor snapshot
+## 4. Public-schema table inventory difference
+
+The read-only public table inventory found 165 Production tables and 179 Staging tables. Every Production public table was also present in Staging; no Production-only public table was found. Staging has these 14 additional tables:
+
+- `public.product_spatial_assets`
+- `public.chat_live_guest_invites`
+- `public.chat_live_guests`
+- `public.chat_live_polls`
+- `public.chat_live_poll_options`
+- `public.chat_live_poll_votes`
+- `public.chat_live_questions`
+- `public.chat_live_moderation_actions`
+- `public.chat_live_moderation_restrictions`
+- `public.chat_live_scenes`
+- `public.chat_live_scene_sources`
+- `public.chat_live_recordings`
+- `public.chat_live_metric_events`
+- `public.chat_live_metric_snapshots`
+
+All listed public tables in both projects had RLS enabled. This table-name inventory does not compare columns, constraints, indexes, policies, grants, triggers, functions, Storage objects or Realtime publication membership. In particular, the extra Staging tables align with the spatial/LIVE feature work and must not be discarded just to force table counts to match.
+
+## 5. Database advisor snapshot
 
 ### Production
 
@@ -107,7 +128,7 @@ Staging also records version `20261203030943` under the name `20261202120000_cre
 
 The warnings require inspection of function bodies, caller contracts, grants, RLS policy predicates and migrations. Do not blanket-revoke RPCs or drop indexes: some SECURITY DEFINER functions may be intentional, and some indexes may be needed for production workloads not yet exercised.
 
-## 5. Safe reconciliation sequence
+## 6. Safe reconciliation sequence
 
 1. Take and verify schema/data backups for both existing projects before DDL. Keep Production read-only during this work.
 2. Retrieve every SQL file implicated above from the branch and identify any historical SQL that exists only in applied Staging/Production histories.
@@ -117,6 +138,6 @@ The warnings require inspection of function bodies, caller contracts, grants, RL
 6. Apply only reviewed, idempotent changes to Staging, then verify schema/catalog state and rerun the read-only migration parity gate.
 7. Only after Staging parity and backup verification, continue with E2E fixture provisioning. Production migration planning is a separate, reviewed release and must not be coupled to test seeding.
 
-## 6. What was not changed
+## 7. What was not changed
 
 This inspection was read-only. No SQL, migration, seed, Auth user, conversation, payment, wallet ledger, LIVE provider session, or Production data was written. Do not run `migration repair`, `db push`, `migration up`, or fixture provisioning until the reconciliation plan has been reviewed and backups verified.
