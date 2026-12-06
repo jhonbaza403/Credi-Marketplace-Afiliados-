@@ -104,7 +104,8 @@ for (const secret of [
 ]) {
   assert(stagingE2E.includes(`secrets.${secret}`), `Staging E2E must require its dedicated secret: ${secret}`);
 }
-assert(stagingE2E.includes('target.origin === production.origin'), "Staging E2E must reject the canonical production origin");
+assert(stagingE2E.includes("productionOrigins.has(target.origin)"), "Staging E2E must reject the canonical production origin");
+assert(stagingE2E.includes('"https://credi-marketplace-afiliados.vercel.app"'), "Staging E2E must always block the known canonical production origin");
 assert(stagingE2E.includes('target.protocol !== "https:"'), "Staging E2E must require HTTPS");
 assert(stagingE2E.includes("npm run test:e2e:staging"), "Staging E2E workflow must execute the Staging-only test tier");
 assert(!ci.includes("production-e2e.yml"), "CI must not depend on the retired production-targeted E2E workflow");
