@@ -357,7 +357,7 @@ function makeRepositoryReport(scan) {
     "",
     "- Workflows GitHub Actions: **" + count(".github/workflows/") + "**.",
     "- Scripts bajo scripts/: **" + count("scripts/") + "**.",
-    "- Auditorías existentes: estructura, rutas/API, menú, entorno, configuración de plataforma, seguridad y migraciones Supabase.",
+    "- Auditorías existentes: estructura, inventarios, preparación de ecosistema, rutas/API, menú, entorno, configuración de plataforma, seguridad y migraciones Supabase.",
     "- Documentación bajo docs/: **" + count("docs/") + "** archivos.",
     "",
     "Los documentos de arquitectura, auditorías, hardening, CREDI 100M, LIVE, Social, migraciones y compliance son referencias complementarias. Las afirmaciones de estado deben contrastarse con el código y los checks actuales; los snapshots históricos no deben confundirse con el estado del día.",
