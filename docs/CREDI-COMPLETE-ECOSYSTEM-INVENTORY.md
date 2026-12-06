@@ -6,9 +6,9 @@ Este informe se genera desde el árbol físico completo del repositorio; no se l
 
 ## 1. Alcance físico detectado
 
-- Archivos: **895**.
+- Archivos: **898**.
 - Directorios: **366**.
-- Entradas totales: **1261**.
+- Entradas totales: **1264**.
 - App Router: **207** archivos fuente.
 - Features bajo src/features: **10** áreas (account, affiliate, ai, auth, marketing, marketplace, payments, recommendation, social, subscriptions).
 - Migraciones activas: **252**; históricas: **4**.
@@ -21,10 +21,10 @@ Este informe se genera desde el árbol físico completo del repositorio; no se l
 |---|---:|---:|---:|
 | .github | 11 | 1 | 12 |
 | (root) | 21 | 9 | 30 |
-| config | 2 | 0 | 2 |
-| docs | 50 | 5 | 55 |
+| config | 3 | 0 | 3 |
+| docs | 51 | 5 | 56 |
 | public | 8 | 2 | 10 |
-| scripts | 14 | 0 | 14 |
+| scripts | 15 | 0 | 15 |
 | sdk | 3 | 4 | 7 |
 | src | 478 | 333 | 811 |
 | supabase | 287 | 9 | 296 |
@@ -54,8 +54,8 @@ Este informe se genera desde el árbol físico completo del repositorio; no se l
 | Pruebas unitarias y setup | 8 | 0 |
 | Pruebas de integración | 1 | 0 |
 | Workflows | 9 | 0 |
-| Scripts | 14 | 0 |
-| Documentación | 50 | 5 |
+| Scripts | 15 | 0 |
+| Documentación | 51 | 5 |
 | Assets públicos | 8 | 2 |
 
 ### Superficies creadas que el resumen anterior no enumeraba individualmente
