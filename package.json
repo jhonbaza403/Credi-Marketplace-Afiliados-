@@ -31,7 +31,8 @@
     "test:e2e:ci": "playwright test --grep-invert '@staging|@production'",
     "test:e2e:staging": "playwright test --grep @staging --grep-invert @preflight",
     "test:e2e:staging:preflight": "playwright test tests/e2e/staging-environment-preflight.spec.ts",
-    "test:e2e:production": "playwright test --grep @production"
+    "test:e2e:production": "playwright test --grep @production",
+    "test:integration": "node -e \"if (!process.env.SUPABASE_TEST_URL || !process.env.SUPABASE_TEST_ANON_KEY) { console.error('Set SUPABASE_TEST_URL and SUPABASE_TEST_ANON_KEY for local Supabase only.'); process.exit(2); }\" && vitest run tests/integracion"
   },
   "dependencies": {
     "@google/genai": "2.24.0",
