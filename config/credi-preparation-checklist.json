@@ -1,0 +1,2855 @@
+{
+  "schemaVersion": "1.0.0",
+  "checklistId": "CREDI-MASTER-PREPARATION-CHECKLIST",
+  "product": "CREDI — ecosistema internacional de comercio y conexión social",
+  "snapshotDate": "2026-12-05",
+  "sourceBranch": "feat/credi-operational-intelligence-foundation-20261205",
+  "purpose": "Comprobar preparación integrada, segura y sostenible mediante las tres dimensiones de trazabilidad ya establecidas: código; seguridad y datos; recorrido de usuario.",
+  "readiness": "NOT_READY",
+  "readinessRule": "La preparación global la determina el gate crítico más débil. No se promedian dimensiones para ocultar un bloqueo crítico.",
+  "dimensions": [
+    {
+      "id": "code",
+      "name": "Código e implementación",
+      "purpose": "Demostrar que las capacidades inventariadas existen como implementaciones coherentes, se conectan entre dominios y conservan compatibilidad.",
+      "proves": [
+        "cobertura real del inventario",
+        "integración entre UI, API, servicios y proveedores",
+        "contratos y dependencias coherentes",
+        "ausencia de regresiones o pérdida de capacidades"
+      ],
+      "sources": [
+        "docs/CREDI-COMPLETE-ECOSYSTEM-INVENTORY.md",
+        "docs/CREDI-TRACEABILITY-MODEL.md",
+        "ROUTE_REGISTRY.md",
+        "docs/CREDI-INTELLIGENCE-GRAPH.md"
+      ]
+    },
+    {
+      "id": "security_data",
+      "name": "Seguridad, datos e integridad",
+      "purpose": "Demostrar que cada acceso y operación protege identidades, permisos, datos personales, límites entre usuarios/empresas y consistencia financiera.",
+      "proves": [
+        "autenticación y autorización por rol/propiedad",
+        "RLS y aislamiento de tenant",
+        "validación, privacidad y minimización",
+        "integridad, idempotencia, auditoría y recuperación de datos"
+      ],
+      "sources": [
+        "docs/ECOSYSTEM-GOVERNANCE.md",
+        "docs/MODULE-READINESS-REGISTER-2026-12-05.md",
+        "docs/CREDI-OPERATIONAL-EVENT-INGESTION.md"
+      ]
+    },
+    {
+      "id": "user_journey",
+      "name": "Recorrido de usuario y operación de extremo a extremo",
+      "purpose": "Demostrar que cada persona puede completar los recorridos reales, incluidos errores, reintentos, resultados visibles y soporte.",
+      "proves": [
+        "jornadas completas y observables",
+        "pruebas ejecutadas sobre un SHA y entorno concretos",
+        "integraciones externas en sandbox y luego con aprobación",
+        "operación sostenible: capacidad, soporte, coste, recuperación y continuidad"
+      ],
+      "sources": [
+        "config/credi-journey-contracts.json",
+        "docs/CREDI-TRACEABILITY-MODEL.md",
+        "docs/MODULE-READINESS-REGISTER-2026-12-05.md"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "integrated",
+      "name": "Integración",
+      "definition": "Los módulos y proveedores completan operaciones coherentes entre dominios y conservan contratos, identidad de operación y estados."
+    },
+    {
+      "id": "secure",
+      "name": "Seguridad y confianza",
+      "definition": "Cada lectura, escritura, dato y operación respeta identidad, permisos, privacidad, aislamiento, integridad y auditoría."
+    },
+    {
+      "id": "sustainable",
+      "name": "Sostenibilidad",
+      "definition": "La plataforma puede operar con fiabilidad, soporte, capacidad, recuperación, cumplimiento y costes medibles."
+    }
+  ],
+  "statusModel": {
+    "allowed": [
+      "NOT_ASSESSED",
+      "IMPLEMENTATION_FOUND",
+      "IN_PROGRESS",
+      "EVIDENCE_PENDING",
+      "VERIFIED",
+      "CERTIFIED",
+      "BLOCKED",
+      "NOT_APPLICABLE"
+    ],
+    "initialStatus": "EVIDENCE_PENDING",
+    "promotionRules": {
+      "IMPLEMENTATION_FOUND": "Existe una implementación o contrato observado; no demuestra ejecución.",
+      "VERIFIED": "Existe evidencia reproducible para un SHA y entorno, con resultado y fecha.",
+      "CERTIFIED": "Además de VERIFIED, pasa el gate de extremo a extremo y tiene revisión/aprobación responsable.",
+      "BLOCKED": "Hay un fallo o dependencia que impide completar el criterio.",
+      "NOT_APPLICABLE": "Solo se permite con justificación, alcance y aprobación; nunca para ocultar una carencia."
+    },
+    "evidenceRequiredForVerified": [
+      "source",
+      "result",
+      "commitSha",
+      "environment",
+      "verifiedAt"
+    ],
+    "evidenceRequiredForCertified": [
+      "source",
+      "result",
+      "commitSha",
+      "environment",
+      "verifiedAt",
+      "reviewer",
+      "approvalReference"
+    ]
+  },
+  "preservationPolicy": {
+    "mandatory": true,
+    "rules": [
+      "No borrar, sustituir, ocultar ni desactivar una función existente solo porque esté incompleta o no certificada.",
+      "Antes de modificar una capacidad, registrar su ruta, API, servicio, tabla, migración, contrato, consumidor y pruebas.",
+      "Toda sustitución requiere paridad funcional documentada, compatibilidad hacia atrás cuando aplique, migración reversible y aprobación.",
+      "Toda modificación requiere pruebas de regresión del módulo afectado y de los recorridos dependientes.",
+      "Las migraciones remotas, cambios destructivos, activación de R2, movimientos financieros y promociones de producción requieren autorización explícita y backup verificable.",
+      "Los modos Preview/test deben estar aislados de producción; no usar datos ni credenciales productivas para pruebas.",
+      "Una capacidad pendiente debe mostrarse como pendiente/bloqueada, no simularse como disponible."
+    ],
+    "protectedAreas": [
+      "social",
+      "marketplace",
+      "affiliate",
+      "b2b",
+      "chat",
+      "live",
+      "payments",
+      "wallet",
+      "escrow",
+      "tax",
+      "kyc",
+      "kyb",
+      "reputation",
+      "inventory",
+      "flex",
+      "locker",
+      "notifications",
+      "developer",
+      "oauth",
+      "ai",
+      "automation",
+      "analytics",
+      "internationalization",
+      "mobile",
+      "admin",
+      "support"
+    ]
+  },
+  "repositoryBaseline": {
+    "sourceDocuments": [
+      "docs/CREDI-COMPLETE-ECOSYSTEM-INVENTORY.md",
+      "docs/MODULE-READINESS-REGISTER-2026-12-05.md",
+      "docs/CREDI-TRACEABILITY-MODEL.md"
+    ],
+    "note": "Estados heredados del registro de madurez existente; no son certificaciones de este checklist.",
+    "documentedDomainStates": [
+      {
+        "domain": "CREDI SOCIAL",
+        "state": "PARTIAL"
+      },
+      {
+        "domain": "CREDI MARKET / COMMERCE",
+        "state": "PARTIAL"
+      },
+      {
+        "domain": "CREDI AFFILIATE",
+        "state": "PARTIAL"
+      },
+      {
+        "domain": "CREDI BUSINESS / B2B",
+        "state": "PARTIAL"
+      },
+      {
+        "domain": "CREDI CHAT",
+        "state": "PARTIAL"
+      },
+      {
+        "domain": "CREDI LIVE / STUDIO",
+        "state": "BLOCKED",
+        "knownGap": "emisión, transporte, grabación, webhook y reproducción real por certificar"
+      },
+      {
+        "domain": "CREDI PAY / STRIPE",
+        "state": "PARTIAL"
+      },
+      {
+        "domain": "WALLET / ESCROW / SETTLEMENT",
+        "state": "PARTIAL"
+      },
+      {
+        "domain": "TRUST / KYC / KYB / REPUTATION",
+        "state": "PARTIAL"
+      },
+      {
+        "domain": "INVENTORY / CREDI-FLEX / LOCKER",
+        "state": "FOUNDATION_PRESENT"
+      },
+      {
+        "domain": "CREDI INTELLIGENCE / AI",
+        "state": "FOUNDATION_PRESENT",
+        "knownGap": "la migración de la timeline ampliada/RPC no se ha aplicado; productores no están conectados en todos los dominios"
+      },
+      {
+        "domain": "NOTIFICATIONS / GROWTH / MARKETING",
+        "state": "FOUNDATION_PRESENT"
+      },
+      {
+        "domain": "DEVELOPER PLATFORM / OAUTH / API",
+        "state": "FOUNDATION_PRESENT"
+      },
+      {
+        "domain": "MOBILE / INTERNATIONAL / ACCESSIBILITY",
+        "state": "NOT_CERTIFIED"
+      },
+      {
+        "domain": "CAPACITY 20M / 100M",
+        "state": "NOT_CERTIFIED"
+      }
+    ]
+  },
+  "journeyAssessments": [
+    {
+      "journeyId": "IDENTITY-001",
+      "name": "Registro e inicio de sesión",
+      "domain": "IDENTITY",
+      "documentedBaseline": "NOT_ASSESSED",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "SOCIAL-001",
+      "name": "Publicar contenido social",
+      "domain": "CREDI_SOCIAL",
+      "documentedBaseline": "PARTIAL",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "COMMERCE-001",
+      "name": "Descubrir producto y completar compra",
+      "domain": "MARKETPLACE",
+      "documentedBaseline": "PARTIAL",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "PAYMENTS-001",
+      "name": "Pago, confirmación y conciliación",
+      "domain": "FINANCIAL",
+      "documentedBaseline": "PARTIAL",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "B2B-001",
+      "name": "Solicitud de cotización y selección de oferta",
+      "domain": "CREDI_B2B",
+      "documentedBaseline": "PARTIAL",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "LIVE-001",
+      "name": "Publicar y consumir comercio LIVE",
+      "domain": "CREDI_LIVE",
+      "documentedBaseline": "BLOCKED",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "CHAT-001",
+      "name": "Conversación y envío de contenido multimedia",
+      "domain": "CREDI_CHAT",
+      "documentedBaseline": "PARTIAL",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "SELLER-001",
+      "name": "Crear y publicar un producto para vender",
+      "domain": "MARKETPLACE_SELLER",
+      "documentedBaseline": "PARTIAL",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "AFFILIATE-001",
+      "name": "Atribuir una venta y calcular una comisión de afiliado",
+      "domain": "CREDI_AFFILIATE",
+      "documentedBaseline": "PARTIAL",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "WALLET-001",
+      "name": "Consultar Wallet y gestionar una operación de Escrow",
+      "domain": "FINANCIAL_WALLET_ESCROW",
+      "documentedBaseline": "PARTIAL",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "TRUST-001",
+      "name": "Verificar identidad y empresa (KYC/KYB)",
+      "domain": "TRUST_COMPLIANCE",
+      "documentedBaseline": "PARTIAL",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "B2B-002",
+      "name": "Negociar una oferta y convertirla en orden B2B",
+      "domain": "CREDI_B2B",
+      "documentedBaseline": "PARTIAL",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "INVENTORY-001",
+      "name": "Consultar previsión, inventario y disponibilidad logística",
+      "domain": "SUPPLY_INVENTORY",
+      "documentedBaseline": "FOUNDATION_PRESENT",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "DISPUTES-001",
+      "name": "Abrir una disputa, adjuntar evidencia y resolverla",
+      "domain": "TRUST_DISPUTES",
+      "documentedBaseline": "PARTIAL",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "DEVELOPER-001",
+      "name": "Registrar una aplicación, conceder OAuth y configurar webhooks",
+      "domain": "DEVELOPER_PLATFORM",
+      "documentedBaseline": "FOUNDATION_PRESENT",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "AUTOMATION-001",
+      "name": "Supervisar un agente y ejecutar una automatización gobernada",
+      "domain": "CREDI_INTELLIGENCE_AUTOMATION",
+      "documentedBaseline": "FOUNDATION_PRESENT",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "MARKETING-001",
+      "name": "Crear una campaña y publicar creatividades comerciales",
+      "domain": "GROWTH_MARKETING",
+      "documentedBaseline": "FOUNDATION_PRESENT",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "REPUTATION-001",
+      "name": "Consultar reputación y registrar una valoración",
+      "domain": "TRUST_REPUTATION",
+      "documentedBaseline": "PARTIAL",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "GLOBAL-001",
+      "name": "Descubrir mercados y aplicar contexto internacional",
+      "domain": "GLOBAL_COMMERCE",
+      "documentedBaseline": "NOT_CERTIFIED",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "DISCOVERY-001",
+      "name": "Buscar y descubrir productos y servicios",
+      "domain": "MARKETPLACE_DISCOVERY",
+      "documentedBaseline": "NOT_ASSESSED",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "FULFILLMENT-001",
+      "name": "Gestionar una orden desde venta hasta seguimiento",
+      "domain": "ORDER_FULFILLMENT",
+      "documentedBaseline": "NOT_ASSESSED",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "CREDIT-AI-001",
+      "name": "Consultar señales de riesgo y decisiones asistidas de crédito",
+      "domain": "CREDI_CREDIT_AI",
+      "documentedBaseline": "FOUNDATION_PRESENT",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    },
+    {
+      "journeyId": "SUPPLY-AI-001",
+      "name": "Pronosticar demanda y emparejar proveedores",
+      "domain": "CREDI_SUPPLY_AI",
+      "documentedBaseline": "FOUNDATION_PRESENT",
+      "dimensionStatus": {
+        "code": "EVIDENCE_PENDING",
+        "security_data": "EVIDENCE_PENDING",
+        "user_journey": "EVIDENCE_PENDING"
+      },
+      "status": "NOT_CERTIFIED",
+      "evidence": [],
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
+    }
+  ],
+  "checks": [
+    {
+      "id": "CODE-001",
+      "dimension": "code",
+      "title": "Integridad del inventario físico",
+      "acceptanceCriteria": "Todo archivo, directorio, ruta, handler, migración, prueba, workflow, SDK, función Edge, asset y script relevante está inventariado; la generación no oculta ni elimina componentes existentes.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "inventory:check",
+        "manifiesto completo",
+        "diff del árbol"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "CODE-002",
+      "dimension": "code",
+      "title": "Registro de rutas y contratos",
+      "acceptanceCriteria": "Las páginas y Route Handlers se relacionan con el archivo fuente, método HTTP, dominio, protección esperada y estado real de validación.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "ROUTE_REGISTRY.md",
+        "auditoría de rutas",
+        "pruebas por método"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-001"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "CODE-003",
+      "dimension": "code",
+      "title": "Trazabilidad de las 23 jornadas",
+      "acceptanceCriteria": "Las 23 jornadas declaradas conectan UI, API, pruebas y referencias de datos; no hay IDs ausentes ni rutas de referencia rotas.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "traceability:audit",
+        "config/credi-journey-contracts.json",
+        "lista de archivos comprobados"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-001",
+        "CODE-002"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "CODE-004",
+      "dimension": "code",
+      "title": "Integración entre dominios",
+      "acceptanceCriteria": "Las transiciones Social→Discovery→Product→Cart→Checkout→Payment→Order→Fulfillment→Review/Dispute y las rutas B2B, Affiliate, Wallet, LIVE y Chat comparten contratos e identificadores coherentes cuando corresponda.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "pruebas E2E multi-dominio",
+        "contratos API",
+        "evidencia de correlación"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-003"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "CODE-005",
+      "dimension": "code",
+      "title": "Compatibilidad API y SDK",
+      "acceptanceCriteria": "Las APIs, OAuth, webhooks y SDK JavaScript/Python/TypeScript mantienen contratos versionados, errores consistentes y compatibilidad documentada.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "OpenAPI/contratos",
+        "pruebas de contrato",
+        "pruebas SDK"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-003"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "CODE-006",
+      "dimension": "code",
+      "title": "Compatibilidad de datos y migraciones",
+      "acceptanceCriteria": "Los cambios de esquema son revisados, ordenados y compatibles; no rompen consumidores existentes ni eliminan datos/columnas sin sustitución y aprobación.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "auditoría de migraciones",
+        "schema diff",
+        "plan de expansión/contracción"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-003"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "CODE-007",
+      "dimension": "code",
+      "title": "Preservación de funciones implementadas",
+      "acceptanceCriteria": "No se elimina, reemplaza, desactiva ni degrada una capacidad existente sin inventario previo, análisis de impacto, sustituto funcional equivalente, pruebas de regresión y aprobación documentada.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "inventario antes/después",
+        "matriz de compatibilidad",
+        "pruebas de regresión"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-001",
+        "CODE-003"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "CODE-008",
+      "dimension": "code",
+      "title": "Resiliencia entre servicios y proveedores",
+      "acceptanceCriteria": "Cada integración externa tiene adaptador, timeout, manejo de fallos, retry con límites, idempotencia y fallback apropiado sin simular éxito.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "pruebas de fallos",
+        "contratos de adaptador",
+        "logs de ejecución minimizados"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-004",
+        "SEC-007"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "CODE-009",
+      "dimension": "code",
+      "title": "Configuración por entorno",
+      "acceptanceCriteria": "Preview, test y producción tienen configuración separada; los modos de prueba no pueden escribir accidentalmente en servicios productivos.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "matriz de variables por entorno",
+        "auditoría de configuración",
+        "prueba de aislamiento"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-009"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "CODE-010",
+      "dimension": "code",
+      "title": "Release reproducible y reversible",
+      "acceptanceCriteria": "Cada versión enlaza commit SHA, artefactos, checks, despliegue, estrategia de rollback y compatibilidad hacia atrás.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "workflow CI/CD",
+        "Preview del SHA exacto",
+        "registro de release/rollback"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-009"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "CODE-011",
+      "dimension": "code",
+      "title": "Observabilidad de dependencias",
+      "acceptanceCriteria": "Se identifican dependencias internas/externas, propietarios, puntos de fallo y señales de salud por módulo, API y recorrido.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "grafo de dependencias",
+        "health checks",
+        "inventario de proveedores"
+      ],
+      "blockingForLaunch": false,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P2",
+      "dependencyIds": [
+        "CODE-010"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "CODE-012",
+      "dimension": "code",
+      "title": "Rendimiento y capacidad",
+      "acceptanceCriteria": "Se definen objetivos y pruebas medibles para usuarios concurrentes, tráfico, eventos, chat, espectadores LIVE, media egress y colas; no se infiere capacidad por arquitectura.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "pruebas de carga",
+        "p95/p99 y tasa de errores",
+        "consumo/coste por carga"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-011"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "SEC-001",
+      "dimension": "security_data",
+      "title": "Identidad y sesiones",
+      "acceptanceCriteria": "Registro, login, recuperación, sesiones, MFA cuando corresponda, cierre y revocación se prueban para anónimo, usuario, vendedor, afiliado, empresa y administrador.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "matriz de roles",
+        "pruebas positivas y negativas",
+        "evidencia de sesión"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "SEC-002",
+      "dimension": "security_data",
+      "title": "Autorización, propiedad y privilegios",
+      "acceptanceCriteria": "Cada endpoint y acción valida rol, permiso, recurso, propietario y contexto empresarial en servidor; ocultar controles en UI no cuenta como protección.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "matriz endpoint/rol",
+        "pruebas IDOR/BOLA",
+        "revisión de guards"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-001"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "SEC-003",
+      "dimension": "security_data",
+      "title": "RLS y aislamiento multi-tenant",
+      "acceptanceCriteria": "Políticas RLS se prueban con usuarios y empresas distintos, incluyendo lecturas, escrituras, RPC, Storage y operaciones privilegiadas.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "pruebas SQL RLS",
+        "matriz tenant A/B",
+        "revisión RPC y grants"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-001",
+        "SEC-002"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "SEC-004",
+      "dimension": "security_data",
+      "title": "Validación y protección de entradas",
+      "acceptanceCriteria": "Payloads, archivos, tipos MIME, cuotas, límites, tamaño, formatos, consultas y parámetros se validan en servidor; se prueban abuso y cargas maliciosas seguras.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "pruebas de esquema",
+        "pruebas de límites",
+        "auditoría de cargas"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-002"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "SEC-005",
+      "dimension": "security_data",
+      "title": "Privacidad y minimización",
+      "acceptanceCriteria": "Datos personales, documentos KYC/KYB, tokens, secretos, prompts, mensajes, direcciones y metadatos sensibles se clasifican, minimizan, protegen y retienen según política.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "inventario de datos",
+        "pruebas de redacción",
+        "política de retención/borrado"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-003"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "SEC-006",
+      "dimension": "security_data",
+      "title": "Integridad financiera",
+      "acceptanceCriteria": "Órdenes, pagos, comisiones, Wallet, Escrow, saldos, refunds, settlement e impuestos conservan invariantes, doble entrada donde aplique, idempotencia y conciliación.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "ledger balanceado",
+        "pruebas de concurrencia",
+        "conciliación sandbox"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-002",
+        "SEC-003",
+        "SEC-007"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "SEC-007",
+      "dimension": "security_data",
+      "title": "Webhooks y mensajería de proveedor",
+      "acceptanceCriteria": "Las firmas, timestamps, replay, duplicados, orden tardío, reintentos, dead-letter y origen del evento se verifican antes de cambiar estados.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "pruebas de firma",
+        "pruebas replay/duplicados",
+        "receipts de entrega"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-004"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "SEC-008",
+      "dimension": "security_data",
+      "title": "Seguridad de migraciones y copias",
+      "acceptanceCriteria": "Antes de cualquier migración remota hay backup verificable, diff, secuencia, prueba Preview, plan de rollback y autorización; se comprueba restauración.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "backup validado",
+        "reconciliación migration catalog",
+        "restore drill"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-001",
+        "SEC-009"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "SEC-009",
+      "dimension": "security_data",
+      "title": "Secretos y cadena de suministro",
+      "acceptanceCriteria": "No hay secretos en código, logs, cliente o artefactos; dependencias, licencias, alertas, SBOM y workflow permissions son revisados.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "secret scan",
+        "CodeQL/SCA",
+        "permisos mínimos CI"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "SEC-010",
+      "dimension": "security_data",
+      "title": "Auditoría y trazabilidad",
+      "acceptanceCriteria": "Acciones administrativas, agentes, cambios de permisos y operaciones sensibles tienen actor, finalidad, fecha, outcome, correlation ID y SHA sin exponer payload sensible.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "agent_action_audit",
+        "operation_events",
+        "pruebas de acceso a auditoría"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-001"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "SEC-011",
+      "dimension": "security_data",
+      "title": "Abuso y disponibilidad segura",
+      "acceptanceCriteria": "Se aplican rate limits, cuotas, protección anti-spam, detección de automatización abusiva y límites de coste por usuario/tenant/proveedor.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "pruebas rate-limit",
+        "políticas de cuota",
+        "alertas y límites"
+      ],
+      "blockingForLaunch": false,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P2",
+      "dependencyIds": [
+        "SEC-004",
+        "SEC-009"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "SEC-012",
+      "dimension": "security_data",
+      "title": "Cumplimiento internacional",
+      "acceptanceCriteria": "País, moneda, idioma, impuestos, protección al consumidor, KYC/KYB, pagos y residencia/retención de datos se habilitan por jurisdicción con reglas revisadas.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "matriz país/producto",
+        "revisión legal/tributaria",
+        "pruebas de localización"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-005",
+        "SEC-006"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "SEC-013",
+      "dimension": "security_data",
+      "title": "Controles de IA y automatización",
+      "acceptanceCriteria": "Agentes usan permisos mínimos, herramientas autorizadas, presupuesto, evaluaciones, aprobación humana y bloqueo de movimientos financieros o cambios privilegiados no autorizados.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "matriz tool/role",
+        "evaluaciones y límites",
+        "registros de aprobación"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-001",
+        "SEC-002",
+        "SEC-010"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "JOURNEY-001",
+      "dimension": "user_journey",
+      "title": "Cobertura real de las 23 jornadas",
+      "acceptanceCriteria": "Cada jornada tiene inicio, pasos, resultados, permisos, estados de error, salida/recuperación y evidencia E2E ligada al mismo SHA y entorno.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "23 contratos",
+        "E2E por recorrido",
+        "artefactos y SHA"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-003",
+        "SEC-001",
+        "SEC-002",
+        "SEC-003"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "JOURNEY-002",
+      "dimension": "user_journey",
+      "title": "Experiencia accesible y consistente",
+      "acceptanceCriteria": "Las tareas principales son completables en móvil y escritorio; navegación, formularios, estados vacíos, errores, carga, idioma, moneda y accesibilidad están probados.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "pruebas responsive",
+        "pruebas accesibilidad",
+        "pruebas i18n/l10n"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-001",
+        "SEC-004"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "JOURNEY-003",
+      "dimension": "user_journey",
+      "title": "Finalización de operaciones comerciales",
+      "acceptanceCriteria": "Comprador, vendedor y empresa pueden completar operaciones de principio a fin, ver el estado correcto y recibir confirmaciones sin estados fantasma ni dobles cargos.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "E2E comprador/vendedor/B2B",
+        "eventos y recibos",
+        "pruebas idempotencia"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-004",
+        "SEC-006",
+        "SEC-007"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "JOURNEY-004",
+      "dimension": "user_journey",
+      "title": "Social y conexión real",
+      "acceptanceCriteria": "Crear, publicar, seguir, reaccionar, comentar, compartir, reportar, bloquear y moderar funcionan con permisos y persistencia reales donde la función esté comprometida.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "E2E social",
+        "pruebas de privacidad",
+        "pruebas de moderación"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-004",
+        "SEC-002",
+        "SEC-005"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "JOURNEY-005",
+      "dimension": "user_journey",
+      "title": "LIVE, Chat y multimedia",
+      "acceptanceCriteria": "Token, sala, roles, invitados, audiencia, moderación, transporte, subida, almacenamiento, reproducción y fallos de red se validan; capacidades no listas permanecen claramente desactivadas, no simuladas.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "E2E LIVE/Chat",
+        "prueba real de emisión/reproducción",
+        "certificación de almacenamiento"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-008",
+        "SEC-005",
+        "SEC-007"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "JOURNEY-006",
+      "dimension": "user_journey",
+      "title": "Operación de soporte y administración",
+      "acceptanceCriteria": "Administradores y soporte pueden investigar, resolver, escalar y auditar incidencias sin privilegios excesivos ni acceso innecesario a datos.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "runbooks",
+        "journeys admin/support",
+        "pruebas RBAC"
+      ],
+      "blockingForLaunch": false,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P2",
+      "dependencyIds": [
+        "SEC-002",
+        "SEC-010"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "JOURNEY-007",
+      "dimension": "user_journey",
+      "title": "Continuidad y recuperación",
+      "acceptanceCriteria": "Se prueban backup, restauración, recuperación ante fallo de proveedor, degradación controlada, rollback de release y comunicación de incidentes.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "restore drill",
+        "failover/rollback drill",
+        "runbook de incidentes"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-010",
+        "SEC-008"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "JOURNEY-008",
+      "dimension": "user_journey",
+      "title": "Sostenibilidad de coste y operación",
+      "acceptanceCriteria": "Se miden coste por orden, usuario activo, evento y minuto LIVE; límites, presupuestos, alertas y propietarios mantienen el servicio económicamente operable.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "unit economics",
+        "dashboards de coste",
+        "presupuestos y alertas"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-012",
+        "SEC-011"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "JOURNEY-009",
+      "dimension": "user_journey",
+      "title": "Objetivos de servicio y soporte",
+      "acceptanceCriteria": "Cada módulo crítico tiene SLO/SLI, umbrales, horario/propietario de soporte, escalamiento y objetivos de recuperación acordes al riesgo.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "SLO/SLI",
+        "on-call/owners",
+        "runbooks y escalamiento"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-011",
+        "JOURNEY-007"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "JOURNEY-010",
+      "dimension": "user_journey",
+      "title": "Proveedores externos y continuidad",
+      "acceptanceCriteria": "Stripe, Supabase, Vercel, LiveKit, Cloudflare Stream, correo y demás proveedores tienen health checks, cuotas, planes de contingencia y pruebas sandbox.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "matriz proveedor/función",
+        "pruebas sandbox",
+        "plan de contingencia"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-008",
+        "SEC-007"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    },
+    {
+      "id": "JOURNEY-011",
+      "dimension": "user_journey",
+      "title": "Go-live por fases y reversibilidad",
+      "acceptanceCriteria": "La activación es gradual, con feature flags/entornos, criterios go/no-go, seguimiento post-release y rollback; funciones aún no certificadas no se presentan como disponibles.",
+      "appliesTo": "ALL_23_JOURNEYS_AND_SHARED_SERVICES",
+      "evidenceRequired": [
+        "plan de release",
+        "gates firmados",
+        "rollback probado"
+      ],
+      "blockingForLaunch": true,
+      "status": "EVIDENCE_PENDING",
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-010",
+        "JOURNEY-007"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
+    }
+  ],
+  "goLiveGate": {
+    "required": true,
+    "decision": "NO_GO",
+    "requirements": [
+      "Todos los criterios críticos de las tres dimensiones están CERTIFIED.",
+      "Las 23 jornadas tienen evidencia E2E aprobada para el mismo commit SHA y el entorno de liberación.",
+      "No hay bloqueos críticos/altos de seguridad, integridad financiera, privacidad o migración.",
+      "El estado de cada proveedor requerido está validado; los flujos financieros se prueban en sandbox y se concilian.",
+      "Backup y restauración están demostrados para datos críticos; el rollback de release está probado.",
+      "SLO/SLI, capacidad, coste unitario, alertas, soporte, runbooks y responsables están definidos.",
+      "Las diferencias entre inventario, rutas, esquema y despliegue están reconciliadas.",
+      "La aprobación del release y de las operaciones protegidas está registrada."
+    ],
+    "prohibitedShortcuts": [
+      "No usar un promedio de puntuaciones para aprobar un gate bloqueado.",
+      "No inferir pruebas aprobadas por encontrar archivos de test.",
+      "No inferir funciones operativas por encontrar páginas, APIs, tablas o semillas SQL.",
+      "No aprobar por un Preview diferente al SHA que se pretende liberar."
+    ]
+  }
+}

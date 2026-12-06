@@ -6,6 +6,8 @@ CREDI Intelligence Control Center (CICC) es la capa central de observabilidad, a
 
 El alcance es extensible: los dominios actuales son el primer catálogo, no un límite del producto. Nuevos países, monedas, verticales comerciales, canales, servicios, agentes y capacidades se incorporan mediante contratos versionados y adaptadores explícitos.
 
+La interfaz `/admin/intelligence` ya incluye el primer panel de actividad operativa de solo lectura. Su endpoint `/api/admin/intelligence/overview` consulta la timeline `operation_events` mediante una RPC que valida el rol de administrador. El panel se actualiza cada 30 segundos y deja visible el estado pendiente cuando la migración/RPC no está instalada. No implica que todos los dominios ya estén emitiendo eventos ni sustituye la certificación de los productores.
+
 ## Principios de arquitectura
 
 1. **Un plano de control, muchos dominios:** Social, Marketplace, LIVE, B2B, Chat, Payments, Identity, Trust, Logistics, Developer Platform y nuevos dominios conservan límites y propietarios claros.

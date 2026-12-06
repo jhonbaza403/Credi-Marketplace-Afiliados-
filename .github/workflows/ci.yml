@@ -188,6 +188,9 @@ jobs:
       - name: Link code, security/data and user journey evidence
         run: npm run traceability:audit
 
+      - name: Audit CREDI master preparation checklist
+        run: npm run preparation:check
+
       - name: Build CREDI Intelligence dependency and impact graph
         env:
           CREDI_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}

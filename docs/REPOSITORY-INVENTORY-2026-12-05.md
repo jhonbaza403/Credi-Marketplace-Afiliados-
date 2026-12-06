@@ -7,33 +7,33 @@ Objetivo: una fuente de inventario para todas las áreas del repositorio; no imp
 
 ## 1. Estructura física detectada
 
-- Archivos: **885**.
-- Directorios: **362**.
-- Entradas (archivos + directorios): **1247**.
-- Archivos de src/: **474**.
-- Archivos de docs/: **47**.
-- Archivos de scripts/: **13**.
-- Archivos de supabase/: **286**.
-- Archivos de tests/: **20**.
+- Archivos: **898**.
+- Directorios: **366**.
+- Entradas (archivos + directorios): **1264**.
+- Archivos de src/: **478**.
+- Archivos de docs/: **51**.
+- Archivos de scripts/: **15**.
+- Archivos de supabase/: **287**.
+- Archivos de tests/: **21**.
 - Archivos de public/: **8**.
 
 | Área raíz | Archivos |
 |---|---:|
 | .github | 11 |
 | (root) | 21 |
-| config | 2 |
-| docs | 47 |
+| config | 3 |
+| docs | 51 |
 | public | 8 |
-| scripts | 13 |
+| scripts | 15 |
 | sdk | 3 |
-| src | 474 |
-| supabase | 286 |
-| tests | 20 |
+| src | 478 |
+| supabase | 287 |
+| tests | 21 |
 
 ## 2. Aplicación y rutas
 
 - Páginas App Router detectadas: **105**.
-- Route Handlers detectados: **92**.
+- Route Handlers detectados: **94**.
 - Archivos de convenciones de App Router (layout, loading, error, not-found, etc.): **5**.
 - Registro detallado: ../ROUTE_REGISTRY.md.
 
@@ -63,7 +63,7 @@ La lista anterior es un mapa de dominios a verificar, no una declaración de que
 
 ## 4. Datos y Supabase
 
-- Migraciones activas en supabase/migrations/: **251** archivos.
+- Migraciones activas en supabase/migrations/: **252** archivos.
 - Migraciones históricas en supabase/legacy-migrations/: **4** archivos.
 - Pruebas SQL en supabase/tests/: **23** archivos.
 - Prefijos de migración duplicados detectados por nombre: **0**.
@@ -73,7 +73,7 @@ Los prefijos repetidos, si existen, deben compararse con historial remoto antes 
 ## 5. Pruebas
 
 - E2E: **12** archivos de prueba.
-- Unitarias: **6** archivos de prueba.
+- Unitarias: **7** archivos de prueba.
 - Integración TypeScript/JavaScript: **1** archivos de prueba.
 - SQL Supabase: **23** archivos.
 
@@ -82,9 +82,9 @@ El número de archivos no equivale al número de casos ni demuestra cobertura de
 ## 6. Automatización y documentación
 
 - Workflows GitHub Actions: **9**.
-- Scripts bajo scripts/: **13**.
-- Auditorías existentes: estructura, rutas/API, menú, entorno, configuración de plataforma, seguridad y migraciones Supabase.
-- Documentación bajo docs/: **47** archivos.
+- Scripts bajo scripts/: **15**.
+- Auditorías existentes: estructura, inventarios, preparación de ecosistema, rutas/API, menú, entorno, configuración de plataforma, seguridad y migraciones Supabase.
+- Documentación bajo docs/: **51** archivos.
 
 Los documentos de arquitectura, auditorías, hardening, CREDI 100M, LIVE, Social, migraciones y compliance son referencias complementarias. Las afirmaciones de estado deben contrastarse con el código y los checks actuales; los snapshots históricos no deben confundirse con el estado del día.
 
@@ -118,12 +118,13 @@ Este bloque es una fotografía externa de GitHub tomada durante la auditoría; d
 
 ## 10. Cambios propuestos tras el snapshot inicial
 
-La auditoría generó dos pull requests de trabajo; ambos permanecen como borradores y no están integrados en `main`:
+La auditoría mantiene tres pull requests de trabajo, todos en borrador y sin integrar en `main`:
 
 | PR | Alcance | Estado y límites |
 |---|---|---|
 | [#125 — inventario verificable](https://github.com/jhonbaza403/Credi-Marketplace-Afiliados-/pull/125) | Generador, `ROUTE_REGISTRY.md`, documentación integral, matriz de madurez y gate de drift en CI | Draft; inventario/contratos/estáticos aprobados en las ejecuciones observadas; CI completo sigue pendiente. Preview de Vercel bloqueado por límite del proveedor |
-| [#126 — interacción social](https://github.com/jhonbaza403/Credi-Marketplace-Afiliados-/pull/126) | Me gusta con sesión/RLS/rate limit, estadísticas y compartir enlaces externos desde las tarjetas del muro | Draft; ESLint, TypeScript, unitarias y controles de seguridad pasaron en una ejecución anterior; el SHA posterior sigue en CI. Preview de Vercel bloqueado por el mismo límite |
+| [#126 — interacción social](https://github.com/jhonbaza403/Credi-Marketplace-Afiliados-/pull/126) | Me gusta con sesión/RLS/rate limit, estadísticas y compartir enlaces externos desde las tarjetas del muro | Draft; no fusionada; validar el SHA actual, E2E y Preview antes de integrar |
+| [#127 — inteligencia operativa e inventario completo](https://github.com/jhonbaza403/Credi-Marketplace-Afiliados-/pull/127) | Ingesta firmada de eventos que reutiliza `operation_events`; manifiesto completo de archivos/superficies y registro de brechas de CREDI | Draft y apilada sobre #125; migración sin aplicar. CI/seguridad deben pasar para el SHA final. Vercel Preview bloqueado por límite del proveedor |
 
 ### Dependencia obligatoria antes de integrar
 
@@ -134,4 +135,4 @@ PR #126 agrega `POST /api/social/likes` y un flujo de página/compartir que no e
 3. No fusionar PR #126 con una comprobación `inventory:check` desactualizada.
 4. Si Vercel sigue con el límite de builds, mantener Preview sin certificar y no sustituirlo por una aprobación manual.
 
-Este estado registra propuestas, no funciones ya disponibles en producción.
+La guía [CREDI-COMPLETE-ECOSYSTEM-INVENTORY.md](CREDI-COMPLETE-ECOSYSTEM-INVENTORY.md) y el [manifiesto completo](CREDI-REPOSITORY-FILE-MANIFEST.json) enumeran las superficies físicas del repositorio. Este estado registra propuestas, no funciones ya disponibles en producción.
