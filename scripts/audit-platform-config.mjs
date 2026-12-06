@@ -27,7 +27,7 @@ const preview = readRequired(".github/workflows/preview-gate.yml");
 const security = readRequired(".github/workflows/security.yml");
 const stagingE2E = readRequired(".github/workflows/staging-e2e.yml");
 const stagingProvisioner = readRequired("scripts/provision-staging-e2e.mjs");
-const stagingRunbook = readRequired("docs/E2E-STAGING-RUNBOOK.md");
+const stagingRunbook = readRequired("docs/E2E-STAGING-RUNBOOK.md");\nconst stagingPreflight = readRequired("tests/e2e/staging-environment-preflight.spec.ts");
 const appUrl = readRequired("src/lib/app-url.ts");
 const proxy = readRequired("src/proxy.ts");
 const admin = readRequired(".github/workflows/vercel-platform-admin.yml");
@@ -115,6 +115,9 @@ assert(pkg.scripts?.["test:e2e:staging:preflight"]?.includes("staging-environmen
 assert(pkg.scripts?.["test:e2e:staging"]?.includes("--grep-invert @preflight"), "Staging domain suite must not rerun or bypass the preflight");
 assert(stagingRunbook.includes("sb-<project_ref>-auth-token"), "Staging runbook must document Supabase cookie project-ref verification");
 assert(stagingRunbook.includes("before any connector/catalog/finance/LIVE journey runs"), "Staging runbook must require fail-closed preflight ordering");
+assert(stagingPreflight.includes('sb-${expectedProjectRef}-auth-token') && stagingPreflight.includes("otherSupabaseAuthCookies"), "Staging preflight must validate the authenticated cookie project ref without reading token values");
+assert(stagingPreflight.includes("@staging @preflight"), "Staging preflight must be excluded from the fast CI tier and isolated from the nine domain journeys");
+assert(stagingRunbook.includes("after this workflow file is present on the repository's default branch"), "Staging runbook must clarify workflow_dispatch/schedule default-branch availability");
 assert(!ci.includes("production-e2e.yml"), "CI must not depend on the retired production-targeted E2E workflow");
 assert(admin.includes("secrets.VERCEL_TOKEN"), "Vercel administration workflow must require a dedicated VERCEL_TOKEN secret");
 assert(admin.includes('VERCEL_SCOPE: "bazwjhon-2554s-projects"'), "Vercel administration workflow must use the configured project scope");
