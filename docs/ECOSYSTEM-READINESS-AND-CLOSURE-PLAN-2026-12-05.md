@@ -134,7 +134,7 @@ ROUTE_REGISTRY.md is now a source-generated static snapshot at commit `9f29f2836
 
 ### Toolchain and documentation consistency
 
-The current package manifest specifies Next.js 16.5.0, React 19.2.8, TypeScript 6.0.3, Node 24 and npm 11. The README still advertises Next.js 16.3.x. Align documentation with the actual lockfile/runtime after CI verification; do not downgrade dependencies to match stale prose.
+The current package manifest specifies Next.js 16.5.0, React 19.2.8, TypeScript 6.0.3, Node 24 and npm 11. A new `test:integration` script requires `SUPABASE_TEST_URL` and `SUPABASE_TEST_ANON_KEY` and targets only loopback `localhost:54321`; regular unit CI skips the suite without those variables. Align README documentation with the actual lockfile/runtime after CI verification; do not downgrade dependencies to match stale prose.
 
 ## 6. LIVE, payments and media release gates
 
