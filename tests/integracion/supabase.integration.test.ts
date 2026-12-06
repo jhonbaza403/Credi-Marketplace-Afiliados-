@@ -49,13 +49,15 @@ integrationDescribe("Supabase local integration — read-only", () => {
   it("does not expose KYC case records to an anonymous caller", async () => {
     const { data, error } = await client.from("kyc_cases").select("id").limit(1);
 
-    expect(error !== null || (Array.isArray(data) && data.length === 0)).toBe(true);
+    const deniedOrFiltered = error?.code === "42501" || (!error && Array.isArray(data) && data.length === 0);
+    expect(deniedOrFiltered).toBe(true);
   });
 
   it("does not expose wallet ledger rows to an anonymous caller", async () => {
     const { data, error } = await client.from("wallet_ledger").select("id").limit(1);
 
-    expect(error !== null || (Array.isArray(data) && data.length === 0)).toBe(true);
+    const deniedOrFiltered = error?.code === "42501" || (!error && Array.isArray(data) && data.length === 0);
+    expect(deniedOrFiltered).toBe(true);
   });
 });
 
