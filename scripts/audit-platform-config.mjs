@@ -72,7 +72,7 @@ assert(ci.includes("npm ci --dry-run --ignore-scripts --no-audit --no-fund"), "C
 assert(!ci.includes("npm install --package-lock-only"), "CI must not regenerate the lockfile before validating it");
 assert(ci.includes("npm run test:e2e:ci") && ci.includes("npm run build"), "CI must keep fast browser E2E and production build as hard gates");
 assert(ci.includes("npm run test:e2e:ci") && !ci.includes("npm run test:e2e:staging") && !ci.includes("npm run test:e2e:production"), "CI must not run environment-specific Staging or Production E2E journeys");
-assert(ci.includes("@staging|@production"), "Fast CI must exclude Staging and Production-only E2E tests");
+assert(pkg.scripts?.["test:e2e:ci"]?.includes("@staging|@production"), "Fast CI script must exclude Staging and Production-only E2E tests");
 assert(pkg.scripts?.["test:e2e:production"]?.includes("--grep @production"), "Production E2E script must select only @production tests");
 assert(pkg.scripts?.["test:e2e:ci"]?.includes("@staging|@production"), "Fast E2E script must exclude @staging and @production tests");
 assert(pkg.scripts?.["test:e2e:staging"]?.includes("--grep @staging"), "Staging E2E script must select @staging tests");
