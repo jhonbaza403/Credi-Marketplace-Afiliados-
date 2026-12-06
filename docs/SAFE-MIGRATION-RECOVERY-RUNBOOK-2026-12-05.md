@@ -14,7 +14,7 @@ No crear otro proyecto remoto Supabase. Los archivos de backup deben guardarse c
 
 **Condición de plan:** la organización Supabase asociada fue consultada y actualmente informa `Free` (`tier_free`). La documentación oficial indica backups diarios automáticos para planes Pro/Team/Enterprise; no se debe asumir una copia automática diaria en estos proyectos Free. Para la verificación actual se requiere exportación lógica manual y restauración local. Confirmar el inventario real de backups en el Dashboard antes de declarar cobertura de recuperación: [Supabase Database Backups](https://supabase.com/docs/guides/platform/backups).
 
-**Alcance de recuperación:** los dumps de Postgres no incluyen cuerpos de objetos Storage; la clonación/restore a un nuevo proyecto tampoco transfiere objetos Storage ni todos los ajustes Auth, Realtime, funciones Edge, secretos o extensiones. Este plan no crea otro proyecto: la prueba será en Docker/local y esos componentes se exportan/validan separadamente. Referencias: [Backup and Restore CLI](https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore) y [Restore to a new project](https://supabase.com/docs/guides/platform/clone-project).
+**Alcance de recuperación:** los dumps de Postgres no incluyen cuerpos de objetos Storage; la clonación/restore a un nuevo proyecto tampoco transfiere objetos Storage ni todos los ajustes Auth, Realtime, funciones Edge, secretos o extensiones. Este plan no crea otro proyecto: la prueba será en Docker/local y esos componentes se exportan/validan separadamente. Referencias: [Backup and Restore CLI](https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore), [CLI db dump reference](https://supabase.com/docs/reference/cli/supabase-db-dump) y [Restore to a new project](https://supabase.com/docs/guides/platform/clone-project).
 
 ## 1. Qué significan los 14 registros remotos
 
@@ -112,8 +112,6 @@ Capturar por separado:
 Validar tamaño, fecha, checksums SHA-256, ausencia de errores y acceso restringido a todos los archivos. Conservarlos cifrados. No basta con que los comandos terminen: restaurar cada conjunto en un destino local aislado y comprobar tablas, constraints, funciones, políticas, triggers, roles y recuentos de datos de control. La restauración de Auth/Storage administrados debe respetar las versiones locales de los servicios Supabase y probarse por separado antes de incorporar esos esquemas a la stack local.
 
 **Alcance del CLI:** la documentación actual de `supabase db dump` especifica que los esquemas gestionados `auth` y `storage` se excluyen por defecto. El flag `--schema` permite seleccionar esquemas, pero hay que verificar el SQL real con `--dry-run` en la versión CLI instalada; no asumir que la selección supera todos los filtros internos. Storage API object bodies, Edge Functions, provider settings, secrets, Realtime y demás configuración de plataforma requieren captura/validación separada.
-
-La prueba de restauración debe ser independiente para Staging y Production. No restaurar Production encima de Staging ni viceversa. Si no se puede restaurar con éxito, detener el plan.
 
 La prueba de restauración debe ser independiente para Staging y Production. No restaurar Production encima de Staging ni viceversa. Si no se puede restaurar con éxito, detener el plan.
 
