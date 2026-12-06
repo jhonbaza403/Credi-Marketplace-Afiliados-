@@ -28,7 +28,8 @@ test.describe("Credi LIVE — LiveKit webhook HTTP boundary", () => {
     const response = await request.get("/api/live/livekit-webhook");
     expect(response.status()).toBe(405);
   });
-  test("keeps Studio host controls behind authentication when Origin is omitted", async ({ request }) => {
+  test("keeps Studio host controls behind authenticated same-origin access", async ({ page }) => {
+    await page.goto("/");
     const roomId = "11111111-1111-4111-8111-111111111111";
     const actions = [
       { action: "guest.invite", roomId, email: "guest@example.test" },
@@ -39,21 +40,43 @@ test.describe("Credi LIVE — LiveKit webhook HTTP boundary", () => {
       { action: "moderation.apply", roomId, actionType: "ban", targetUserId: roomId },
     ];
     for (const payload of actions) {
-      const response = await request.post("/api/live/studio", {
-        data: payload,
-        headers: { "content-type": "application/json" },
-      });
-      expect(response.status(), payload.action).toBe(401);
+      const result = await page.evaluate(async (body) => {
+        const response = await fetch("/api/live/studio", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        return { status: response.status, body: await response.json() };
+      }, payload);
+      expect(result.status, payload.action).toBe(401);
+      expect(result.body.success, payload.action).toBe(false);
     }
   });
 
-  test("does not issue host, guest or viewer transport tokens without a session", async ({ request }) => {
+  test("rejects cross-origin transport requests before authentication", async ({ request }) => {
     const response = await request.post("/api/live/transport", {
       data: { roomId: "11111111-1111-4111-8111-111111111111", mode: "viewer" },
-      headers: { "content-type": "application/json" },
+      headers: { origin: "https://attacker.example", "content-type": "application/json" },
     });
-    expect(response.status()).toBe(401);
-    await expect(response.json()).resolves.toMatchObject({ success: false, code: "AUTHENTICATION_ERROR" });
+    expect(response.status()).toBe(403);
+    await expect(response.json()).resolves.toMatchObject({ success: false, code: "CSRF_VALIDATION_FAILED" });
+  });
+
+  test("does not issue host, guest or viewer transport tokens without a session", async ({ page }) => {
+    await page.goto("/");
+    const result = await page.evaluate(async () => {
+      const response = await fetch("/api/live/transport", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ roomId: "11111111-1111-4111-8111-111111111111", mode: "viewer" }),
+      });
+      return { status: response.status, body: await response.json() };
+    });
+    expect(result.status).toBe(401);
+    expect(result.body).toMatchObject({ success: false, code: "AUTHENTICATION_ERROR" });
+    expect(result.body).not.toHaveProperty("token");
   });
 
 });
