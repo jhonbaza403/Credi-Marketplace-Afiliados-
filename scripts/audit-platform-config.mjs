@@ -116,6 +116,15 @@ assert(stagingE2E.includes("E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY") && stagingE2
 assert(deploymentTargets.staging.appUrl === "https://credi-marketplace-afilia-git-6ec9d9-credi-marketplace-afiliados.vercel.app", "Staging manifest must identify the verified branch-specific Preview URL");
 assert(deploymentTargets.staging.supabasePublishableKey?.startsWith("sb_publishable_"), "Staging manifest must contain only the public publishable Supabase key, not service-role credentials");
 assert(stagingE2E.includes("node scripts/check-staging-migration-parity.mjs"), "Staging E2E must enforce read-only migration parity before fixture provisioning");
+assert(stagingE2E.includes("Verify the deployed Preview runtime before any Staging writes"), "Staging E2E must verify the live app Supabase target before provisioning");
+assert(stagingE2E.includes("randomBytes(32).toString(\"base64url\")"), "Staging E2E must generate per-run credentials for reserved accounts");
+assert(!stagingE2E.includes("secrets.E2E_STAGING_USER_PASSWORD") && !stagingE2E.includes("secrets.E2E_STAGING_PEER_PASSWORD"), "Staging user passwords must not be stored as permanent GitHub secrets");
+const runtimePreflightStep = stagingE2E.indexOf("Verify the deployed Preview runtime before any Staging writes");
+const parityStep = stagingE2E.indexOf("Validate Staging migration history (read-only)");
+const provisionStep = stagingE2E.indexOf("Provision isolated Staging fixtures");
+assert(runtimePreflightStep >= 0 && runtimePreflightStep < provisionStep, "Live Preview project verification must run before any fixture writes");
+assert(parityStep >= 0 && parityStep < provisionStep, "Staging migration parity must run before any fixture writes");
+assert(stagingRunbook.includes("before the first database write"), "Staging runbook must document live runtime preflight before writes");
 assert(stagingMigrationParity.includes("supabase@3.5.0") && stagingMigrationParity.includes(`"migration", "list"`), "Staging parity must use the pinned Supabase CLI migration list command");
 assert(stagingMigrationParity.includes("No migration, repair, push, or schema mutation was executed"), "Staging migration parity must remain read-only");
 assert(stagingE2E.includes("E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY"), "Staging E2E must inject a dedicated Staging service-role key into the provisioning step");
