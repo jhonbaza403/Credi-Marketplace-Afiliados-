@@ -27,7 +27,7 @@ const preview = readRequired(".github/workflows/preview-gate.yml");
 const security = readRequired(".github/workflows/security.yml");
 const stagingE2E = readRequired(".github/workflows/staging-e2e.yml");
 const stagingProvisioner = readRequired("scripts/provision-staging-e2e.mjs");
-const stagingRunbook = readRequired("docs/E2E-STAGING-RUNBOOK.md");
+const stagingRunbook = readRequired("docs/E2E-STAGING-RUNBOOK.md");\nconst appUrl = readRequired("src/lib/app-url.ts");\nconst proxy = readRequired("src/proxy.ts");
 const admin = readRequired(".github/workflows/vercel-platform-admin.yml");
 const ignoreBuild = readRequired("scripts/vercel-ignore-build.mjs");
 
@@ -83,6 +83,11 @@ assert(stagingProvisioner.includes('if (!apply)'), "Staging provisioner must def
 assert(stagingProvisioner.includes('no_funds_moved: true'), "Staging financial fixtures must be synthetic and explicitly zero-funds");
 assert(stagingProvisioner.includes('credi-staging-fixture://metadata-only/'), "Staging LIVE fixture must be clearly metadata-only");
 assert(stagingRunbook.includes("does not certify LiveKit publication"), "Staging runbook must not overstate metadata-only LIVE coverage");
+assert(appUrl.includes('process.env.VERCEL_ENV !== "preview"'), "Staging app URL exception must be limited to Vercel Preview");
+assert(appUrl.includes("CREDI_STAGING_GIT_BRANCH") && appUrl.includes("VERCEL_GIT_COMMIT_REF"), "Staging origin must require an exact Vercel Git branch match");
+assert(appUrl.includes("deployedBranch !== configuredBranch"), "Staging origin must fail closed for other Preview branches");
+assert(proxy.includes('import { getAppUrl } from "@/lib/app-url"'), "Canonical host enforcement must use the branch-scoped app URL resolver");
+assert(!proxy.includes("import { CANONICAL_APP_URL } from "@/lib/app-url""), "Proxy must not bypass the branch-scoped Staging origin resolver");
 for (const secret of [
   "E2E_STAGING_BASE_URL",
   "E2E_STAGING_SUPABASE_URL",
