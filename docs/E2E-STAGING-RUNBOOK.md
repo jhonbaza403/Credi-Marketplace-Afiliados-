@@ -4,7 +4,7 @@
 
 The pull-request CI runs the fast E2E tier. The infrastructure-dependent cases marked `@staging` run only against the isolated Staging deployment and Supabase project via `.github/workflows/staging-e2e.yml`.
 
-The workflow can be started manually or runs nightly at 03:35 UTC. It binds to the protected GitHub Actions Environment named `staging`.
+The workflow can be started manually or runs nightly at 03:35 UTC **after this workflow file is present on the repository's default branch**. Because PR #124 is intentionally not merged, the new manual/scheduled workflow cannot be dispatched from this PR branch yet. Do not merge solely to unlock Staging; first satisfy the PR's required CI, LIVE security and Preview checks. The workflow binds to the protected GitHub Actions Environment named `staging`.
 
 ## Required GitHub Environment configuration
 
