@@ -27,7 +27,9 @@ const preview = readRequired(".github/workflows/preview-gate.yml");
 const security = readRequired(".github/workflows/security.yml");
 const stagingE2E = readRequired(".github/workflows/staging-e2e.yml");
 const stagingProvisioner = readRequired("scripts/provision-staging-e2e.mjs");
-const stagingRunbook = readRequired("docs/E2E-STAGING-RUNBOOK.md");\nconst appUrl = readRequired("src/lib/app-url.ts");\nconst proxy = readRequired("src/proxy.ts");
+const stagingRunbook = readRequired("docs/E2E-STAGING-RUNBOOK.md");
+const appUrl = readRequired("src/lib/app-url.ts");
+const proxy = readRequired("src/proxy.ts");
 const admin = readRequired(".github/workflows/vercel-platform-admin.yml");
 const ignoreBuild = readRequired("scripts/vercel-ignore-build.mjs");
 
