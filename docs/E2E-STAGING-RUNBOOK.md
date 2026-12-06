@@ -15,6 +15,7 @@ Create the GitHub Actions Environment named `staging`. Require approval for manu
 - `E2E_STAGING_SUPABASE_PROJECT_REF`: project ref for that same Staging Supabase project.
 - `E2E_STAGING_SUPABASE_PUBLISHABLE_KEY`: Staging project's publishable/anon key.
 - `E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY`: Staging-only service-role key. It is injected only into the preflight and fixture-provisioning steps, not exposed to browser tests.
+- `E2E_STAGING_DATABASE_URL`: dedicated Staging Postgres connection string. It is injected only into the read-only migration-history check and must identify the same project ref. Never use a Production connection string.
 - `E2E_STAGING_USER_PASSWORD`: password (at least 20 characters) for the dedicated first test account.
 - `E2E_STAGING_PEER_PASSWORD`: password (at least 20 characters) for the second test account.
 
@@ -40,6 +41,8 @@ Vercel documents branch-specific Preview variables and system variables in its o
 Never reuse production users, sessions, conversation IDs, LIVE rooms or financial operation IDs. Do not copy production Auth users or service-role credentials into Staging.
 
 ## Fixture provisioning
+
+Before fixture provisioning, `scripts/check-staging-migration-parity.mjs` runs the pinned Supabase CLI 3.5.0 `migration list` against `E2E_STAGING_DATABASE_URL`. It compares local and remote migration version sets and fails closed on any mismatch. This is a read-only history query; it never runs `migration repair`, `db push`, `migration up`, or applies SQL. Supabase documents that migration history comparison uses the version timestamps; matching history does not, by itself, prove byte-for-byte SQL or schema equivalence.
 
 `scripts/provision-staging-e2e.mjs` supports a read-only `--dry-run` (the default) and a write-enabled `--apply`. The workflow invokes `--apply` only after the Staging project/origin preflight passes.
 
@@ -82,10 +85,12 @@ The two-account chat test sends a uniquely marked message and establishes audio/
 - No LiveKit room publication, Cloudflare stream, R2 operation or replay is created.
 - No production deployment occurs.
 - Fixture provisioning is idempotent; it does not delete user accounts or business records.
+- Migration parity must be reviewed before seeding. A mismatch fails before any fixture writes; do not repair migration history or apply migrations automatically from this workflow.
 
 ## Commands
 
 - Fast CI: `npm run test:e2e:ci`
+- Staging migration parity: `node scripts/check-staging-migration-parity.mjs` (read-only; requires `E2E_STAGING_DATABASE_URL`)
 - Staging target preflight: `npm run test:e2e:staging:preflight`
 - Staging-only domain journeys: `npm run test:e2e:staging`
 - Provisioner read-only validation: `node scripts/provision-staging-e2e.mjs --dry-run`
