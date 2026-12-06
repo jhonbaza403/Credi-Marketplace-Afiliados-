@@ -1,6 +1,6 @@
 # CREDI — procedimiento seguro de recuperación de drift (2026-12-05)
 
-**Estado: procedimiento preparado; NO ejecutado.** No ejecutar `db push`, `migration repair`, `db pull`, `apply_migration` ni E2E hasta cerrar las puertas de recuperación.
+**Estado: procedimiento preparado; respaldos/restauración NO ejecutados.** La recuperación de las fuentes SQL históricas sí está completa y archivada; ver `docs/recovered-sql-history/README.md`. No ejecutar `db push`, `migration repair`, `db pull`, `apply_migration` ni E2E hasta cerrar las puertas de recuperación.
 
 ## 0. Entornos autorizados
 
@@ -12,6 +12,10 @@
 
 No crear otro proyecto remoto Supabase. Los archivos de backup deben guardarse cifrados fuera del repositorio. No subir dumps de datos, roles, Auth ni documentos de usuarios a GitHub.
 
+**Condición de plan:** la organización Supabase asociada fue consultada y actualmente informa `Free` (`tier_free`). La documentación oficial indica backups diarios automáticos para planes Pro/Team/Enterprise; no se debe asumir una copia automática diaria en estos proyectos Free. Para la verificación actual se requiere exportación lógica manual y restauración local. Confirmar el inventario real de backups en el Dashboard antes de declarar cobertura de recuperación: [Supabase Database Backups](https://supabase.com/docs/guides/platform/backups).
+
+**Alcance de recuperación:** los dumps de Postgres no incluyen cuerpos de objetos Storage; la clonación/restore a un nuevo proyecto tampoco transfiere objetos Storage ni todos los ajustes Auth, Realtime, funciones Edge, secretos o extensiones. Este plan no crea otro proyecto: la prueba será en Docker/local y esos componentes se exportan/validan separadamente. Referencias: [Backup and Restore CLI](https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore) y [Restore to a new project](https://supabase.com/docs/guides/platform/clone-project).
+
 ## 1. Qué significan los 14 registros remotos
 
 Los 8 registros Staging y 6 Production sin archivo local exacto son **filas del historial remoto**, no necesariamente 14 cambios manuales independientes. Pueden representar migraciones eliminadas, renombradas, reversiones parciales o cambios cuyo SQL ya fue absorbido por otros archivos. No crear 14 archivos vacíos ni asumir que cada fila representa un DDL distinto.
@@ -22,6 +26,12 @@ La fuente de verdad debe triangular:
 3. catálogo actual del proyecto;
 4. diff entre catálogo remoto y shadow local reconstruido desde migraciones;
 5. efectos y permisos esperados.
+
+## 1A. Recuperación histórica del SQL — completada
+
+La recuperación original de los 14 registros remotos sin archivo exacto en la rama está cerrada a nivel de procedencia: 8 SQL únicos fueron recuperados desde ramas históricas y archivados en `docs/recovered-sql-history/`, fuera de `supabase/migrations/`. Los seis pares Production/Staging tienen el mismo Git blob SHA y contenido byte a byte; los otros dos archivos son las fuentes Staging-only de Storage y Spatial Assets. La tabla de correspondencia está en `docs/recovered-sql-history/README.md`.
+
+Esto prueba el origen del SQL, no que todos sus efectos sigan aplicados ni que deban repetirse. No mover los archivos al directorio activo ni ejecutarlos directamente. La comparación de efectos debe ocurrir sobre las restauraciones locales.
 
 ## 2. Preparación local sin vincular un destino por defecto
 
@@ -138,7 +148,7 @@ Formalizar cada objeto con migración versionada y políticas/índices/triggers/
 
 - Backup de ambos entornos creado y restaurado en local sin errores.
 - Diff Staging/Production archivado y revisado.
-- SQL original o reconstrucción documentada para los 14 registros remotos.
+- SQL original recuperado y archivado para los 14 registros remotos, con procedencia y hashes Git comprobados.
 - Catálogo completo y políticas/ACL comparadas.
 - Historial sin discrepancias no explicadas.
 - Staging actualizado y re-auditado con evidencia.
