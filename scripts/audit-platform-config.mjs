@@ -109,7 +109,12 @@ for (const secret of [
 assert(stagingE2E.includes("productionOrigins.has(target.origin)"), "Staging E2E must reject the canonical production origin");
 assert(stagingE2E.includes('"https://credi-marketplace-afiliados.vercel.app"'), "Staging E2E must always block the known canonical production origin");
 assert(stagingE2E.includes('target.protocol !== "https:"'), "Staging E2E must require HTTPS");
+assert(stagingE2E.includes("npm run test:e2e:staging:preflight"), "Staging E2E workflow must verify the live app's Supabase target before data journeys");
 assert(stagingE2E.includes("npm run test:e2e:staging"), "Staging E2E workflow must execute the Staging-only test tier");
+assert(pkg.scripts?.["test:e2e:staging:preflight"]?.includes("staging-environment-preflight.spec.ts"), "Staging preflight script must run the explicit target-identity test");
+assert(pkg.scripts?.["test:e2e:staging"]?.includes("--grep-invert @preflight"), "Staging domain suite must not rerun or bypass the preflight");
+assert(stagingRunbook.includes("sb-<project_ref>-auth-token"), "Staging runbook must document Supabase cookie project-ref verification");
+assert(stagingRunbook.includes("before any connector/catalog/finance/LIVE journey runs"), "Staging runbook must require fail-closed preflight ordering");
 assert(!ci.includes("production-e2e.yml"), "CI must not depend on the retired production-targeted E2E workflow");
 assert(admin.includes("secrets.VERCEL_TOKEN"), "Vercel administration workflow must require a dedicated VERCEL_TOKEN secret");
 assert(admin.includes('VERCEL_SCOPE: "bazwjhon-2554s-projects"'), "Vercel administration workflow must use the configured project scope");
