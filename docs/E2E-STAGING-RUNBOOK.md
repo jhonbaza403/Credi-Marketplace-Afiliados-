@@ -1,53 +1,76 @@
 # CREDI — Staging E2E Runbook
 
-## Purpose
+## Purpose and execution tiers
 
-The pull-request CI runs the fast E2E tier. The nine journeys tagged `@staging` run only against the isolated Staging environment, either manually or on the nightly schedule configured in `.github/workflows/staging-e2e.yml`.
+The pull-request CI runs the fast E2E tier. The infrastructure-dependent cases marked `@staging` run only against the isolated Staging deployment and Supabase project via `.github/workflows/staging-e2e.yml`.
 
-The Staging workflow is deliberately fail-closed: missing secrets, invalid Playwright storage state, HTTP targets, or a target matching the configured production origin stop the job before Playwright starts.
+The workflow can be started manually or runs nightly at 03:35 UTC. It binds to the protected GitHub Actions Environment named `staging`.
 
-## Required GitHub configuration
+## Required GitHub Environment configuration
 
-Create/use the GitHub Actions Environment named `staging`. Configure these environment secrets:
+Create the GitHub Actions Environment named `staging`. Require approval for manual execution if the repository's deployment policy requires it. Configure these environment secrets:
 
-- `E2E_STAGING_BASE_URL`: HTTPS URL for the Staging/Preview deployment, not production.
-- `E2E_STAGING_STORAGE_STATE_JSON`: Playwright storage state for a dedicated Staging test account authorized to read the seeded operation and LIVE room.
-- `E2E_STAGING_OPERATION_ID`: ID of a prepared test operation with the required order, payment-webhook, affiliate, settlement, wallet, notification and commerce timeline events.
-- `E2E_STAGING_LIVE_ROOM_ID`: ID of a prepared Staging LIVE room with playback/replay metadata and chat enabled.
-- `E2E_STAGING_USER_EMAIL` and `E2E_STAGING_USER_PASSWORD`: first dedicated chat/media test account.
-- `E2E_STAGING_PEER_EMAIL` and `E2E_STAGING_PEER_PASSWORD`: second dedicated chat/media test account.
-- `E2E_STAGING_CONVERSATION_ID`: dedicated conversation shared by the two test accounts.
+- `E2E_STAGING_BASE_URL`: HTTPS URL for the Staging deployment, never production.
+- `E2E_STAGING_SUPABASE_URL`: HTTPS URL of the isolated Staging Supabase project.
+- `E2E_STAGING_SUPABASE_PROJECT_REF`: project ref for that same Staging Supabase project.
+- `E2E_STAGING_SUPABASE_PUBLISHABLE_KEY`: Staging project's publishable/anon key.
+- `E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY`: Staging-only service-role key. It is injected only into the preflight and fixture-provisioning steps, not exposed to browser tests.
+- `E2E_STAGING_USER_PASSWORD`: password (at least 20 characters) for the dedicated first test account.
+- `E2E_STAGING_PEER_PASSWORD`: password (at least 20 characters) for the second test account.
 
-Optionally configure the environment variable `CREDI_PRODUCTION_URL` with the canonical production origin. The workflow also blocks the known production origin `https://credi-marketplace-afiliados.vercel.app` if that variable is absent.
+The fixture provisioner uses the reserved identities `credi-e2e-user@credi-marketplace.test` and `credi-e2e-peer@credi-marketplace.test`. These identities are created only in the explicitly selected Staging Auth project. The provisioner rejects the known production Supabase ref `fusnmvmveqdzmzohhlzm`, checks that the Supabase URL matches the supplied project ref and refuses any `.test`-domain mismatch.
 
-Never reuse production users, production sessions, production conversation IDs, live rooms or financial operation IDs in this workflow.
+Optionally configure the environment variable `CREDI_PRODUCTION_URL` to the canonical production origin. The workflow also blocks the known production origin `https://credi-marketplace-afiliados.vercel.app` if that variable is absent.
 
-## Test allocation
+Never reuse production users, sessions, conversation IDs, LIVE rooms or financial operation IDs. Do not copy production Auth users or service-role credentials into Staging.
 
-The following nine tests have the `@staging` tag:
+## Fixture provisioning
 
-1. Four first-party connector journeys in `tests/e2e/connector-matrix.spec.ts`.
-2. Provider-card chat/company destination journey in the same file.
-3. Product sharing controls in `tests/e2e/public-navigation.spec.ts`.
-4. Real two-account chat and audio/video journey in `tests/e2e/real-chat-media.spec.ts`.
-5. Financial operation timeline verification in `tests/e2e/production-journey.spec.ts`.
-6. LIVE transport, replay/media metadata and real-time chat verification in the same file.
+`scripts/provision-staging-e2e.mjs` supports a read-only `--dry-run` (the default) and a write-enabled `--apply`. The workflow invokes `--apply` only after the Staging project/origin preflight passes.
 
-The normal CI command uses `npm run test:e2e:ci`, which excludes exactly the tests tagged `@staging`. The staging command uses `npm run test:e2e:staging`.
+The script is idempotent and uses stable fixture identifiers. It:
 
-## Fixture and safety requirements
+1. Creates or reuses two dedicated `.test` Auth users and provisions their Staging profiles with the administrative role needed by the protected chat and operation-inspection APIs. Neither account receives `platform_owner` privileges.
+2. Creates or reuses their direct conversation and ensures both conversation-membership rows exist.
+3. Creates or updates a zero-value order and synthetic operation timeline events.
+4. Creates or updates a clearly labelled, metadata-only LIVE room.
 
-Provision fixtures only in the isolated Staging Supabase project and Staging deployment. The test accounts, conversation, operation and LIVE room must be dedicated to automated testing.
+The two users are assigned the `admin` role only inside the isolated Staging Supabase project because the existing API account-access contract and operation timeline RPC require administrative access for these test flows. This is not a pattern to copy into production. Both identities must remain reserved for automated Staging tests and must not be used by real users.
 
-The two-account chat test sends a uniquely marked message and starts test audio/video calls. Keep its conversation isolated from real users and apply a retention/cleanup policy to its test messages and call records.
+## What the tests actually prove
 
-The financial and LIVE production-journey tests inspect an existing prepared operation and room; they do not initiate a real Stripe charge or create a production transaction. Configure any Stripe integration in test mode only.
+The nine tagged tests comprise:
 
-This workflow does not run database migrations, seed production, deploy the application, or activate R2. Fixture creation/rotation is an explicit Staging provisioning task; this workflow validates fixture presence before running tests and does not fabricate business records.
+- Four first-party connector route journeys.
+- One provider-card destination check.
+- One product-sharing UI check.
+- One real two-account chat and fake-device audio/video call journey.
+- One synthetic financial operation timeline read.
+- One metadata-only LIVE room and chat response-shape check.
 
-## Execution
+The first six connector/catalog checks require a configured Staging base URL; they do not require fake catalogue records simply to avoid skips. The provider-card and product-sharing checks are designed to handle an empty catalogue.
 
-- Manual: GitHub Actions → Credi Staging Integration E2E → Run workflow.
-- Scheduled: nightly at 03:35 UTC, after the workflow is present on the default branch.
+The financial test does **not** create or verify a real Stripe charge, Stripe webhook delivery, affiliate payout, settlement or wallet movement. Its `stripe.webhook`, affiliate, settlement and wallet timeline items are explicitly synthetic trace entries with `e2e_fixture`, `synthetic=true` and `no_funds_moved=true` metadata. The order total is zero and remains pending.
 
-A missing fixture must fail the preflight rather than silently turn a staging test into a skipped test.
+The LIVE test verifies the metadata/API response contract only. Its room has a `credi-staging-fixture://metadata-only/...` marker, empty media, no replay URL and metadata stating that no provider session exists. It does not certify LiveKit publication, Cloudflare playback, recording, replay or production LIVE delivery. A separate provider-backed staging test is required for those claims.
+
+The two-account chat test sends a uniquely marked message and establishes audio/video calls using Playwright fake media devices. Keep the fixture conversation isolated and apply a retention policy to its generated messages and call records.
+
+## Safety boundaries
+
+- No production Supabase reference or production web origin may be used.
+- The service-role key is limited to the Staging provisioner step.
+- No Supabase migration is applied by the workflow.
+- No Stripe payment, wallet ledger movement, payout or settlement is created.
+- No LiveKit room publication, Cloudflare stream, R2 operation or replay is created.
+- No production deployment occurs.
+- Fixture provisioning is idempotent; it does not delete user accounts or business records.
+
+## Commands
+
+- Fast CI: `npm run test:e2e:ci`
+- Staging-only: `npm run test:e2e:staging`
+- Provisioner read-only validation: `node scripts/provision-staging-e2e.mjs --dry-run`
+- Provision Staging fixtures: `node scripts/provision-staging-e2e.mjs --apply`
+
+A missing secret or invalid target fails preflight. A missing fixture after provisioning must fail the test, not silently convert the test to a skipped result.
