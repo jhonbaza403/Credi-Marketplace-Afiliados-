@@ -40,6 +40,10 @@ Vercel documents branch-specific Preview variables and system variables in its o
 
 Never reuse production users, sessions, conversation IDs, LIVE rooms or financial operation IDs. Do not copy production Auth users or service-role credentials into Staging.
 
+## Current migration readiness
+
+The currently inspected Preview project `credi-preview-isolated` is active, but its applied migration history diverges from PR #124. The exact version lists and controlled reconciliation requirements are recorded in [STAGING-MIGRATION-RECONCILIATION-2026-12-05.md](./STAGING-MIGRATION-RECONCILIATION-2026-12-05.md). Do not run fixture provisioning until that drift has been reviewed and the read-only version parity gate passes.
+
 ## Fixture provisioning
 
 Before fixture provisioning, `scripts/check-staging-migration-parity.mjs` runs the pinned Supabase CLI 3.5.0 `migration list` against `E2E_STAGING_DATABASE_URL`. It compares local and remote migration version sets and fails closed on any mismatch. This is a read-only history query; it never runs `migration repair`, `db push`, `migration up`, or applies SQL. Supabase documents that migration history comparison uses the version timestamps; matching history does not, by itself, prove byte-for-byte SQL or schema equivalence.
