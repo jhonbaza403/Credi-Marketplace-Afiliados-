@@ -17,7 +17,7 @@ test("verifies the Staging host and authenticated Supabase project before data j
   await page.getByLabel("Correo electrónico").fill(email!);
   await page.getByLabel("Contraseña").fill(password!);
   await page.getByRole("button", { name: "Ingresar al portal" }).click();
-  await page.waitForURL(/\\/chat(?:\\?|$)/, { timeout: 20_000 });
+  await page.waitForURL(/\/chat(?:\?|$)/, { timeout: 20_000 });
 
   expect(new URL(page.url()).origin, "Authenticated session left the configured Staging origin").toBe(expectedOrigin);
 
