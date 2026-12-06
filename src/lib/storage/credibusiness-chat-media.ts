@@ -5,16 +5,11 @@ export type ChatUploadKind = 'image' | 'video' | 'audio' | 'document' | 'file'
 const IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
 const VIDEO_TYPES = new Set(['video/mp4', 'video/webm', 'video/quicktime'])
 const AUDIO_TYPES = new Set([
-  'audio/aac',
-  'audio/flac',
-  'audio/m4a',
   'audio/mp4',
   'audio/mpeg',
   'audio/ogg',
-  'audio/opus',
-  'audio/wav',
   'audio/webm',
-  'audio/x-m4a',
+  'audio/wav',
   'audio/x-wav',
 ])
 const MAX_IMAGE = 20 * 1024 * 1024
@@ -49,10 +44,16 @@ export async function uploadCrediBusinessChatMedia(file: File) {
     body: { fileName: file.name, contentType: file.type, context: 'credibusiness-chat', fileSize: file.size },
   })
   if (signedError || !signed?.path || !signed?.token || !signed?.bucket) {
-    const message = signed?.error === 'PLAN_STORAGE_LIMIT_REACHED'
-      ? 'El archivo supera la capacidad disponible de tu plan. Amplía tu plan para continuar.'
-      : signedError?.message || 'No fue posible preparar la carga del archivo.'
-    throw new Error(message)
+    const code = typeof signed?.error === 'string' ? signed.error : ''
+    const messageByCode: Record<string, string> = {
+      PLAN_STORAGE_LIMIT_REACHED: 'El archivo supera la capacidad disponible de tu plan. Amplía tu plan para continuar.',
+      UNSUPPORTED_MEDIA_TYPE: 'El formato del archivo no está permitido para CrediChat.',
+      FILE_TOO_LARGE_OR_INVALID_SIZE: 'El archivo supera el máximo permitido o su tamaño no es válido.',
+      BUCKET_NOT_CONFIGURED: 'El bucket privado de CrediChat no está aprovisionado.',
+      BUCKET_CONFIG_MISMATCH: 'La configuración del bucket privado de CrediChat no coincide con la política de seguridad.',
+      MEDIA_UPLOAD_UNAVAILABLE: 'El servicio de carga no está disponible. Inténtalo más tarde.',
+    }
+    throw new Error(messageByCode[code] || signedError?.message || 'No fue posible preparar el archivo para su carga.')
   }
 
   const bucket = String(signed.bucket)
