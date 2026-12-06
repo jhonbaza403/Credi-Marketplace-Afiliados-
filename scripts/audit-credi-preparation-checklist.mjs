@@ -1,0 +1,128 @@
+#!/usr/bin/env node
+import { readFile } from "node:fs/promises";
+import { access } from "node:fs/promises";
+import path from "node:path";
+
+const root = process.cwd();
+const checklistPath = path.join(root, "config/credi-preparation-checklist.json");
+const journeysPath = path.join(root, "config/credi-journey-contracts.json");
+
+function fail(message) {
+  console.error(`[preparation:check] ERROR: ${message}`);
+  process.exitCode = 1;
+}
+
+async function readJson(filePath) {
+  return JSON.parse(await readFile(filePath, "utf8"));
+}
+
+const checklist = await readJson(checklistPath);
+const journeyRegistry = await readJson(journeysPath);
+const expectedDimensions = ["code", "security_data", "user_journey"];
+const allowedStatuses = new Set(checklist.statusModel?.allowed ?? []);
+const dimensions = checklist.dimensions ?? [];
+const checks = checklist.checks ?? [];
+const assessments = checklist.journeyAssessments ?? [];
+const contracts = journeyRegistry.journeys ?? [];
+const dimensionIds = dimensions.map((dimension) => dimension.id);
+const checkIds = new Set();
+const assessmentIds = new Set();
+let brokenReferences = 0;
+let certifiedChecks = 0;
+let blockingUncertified = 0;
+
+if (checklist.checklistId !== "CREDI-MASTER-PREPARATION-CHECKLIST") {
+  fail("checklistId no coincide con CREDI MASTER PREPARATION CHECKLIST.");
+}
+if (expectedDimensions.some((id) => !dimensionIds.includes(id)) ||
+    dimensionIds.length !== expectedDimensions.length) {
+  fail("Deben existir exactamente las tres dimensiones: code, security_data y user_journey.");
+}
+if (contracts.length !== 23) {
+  fail(`Se esperaban 23 contratos de jornada y se encontraron ${contracts.length}.`);
+}
+if (assessments.length !== contracts.length) {
+  fail(`La matriz de evaluación contiene ${assessments.length} filas; se esperaban ${contracts.length}.`);
+}
+
+for (const check of checks) {
+  if (!check.id || checkIds.has(check.id)) fail(`ID de criterio vacío o duplicado: ${check.id ?? "(vacío)"}.`);
+  checkIds.add(check.id);
+  if (!expectedDimensions.includes(check.dimension)) fail(`Dimensión inválida en ${check.id}.`);
+  if (!allowedStatuses.has(check.status)) fail(`Estado inválido en ${check.id}: ${check.status}.`);
+  if (!Array.isArray(check.acceptanceCriteria) || check.acceptanceCriteria.length === 0) {
+    fail(`Criterio de aceptación ausente en ${check.id}.`);
+  }
+  if (!Array.isArray(check.evidenceRequired) || check.evidenceRequired.length === 0) {
+    fail(`Evidencia requerida ausente en ${check.id}.`);
+  }
+  const evidence = check.evidence ?? [];
+  if (["VERIFIED", "CERTIFIED"].includes(check.status)) {
+    certifiedChecks += 1;
+    const required = checklist.statusModel.evidenceRequiredForVerified;
+    if (!Array.isArray(evidence) || evidence.length === 0) {
+      fail(`${check.id} aparece ${check.status} sin evidencia.`);
+    } else for (const [index, item] of evidence.entries()) {
+      for (const field of required) {
+        if (!item?.[field]) fail(`${check.id} evidencia ${index + 1} carece de ${field}.`);
+      }
+      if (item?.result !== "PASS") fail(`${check.id} evidencia ${index + 1} no tiene result=PASS.`);
+      if (check.status === "CERTIFIED") {
+        for (const field of checklist.statusModel.evidenceRequiredForCertified) {
+          if (!item?.[field]) fail(`${check.id} evidencia certificada carece de ${field}.`);
+        }
+      }
+    }
+  }
+  if (check.blockingForLaunch && check.status !== "CERTIFIED") blockingUncertified += 1;
+}
+
+for (const assessment of assessments) {
+  const id = assessment.journeyId;
+  if (!id || assessmentIds.has(id)) fail(`Jornada vacía o duplicada: ${id ?? "(vacía)"}.`);
+  assessmentIds.add(id);
+  const contract = contracts.find((item) => item.id === id);
+  if (!contract) {
+    fail(`La jornada ${id} no existe en config/credi-journey-contracts.json.`);
+    continue;
+  }
+  for (const dimensionId of expectedDimensions) {
+    if (!assessment.dimensionStatus?.[dimensionId]) {
+      fail(`La jornada ${id} no tiene estado para ${dimensionId}.`);
+    }
+  }
+  if (!allowedStatuses.has(assessment.status) && assessment.status !== "NOT_CERTIFIED") {
+    fail(`Estado de jornada inválido para ${id}: ${assessment.status}.`);
+  }
+  for (const category of ["ui", "api", "tests"]) {
+    const references = contract[category] ?? [];
+    if (!references.length) fail(`La jornada ${id} no declara referencias ${category}.`);
+    for (const reference of references) {
+      try {
+        await access(path.join(root, reference));
+      } catch {
+        brokenReferences += 1;
+        fail(`Referencia ausente en ${id} (${category}): ${reference}`);
+      }
+    }
+  }
+}
+
+for (const contract of contracts) {
+  if (!assessmentIds.has(contract.id)) fail(`La jornada ${contract.id} no tiene fila de checklist.`);
+}
+
+for (const dimensionId of expectedDimensions) {
+  if (!checks.some((check) => check.dimension === dimensionId)) {
+    fail(`La dimensión ${dimensionId} no tiene criterios.`);
+  }
+}
+
+console.log("[preparation:check] CREDI MASTER PREPARATION CHECKLIST");
+console.log(`[preparation:check] Dimensiones: ${dimensionIds.length}/3`);
+console.log(`[preparation:check] Criterios: ${checks.length}; certificados: ${certifiedChecks}`);
+console.log(`[preparation:check] Jornadas cubiertas: ${assessmentIds.size}/${contracts.length}`);
+console.log(`[preparation:check] Referencias rotas: ${brokenReferences}`);
+console.log(`[preparation:check] Criterios bloqueantes no certificados: ${blockingUncertified}`);
+console.log(`[preparation:check] Preparación de lanzamiento: ${checklist.readiness ?? "NOT_READY"}`);
+console.log("[preparation:check] NOTA: el éxito de esta auditoría solo valida la estructura y trazabilidad del checklist; no certifica el runtime.");
