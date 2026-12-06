@@ -24,9 +24,7 @@ jobs:
       NODE_ENV: test
       NEXT_TELEMETRY_DISABLED: "1"
       E2E_USER_EMAIL: credi-e2e-user@credi-marketplace.test
-      E2E_USER_PASSWORD: ${{ secrets.E2E_STAGING_USER_PASSWORD }}
       E2E_PEER_EMAIL: credi-e2e-peer@credi-marketplace.test
-      E2E_PEER_PASSWORD: ${{ secrets.E2E_STAGING_PEER_PASSWORD }}
       CREDI_PRODUCTION_URL: ${{ vars.CREDI_PRODUCTION_URL }}
 
     steps:
@@ -75,6 +73,24 @@ jobs:
           npm install --global npm@11.19.1
           hash -r
           test "$(npm --version)" = "11.19.1"
+
+      - name: Generate ephemeral credentials for reserved Staging identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const crypto = require("node:crypto");
+          const fs = require("node:fs");
+          const userPassword = crypto.randomBytes(32).toString("base64url");
+          const peerPassword = crypto.randomBytes(32).toString("base64url");
+          fs.appendFileSync(
+            process.env.GITHUB_ENV,
+            "E2E_USER_PASSWORD=" + userPassword + "\\n" +
+            "E2E_PEER_PASSWORD=" + peerPassword + "\\n",
+            { encoding: "utf8", mode: 0o600 },
+          );
+          console.log("Generated fresh ephemeral passwords for the two reserved .test identities; values are not logged.");
+          NODE
 
       - name: Validate isolated Staging target and credentials
         shell: bash
