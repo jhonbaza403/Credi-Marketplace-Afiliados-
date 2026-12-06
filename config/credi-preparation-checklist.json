@@ -236,7 +236,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "SOCIAL-001",
@@ -250,7 +303,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "COMMERCE-001",
@@ -264,7 +370,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "PAYMENTS-001",
@@ -278,7 +437,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "B2B-001",
@@ -292,7 +504,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "LIVE-001",
@@ -306,7 +571,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "CHAT-001",
@@ -320,7 +638,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "SELLER-001",
@@ -334,7 +705,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "AFFILIATE-001",
@@ -348,7 +772,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "WALLET-001",
@@ -362,7 +839,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "TRUST-001",
@@ -376,7 +906,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "B2B-002",
@@ -390,7 +973,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "INVENTORY-001",
@@ -404,7 +1040,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "DISPUTES-001",
@@ -418,7 +1107,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "DEVELOPER-001",
@@ -432,7 +1174,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "AUTOMATION-001",
@@ -446,7 +1241,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "MARKETING-001",
@@ -460,7 +1308,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "REPUTATION-001",
@@ -474,7 +1375,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "GLOBAL-001",
@@ -488,7 +1442,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "DISCOVERY-001",
@@ -502,7 +1509,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "FULFILLMENT-001",
@@ -516,7 +1576,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "CREDIT-AI-001",
@@ -530,7 +1643,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     },
     {
       "journeyId": "SUPPLY-AI-001",
@@ -544,7 +1710,60 @@
       },
       "status": "NOT_CERTIFIED",
       "evidence": [],
-      "blocker": null
+      "blocker": null,
+      "owner": "UNASSIGNED",
+      "ownerRole": "Domain Owner",
+      "requiredChecksByDimension": {
+        "code": [
+          "CODE-001",
+          "CODE-002",
+          "CODE-003",
+          "CODE-004",
+          "CODE-005",
+          "CODE-006",
+          "CODE-007",
+          "CODE-008",
+          "CODE-009",
+          "CODE-010",
+          "CODE-011",
+          "CODE-012"
+        ],
+        "security_data": [
+          "SEC-001",
+          "SEC-002",
+          "SEC-003",
+          "SEC-004",
+          "SEC-005",
+          "SEC-006",
+          "SEC-007",
+          "SEC-008",
+          "SEC-009",
+          "SEC-010",
+          "SEC-011",
+          "SEC-012",
+          "SEC-013"
+        ],
+        "user_journey": [
+          "JOURNEY-001",
+          "JOURNEY-002",
+          "JOURNEY-003",
+          "JOURNEY-004",
+          "JOURNEY-005",
+          "JOURNEY-006",
+          "JOURNEY-007",
+          "JOURNEY-008",
+          "JOURNEY-009",
+          "JOURNEY-010",
+          "JOURNEY-011"
+        ]
+      },
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null
     }
   ],
   "checks": [
@@ -561,7 +1780,18 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "CODE-002",
@@ -576,7 +1806,20 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-001"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "CODE-003",
@@ -591,7 +1834,21 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-001",
+        "CODE-002"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "CODE-004",
@@ -606,7 +1863,20 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-003"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "CODE-005",
@@ -621,7 +1891,20 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-003"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "CODE-006",
@@ -636,7 +1919,20 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-003"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "CODE-007",
@@ -651,7 +1947,21 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-001",
+        "CODE-003"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "CODE-008",
@@ -666,7 +1976,21 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-004",
+        "SEC-007"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "CODE-009",
@@ -681,7 +2005,20 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-009"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "CODE-010",
@@ -696,7 +2033,20 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-009"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "CODE-011",
@@ -711,7 +2061,20 @@
       ],
       "blockingForLaunch": false,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P2",
+      "dependencyIds": [
+        "CODE-010"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "CODE-012",
@@ -726,7 +2089,20 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Engineering / Architecture",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-011"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "SEC-001",
@@ -741,7 +2117,19 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "SEC-002",
@@ -756,7 +2144,21 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-001"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "SEC-003",
@@ -771,7 +2173,22 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-001",
+        "SEC-002"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "SEC-004",
@@ -786,7 +2203,21 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-002"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "SEC-005",
@@ -801,7 +2232,21 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-003"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "SEC-006",
@@ -816,7 +2261,23 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-002",
+        "SEC-003",
+        "SEC-007"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "SEC-007",
@@ -831,7 +2292,21 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-004"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "SEC-008",
@@ -846,7 +2321,22 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-001",
+        "SEC-009"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "SEC-009",
@@ -861,7 +2351,19 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "SEC-010",
@@ -876,7 +2378,21 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-001"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "SEC-011",
@@ -891,7 +2407,22 @@
       ],
       "blockingForLaunch": false,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P2",
+      "dependencyIds": [
+        "SEC-004",
+        "SEC-009"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "SEC-012",
@@ -906,7 +2437,22 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-005",
+        "SEC-006"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "SEC-013",
@@ -921,7 +2467,23 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Security / Database / Compliance",
+      "priority": "P1",
+      "dependencyIds": [
+        "SEC-001",
+        "SEC-002",
+        "SEC-010"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "JOURNEY-001",
@@ -936,7 +2498,25 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-003",
+        "SEC-001",
+        "SEC-002",
+        "SEC-003"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "JOURNEY-002",
@@ -951,7 +2531,23 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-001",
+        "SEC-004"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "JOURNEY-003",
@@ -966,7 +2562,24 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-004",
+        "SEC-006",
+        "SEC-007"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "JOURNEY-004",
@@ -981,7 +2594,24 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-004",
+        "SEC-002",
+        "SEC-005"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "JOURNEY-005",
@@ -996,7 +2626,24 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-008",
+        "SEC-005",
+        "SEC-007"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "JOURNEY-006",
@@ -1011,7 +2658,23 @@
       ],
       "blockingForLaunch": false,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P2",
+      "dependencyIds": [
+        "SEC-002",
+        "SEC-010"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "JOURNEY-007",
@@ -1026,7 +2689,23 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-010",
+        "SEC-008"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "JOURNEY-008",
@@ -1041,7 +2720,23 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-012",
+        "SEC-011"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "JOURNEY-009",
@@ -1056,7 +2751,23 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-011",
+        "JOURNEY-007"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "JOURNEY-010",
@@ -1071,7 +2782,23 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-008",
+        "SEC-007"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     },
     {
       "id": "JOURNEY-011",
@@ -1086,7 +2813,23 @@
       ],
       "blockingForLaunch": true,
       "status": "EVIDENCE_PENDING",
-      "evidence": []
+      "evidence": [],
+      "owner": "UNASSIGNED",
+      "ownerRole": "Product / Domain Operations / SRE",
+      "priority": "P1",
+      "dependencyIds": [
+        "CODE-010",
+        "JOURNEY-007"
+      ],
+      "validationEnvironments": [
+        "CI",
+        "PREVIEW",
+        "SANDBOX",
+        "PRODUCTION_READ_ONLY"
+      ],
+      "commitSha": null,
+      "lastVerifiedAt": null,
+      "reviewer": null
     }
   ],
   "goLiveGate": {
