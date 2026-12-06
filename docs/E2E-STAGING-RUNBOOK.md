@@ -57,9 +57,11 @@ The GitHub Environment `production` is created automatically the first time its 
 
 ## Fixture provisioning
 
-Before fixture provisioning, `scripts/check-staging-migration-parity.mjs` runs the pinned Supabase CLI 3.5.0 `migration list` against `E2E_STAGING_DATABASE_URL`. It compares local and remote migration version sets and fails closed on any mismatch. This is a read-only history query; it never runs `migration repair`, `db push`, `migration up`, or applies SQL. Supabase documents that migration history comparison uses the version timestamps; matching history does not, by itself, prove byte-for-byte SQL or schema equivalence.
+Before fixture provisioning, the workflow first calls the live Staging Preview `/api/health` endpoint and requires `environment=preview`, `status=ok`, `database=operational` and `supabaseProjectRef=yjxybhpubxhblfyfzlmk`. This happens before the first database write, so an incorrectly configured Preview cannot seed the Staging database while its app runtime still points at Production. Only then does `scripts/check-staging-migration-parity.mjs` run the pinned Supabase CLI 3.5.0 `migration list` against `E2E_STAGING_DATABASE_URL`. It compares local and remote migration version sets and fails closed on any mismatch. This is a read-only history query; it never runs `migration repair`, `db push`, `migration up`, or applies SQL. Supabase documents that migration history comparison uses the version timestamps; matching history does not, by itself, prove byte-for-byte SQL or schema equivalence.
 
 `scripts/provision-staging-e2e.mjs` supports a read-only `--dry-run` (the default) and a write-enabled `--apply`. The workflow invokes `--apply` only after the Staging project/origin preflight passes.
+
+The workflow generates two fresh 256-bit random passwords per run and passes them to the provisioner as job-scoped environment values; the values are never logged or stored as repository/Environment secrets. The provisioner is allowed to create the two reserved `.test` identities on the first successful Staging run, and on later runs it rotates passwords only for users already marked with `app_metadata.credi_staging_e2e=true`.
 
 The script is idempotent and uses stable fixture identifiers. It:
 
