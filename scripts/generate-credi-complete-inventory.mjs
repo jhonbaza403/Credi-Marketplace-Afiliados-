@@ -108,7 +108,7 @@ function buildManifest(scan) {
   return JSON.stringify({
     schemaVersion: "1.0.0",
     generatedBy: "scripts/generate-credi-complete-inventory.mjs",
-    purpose: "Manifesto físico completo. La presencia de un archivo prueba descubrimiento, no funcionalidad ni certificación.",
+    purpose: "Manifiesto físico completo. La presencia de un archivo prueba descubrimiento, no funcionalidad ni certificación.",
     counts: {
       files: scan.files.length,
       directories: scan.directories.length,
