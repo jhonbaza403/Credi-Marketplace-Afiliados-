@@ -23,7 +23,7 @@ test.describe("Credi Staging journey — synthetic operation and LIVE metadata",
     await page.getByLabel("Correo electrónico").fill(userEmail!);
     await page.getByLabel("Contraseña").fill(userPassword!);
     await page.getByRole("button", { name: "Ingresar al portal" }).click();
-    await page.waitForURL(/\\/chat(?:\\?|$)/);
+    await page.waitForURL(/\/chat(?:\?|$)/);
   }
 
   test("verifies the synthetic zero-value financial trace without posting funds @staging", async ({ page }) => {
