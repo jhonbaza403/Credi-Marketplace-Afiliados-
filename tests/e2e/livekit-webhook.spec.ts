@@ -53,7 +53,7 @@ test.describe("Credi LIVE — LiveKit webhook HTTP boundary", () => {
       headers: { "content-type": "application/json" },
     });
     expect(response.status()).toBe(401);
-    await expect(response.json()).resolves.toMatchObject({ success: false, code: "UNAUTHENTICATED" });
+    await expect(response.json()).resolves.toMatchObject({ success: false, code: "AUTHENTICATION_ERROR" });
   });
 
 });
