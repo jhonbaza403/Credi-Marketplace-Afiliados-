@@ -26,6 +26,8 @@ const deploy = readRequired(".github/workflows/deploy.yml");
 const preview = readRequired(".github/workflows/preview-gate.yml");
 const security = readRequired(".github/workflows/security.yml");
 const stagingE2E = readRequired(".github/workflows/staging-e2e.yml");
+const stagingProvisioner = readRequired("scripts/provision-staging-e2e.mjs");
+const stagingRunbook = readRequired("docs/E2E-STAGING-RUNBOOK.md");
 const admin = readRequired(".github/workflows/vercel-platform-admin.yml");
 const ignoreBuild = readRequired("scripts/vercel-ignore-build.mjs");
 
@@ -71,16 +73,24 @@ assert(preview.includes("build-rate-limit") && preview.includes("deployment buil
 assert(stagingE2E.includes("workflow_dispatch:"), "Staging E2E must support manual execution");
 assert(stagingE2E.includes("cron:"), "Staging E2E must support scheduled execution");
 assert(stagingE2E.includes("environment: staging"), "Staging E2E must bind to the protected staging environment");
+assert(stagingE2E.includes("node scripts/provision-staging-e2e.mjs --apply"), "Staging E2E must provision dedicated fixtures before the heavy tests");
+assert(stagingE2E.includes("E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY"), "Staging E2E must inject a dedicated Staging service-role key into the provisioning step");
+assert(!stagingE2E.includes("E2E_STAGING_STORAGE_STATE_JSON"), "Staging E2E must create test sessions from dedicated accounts rather than static storage state");
+assert(stagingE2E.includes("E2E_STAGING_SUPABASE_PROJECT_REF"), "Staging E2E must explicitly select its Supabase project ref");
+assert(stagingProvisioner.includes('const PRODUCTION_SUPABASE_REF = "fusnmvmveqdzmzohhlzm"'), "Staging provisioner must hard-block the known production Supabase project");
+assert(stagingProvisioner.includes('normalized.endsWith(".test")'), "Staging provisioner must restrict synthetic identities to the reserved .test domain");
+assert(stagingProvisioner.includes('if (!apply)'), "Staging provisioner must default to a read-only dry run");
+assert(stagingProvisioner.includes('no_funds_moved: true'), "Staging financial fixtures must be synthetic and explicitly zero-funds");
+assert(stagingProvisioner.includes('credi-staging-fixture://metadata-only/'), "Staging LIVE fixture must be clearly metadata-only");
+assert(stagingRunbook.includes("does not certify LiveKit publication"), "Staging runbook must not overstate metadata-only LIVE coverage");
 for (const secret of [
   "E2E_STAGING_BASE_URL",
-  "E2E_STAGING_STORAGE_STATE_JSON",
-  "E2E_STAGING_OPERATION_ID",
-  "E2E_STAGING_LIVE_ROOM_ID",
-  "E2E_STAGING_USER_EMAIL",
+  "E2E_STAGING_SUPABASE_URL",
+  "E2E_STAGING_SUPABASE_PROJECT_REF",
+  "E2E_STAGING_SUPABASE_PUBLISHABLE_KEY",
+  "E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY",
   "E2E_STAGING_USER_PASSWORD",
-  "E2E_STAGING_PEER_EMAIL",
   "E2E_STAGING_PEER_PASSWORD",
-  "E2E_STAGING_CONVERSATION_ID",
 ]) {
   assert(stagingE2E.includes(`secrets.${secret}`), `Staging E2E must require its dedicated secret: ${secret}`);
 }
