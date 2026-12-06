@@ -27,6 +27,17 @@ function providerState(...values: Array<string | undefined>): HealthState {
   return configured(...values) ? "configured" : "unconfigured"
 }
 
+function supabaseProjectRef(value: string | undefined): string | null {
+  if (!value) return null
+  try {
+    const hostname = new URL(value).hostname
+    const match = hostname.match(/^([a-z0-9]{20})\\.supabase\\.co$/i)
+    return match?.[1] ?? null
+  } catch {
+    return null
+  }
+}
+
 export async function GET(request: Request) {
   const requestId = requestIdFrom(request)
   const timestamp = new Date().toISOString()
@@ -73,6 +84,9 @@ export async function GET(request: Request) {
       status,
       service: "credi-marketplace",
       timestamp,
+      // The Supabase project ref is public deployment metadata, not a credential.
+      // It allows the read-only Production smoke test to verify the real DB target.
+      supabaseProjectRef: supabaseProjectRef(supabaseUrl),
       deployment: process.env.VERCEL_DEPLOYMENT_ID ?? null,
       environment: process.env.VERCEL_ENV ?? process.env.NODE_ENV ?? null,
       checks: {
