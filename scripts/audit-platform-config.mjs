@@ -109,6 +109,12 @@ assert(stagingE2E.includes("workflow_dispatch:"), "Staging E2E must support manu
 assert(stagingE2E.includes("cron:"), "Staging E2E must support scheduled execution");
 assert(stagingE2E.includes("environment: staging"), "Staging E2E must bind to the protected staging environment");
 assert(stagingE2E.includes("node scripts/provision-staging-e2e.mjs --apply"), "Staging E2E must provision dedicated fixtures before the heavy tests");
+assert(stagingE2E.includes("config/credi-deployment-targets.json"), "Staging E2E must load the verified app and Supabase destinations from the manifest");
+assert(stagingE2E.includes("randomBytes(32).toString(\"base64url\")"), "Staging E2E must generate fresh per-run passwords for reserved test identities");
+assert(!stagingE2E.includes("secrets.E2E_STAGING_USER_PASSWORD") && !stagingE2E.includes("secrets.E2E_STAGING_PEER_PASSWORD"), "Staging account passwords must not be stored as permanent GitHub secrets");
+assert(stagingE2E.includes("E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY") && stagingE2E.includes("E2E_STAGING_DATABASE_URL"), "Staging E2E must require only its two privileged Staging-only secrets");
+assert(deploymentTargets.staging.appUrl === "https://credi-marketplace-afilia-git-6ec9d9-credi-marketplace-afiliados.vercel.app", "Staging manifest must identify the verified branch-specific Preview URL");
+assert(deploymentTargets.staging.supabasePublishableKey?.startsWith("sb_publishable_"), "Staging manifest must contain only the public publishable Supabase key, not service-role credentials");
 assert(stagingE2E.includes("node scripts/check-staging-migration-parity.mjs"), "Staging E2E must enforce read-only migration parity before fixture provisioning");
 assert(stagingMigrationParity.includes("supabase@3.5.0") && stagingMigrationParity.includes(`"migration", "list"`), "Staging parity must use the pinned Supabase CLI migration list command");
 assert(stagingMigrationParity.includes("No migration, repair, push, or schema mutation was executed"), "Staging migration parity must remain read-only");
@@ -129,14 +135,8 @@ assert(appUrl.includes("deployedBranch !== configuredBranch"), "Staging origin m
 assert(proxy.includes('import { getAppUrl } from "@/lib/app-url"'), "Canonical host enforcement must use the branch-scoped app URL resolver");
 assert(!proxy.includes('import { CANONICAL_APP_URL } from "@/lib/app-url"'), "Proxy must not bypass the branch-scoped Staging origin resolver");
 for (const secret of [
-  "E2E_STAGING_BASE_URL",
-  "E2E_STAGING_SUPABASE_URL",
-  "E2E_STAGING_SUPABASE_PROJECT_REF",
-  "E2E_STAGING_SUPABASE_PUBLISHABLE_KEY",
   "E2E_STAGING_SUPABASE_SERVICE_ROLE_KEY",
   "E2E_STAGING_DATABASE_URL",
-  "E2E_STAGING_USER_PASSWORD",
-  "E2E_STAGING_PEER_PASSWORD",
 ]) {
   assert(stagingE2E.includes(`secrets.${secret}`), `Staging E2E must require its dedicated secret: ${secret}`);
 }
