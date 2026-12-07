@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   upsertPayloads: [] as Array<Record<string, unknown>>,
   rpcPayloads: [] as Array<{ functionName: string; args: Record<string, unknown> }>,
   updateMatched: true,
+  failUpsert: false,
   claimData: { status: "claimed", claim_token: "claim-token" } as Record<string, unknown>,
 }));
 
@@ -69,7 +70,10 @@ function configureRoom(overrides: Record<string, unknown> = {}) {
   const table = {
     ...query,
     insert: vi.fn(async (payload: Record<string, unknown>) => { mocks.insertPayloads.push(payload); return { error: null }; }),
-    upsert: vi.fn(async (payload: Record<string, unknown>) => { mocks.upsertPayloads.push(payload); return { error: null }; }),
+    upsert: vi.fn(async (payload: Record<string, unknown>) => {
+      mocks.upsertPayloads.push(payload);
+      return { error: mocks.failUpsert ? new Error("simulated transient write failure") : null };
+    }),
     update: vi.fn((payload: Record<string, unknown>) => {
       mocks.updatePayloads.push(payload);
       return updateQuery;
@@ -113,6 +117,7 @@ describe("LiveKit webhook endpoint", () => {
     mocks.upsertPayloads.length = 0;
     mocks.rpcPayloads.length = 0;
     mocks.updateMatched = true;
+    mocks.failUpsert = false;
     mocks.claimData = { status: "claimed", claim_token: "claim-token" };
     mocks.getLiveKitViewerStats.mockResolvedValue({ concurrentViewers: 0, participants: 1 });
   });
@@ -292,6 +297,24 @@ describe("LiveKit webhook endpoint", () => {
     });
   });
 
+  it("releases the durable event lease when a retryable metric write fails", async () => {
+    configureRoom();
+    mocks.failUpsert = true;
+    mocks.verifyLiveKitWebhook.mockResolvedValue(event({
+      id: "evt-metric-retry",
+      event: "participant_joined",
+      participant: { identity: "credi-viewer-user-3-session" },
+    }));
+
+    const response = await POST(request());
+
+    expect(response.status).toBe(503);
+    expect(mocks.rpcPayloads).toContainEqual({
+      functionName: "release_livekit_webhook_event",
+      args: { p_event_id: "evt-metric-retry", p_claim_token: "claim-token" },
+    });
+    expect(mocks.rpcPayloads.some(call => call.functionName === "complete_livekit_webhook_event")).toBe(false);
+  });
   it("does not count hosts or guests as concurrent viewers", async () => {
     configureRoom();
     mocks.getLiveKitViewerStats.mockResolvedValue({ concurrentViewers: 0, participants: 2 });
