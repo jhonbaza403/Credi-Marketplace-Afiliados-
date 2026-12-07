@@ -72,8 +72,8 @@ for (const check of checks) {
   checkIds.add(check.id);
   if (!expectedDimensions.includes(check.dimension)) fail(`Dimensión inválida en ${check.id}.`);
   if (!allowedStatuses.has(check.status)) fail(`Estado inválido en ${check.id}: ${check.status}.`);
-  if (!Array.isArray(check.acceptanceCriteria) || check.acceptanceCriteria.length === 0) {
-    fail(`Criterio de aceptación ausente en ${check.id}.`);
+  if (typeof check.acceptanceCriteria !== "string" || check.acceptanceCriteria.trim().length === 0) {
+    fail(`Criterio de aceptación ausente o vacío en ${check.id}; debe ser texto no vacío.`);
   }
   if (!Array.isArray(check.evidenceRequired) || check.evidenceRequired.length === 0) {
     fail(`Evidencia requerida ausente en ${check.id}.`);
