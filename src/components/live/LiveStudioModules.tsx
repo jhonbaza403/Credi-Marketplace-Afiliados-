@@ -5,7 +5,7 @@ import { FormEvent, useCallback, useEffect, useState } from "react";
 // API payloads are runtime-validated by the Studio route; keep this UI boundary intentionally dynamic.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyRow = Record<string, any>;
-type StudioData = { room: AnyRow; invites: AnyRow[]; guests: AnyRow[]; polls: AnyRow[]; pollResults: AnyRow[]; questions: AnyRow[]; scenes: AnyRow[]; sources: AnyRow[]; recordings: AnyRow[]; metrics: AnyRow[]; moderation: AnyRow[]; chatMessages: AnyRow[]; blockedKeywords: AnyRow[]; restrictions: AnyRow[] };
+type StudioData = { room: AnyRow; recordingEnabled: boolean; invites: AnyRow[]; guests: AnyRow[]; polls: AnyRow[]; pollResults: AnyRow[]; questions: AnyRow[]; scenes: AnyRow[]; sources: AnyRow[]; recordings: AnyRow[]; metrics: AnyRow[]; moderation: AnyRow[]; chatMessages: AnyRow[]; blockedKeywords: AnyRow[]; restrictions: AnyRow[] };
 
 export function LiveStudioModules() {
   const [roomId, setRoomId] = useState("");
@@ -139,8 +139,19 @@ export function LiveStudioModules() {
         <h3 className="text-lg font-black">LIVE Center · datos observados</h3>
         <div className="mt-3 grid grid-cols-2 gap-3"><div className="rounded-xl bg-[var(--surface-secondary)] p-4"><p className="text-xs text-[var(--muted)]">Espectadores actuales</p><p className="text-2xl font-black">{data?.room?.viewer_count ?? 0}</p></div><div className="rounded-xl bg-[var(--surface-secondary)] p-4"><p className="text-xs text-[var(--muted)]">Pico registrado</p><p className="text-2xl font-black">{data?.room?.viewer_peak ?? 0}</p></div></div>
         <p className="mt-3 text-xs text-[var(--muted)]">Los espectadores conectados se cuentan desde los eventos de participantes de LiveKit; el pico y las capturas quedan persistidos cuando llegan webhooks firmados.</p>
-        <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] p-3 text-xs"><strong>Grabación Egress: desactivada temporalmente.</strong><p className="mt-1 text-[var(--muted)]">R2 todavía no está configurado. El inicio de grabaciones está bloqueado también en el servidor para evitar ejecuciones fallidas o almacenamiento incompleto.</p></div>
-        <h4 className="mt-4 font-bold">Métricas LiveKit verificadas</h4>{(data?.metrics ?? []).slice(0,5).map(metric=><div key={metric.id} className="mt-2 rounded-lg bg-[var(--surface-secondary)] p-2 text-xs">{metric.concurrent_viewers} espectadores · pico {metric.viewer_peak} · {new Date(metric.captured_at).toLocaleString()}</div>)}<h4 className="mt-4 font-bold">Grabaciones y replay privado</h4>{(data?.recordings ?? []).map(rec=><div key={rec.id} className="mt-2 rounded-lg bg-[var(--surface-secondary)] p-3 text-xs"><div className="flex flex-wrap items-center justify-between gap-2"><span>{rec.status} · {rec.egress_id ?? "Egress no asignado"}</span>{["starting","recording","processing"].includes(rec.status)&&<button onClick={()=>void act({action:"recording.stop",egressId:rec.egress_id})} className="font-bold text-rose-600">Detener</button>}</div>{rec.signed_playback_url&&<div className="mt-3 space-y-2"><video src={rec.signed_playback_url} controls playsInline className="w-full rounded-lg"/><a href={rec.signed_playback_url} target="_blank" rel="noreferrer" className="font-bold text-[var(--primary)]">Abrir replay seguro</a></div>}</div>)}
+        <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] p-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <strong>{data?.recordingEnabled ? "Grabación Egress habilitada." : "Grabación Egress desactivada: falta configurar R2."}</strong>
+              <p className="mt-1 text-[var(--muted)]">{data?.recordingEnabled
+                ? "Los archivos se guardan en almacenamiento privado y el replay se entrega mediante URL firmada."
+                : "El servidor mantiene bloqueado el inicio de grabaciones mientras falten las credenciales y el bucket de almacenamiento privado."}</p>
+            </div>
+            {data?.recordingEnabled && data?.room?.status === "live" && !(data?.recordings ?? []).some(rec => ["starting","recording","processing"].includes(rec.status)) &&
+              <button type="button" disabled={busy} onClick={() => void act({ action: "recording.start" })} className="rounded-xl bg-[var(--primary)] px-4 py-2 text-xs font-black text-white disabled:opacity-50">Iniciar grabación</button>}
+          </div>
+        </div>
+        <h4 className="mt-4 font-bold">Métricas LiveKit observadas</h4>{(data?.metrics ?? []).slice(0,5).map(metric=><div key={metric.id} className="mt-2 rounded-lg bg-[var(--surface-secondary)] p-2 text-xs">{metric.concurrent_viewers} espectadores · pico {metric.viewer_peak} · {new Date(metric.captured_at).toLocaleString()}</div>)}<h4 className="mt-4 font-bold">Grabaciones y replay privado</h4>{(data?.recordings ?? []).map(rec=><div key={rec.id} className="mt-2 rounded-lg bg-[var(--surface-secondary)] p-3 text-xs"><div className="flex flex-wrap items-center justify-between gap-2"><span>{rec.status} · {rec.egress_id ?? "Egress no asignado"}</span>{["starting","recording","processing"].includes(rec.status)&&<button onClick={()=>void act({action:"recording.stop",egressId:rec.egress_id})} className="font-bold text-rose-600">Detener</button>}</div>{rec.signed_playback_url&&<div className="mt-3 space-y-2"><video src={rec.signed_playback_url} controls playsInline className="w-full rounded-lg"/><a href={rec.signed_playback_url} target="_blank" rel="noreferrer" className="font-bold text-[var(--primary)]">Abrir replay seguro</a></div>}</div>)}
         {!data?.recordings?.length&&<p className="mt-2 text-xs text-[var(--muted)]">Todavía no hay grabaciones registradas.</p>}
       </article>
     </div>
