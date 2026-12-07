@@ -73,9 +73,13 @@ export async function POST(request: Request) {
   if (metadata.livekit_room_name !== expectedRoomName) return ignored();
   if (roomName && roomName !== expectedRoomName) return ignored();
 
-  // Terminal sessions are immutable. The conditional UPDATE below also protects
-  // against a host ending the room after this read but before the webhook write.
-  if ((room.status === "ended" || room.status === "cancelled") && eventType !== "room_finished") {
+  // Terminal sessions must not be resurrected by delayed participant/source
+  // events. Egress completion is the exception: LiveKit may finish uploading the
+  // recording after room_finished, and that final event must still mark the replay ready.
+  const isEgressLifecycleEvent = ["egress_started", "egress_updated", "egress_ended"].includes(eventType);
+  if ((room.status === "ended" || room.status === "cancelled")
+    && eventType !== "room_finished"
+    && !isEgressLifecycleEvent) {
     return ignored();
   }
   const isExpectedIngress = typeof metadata.livekit_ingress_id === "string"
