@@ -315,6 +315,36 @@ describe("LiveKit webhook endpoint", () => {
     });
     expect(mocks.rpcPayloads.some(call => call.functionName === "complete_livekit_webhook_event")).toBe(false);
   });
+  it("persists a late Egress completion after the room has ended without reopening the room", async () => {
+    configureRoom({ status: "ended", started_at: "2026-12-07T10:00:00.000Z" });
+    mocks.verifyLiveKitWebhook.mockResolvedValue(event({
+      id: "evt-egress-ended-after-room-finished",
+      event: "egress_ended",
+      egressInfo: {
+        egressId: "EG_credi_test_1234",
+        status: "EGRESS_COMPLETE",
+        fileResults: [{
+          filename: "s3://credi-live-recordings/live/room-1/recording.mp4",
+          duration: 125.9,
+          size: 987654,
+        }],
+      },
+    }));
+
+    const response = await POST(request());
+
+    expect(response.status).toBe(200);
+    expect(mocks.updatePayloads[0]).toMatchObject({
+      status: "ready",
+      storage_path: "live/room-1/recording.mp4",
+      duration_seconds: 125,
+      size_bytes: 987654,
+    });
+    expect(mocks.updatePayloads[0].finished_at).toEqual(expect.any(String));
+    expect(mocks.updatePayloads[1].status).toBeUndefined();
+    expect(mocks.updatePayloads[1].metadata).toMatchObject({ livekit_egress_state: "ended" });
+    expect(mocks.rpcPayloads.some(call => call.functionName === "complete_livekit_webhook_event")).toBe(true);
+  });
   it("does not count hosts or guests as concurrent viewers", async () => {
     configureRoom();
     mocks.getLiveKitViewerStats.mockResolvedValue({ concurrentViewers: 0, participants: 2 });
