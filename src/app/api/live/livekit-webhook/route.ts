@@ -31,9 +31,14 @@ export async function POST(request: Request) {
   if (!eventId || eventId.length > 255) {
     return NextResponse.json({ success: false, error: "El evento LiveKit no contiene un identificador válido." }, { status: 400 });
   }
-  const roomName = event.room?.name;
-  const ingressId = event.ingressInfo?.ingressId;
-  const egressId = event.egressInfo?.egressId;
+  const egressInfo = event.egressInfo as Record<string, unknown> | undefined;
+  const ingressInfo = event.ingressInfo as Record<string, unknown> | undefined;
+  // Room/participant events include event.room; Egress/Ingress webhooks carry
+  // their room name inside the corresponding provider info object instead.
+  const roomNameCandidate = event.room?.name ?? egressInfo?.roomName ?? ingressInfo?.roomName;
+  const roomName = typeof roomNameCandidate === "string" ? roomNameCandidate : undefined;
+  const ingressId = typeof ingressInfo?.ingressId === "string" ? ingressInfo.ingressId : undefined;
+  const egressId = typeof egressInfo?.egressId === "string" ? egressInfo.egressId : undefined;
   const participantIdentity = event.participant?.identity;
   const roomId = roomName?.startsWith("credi-live-") ? roomName.slice("credi-live-".length) : null;
 
@@ -168,7 +173,6 @@ export async function POST(request: Request) {
   }
 
   if (egressId && ["egress_started", "egress_updated", "egress_ended"].includes(eventType)) {
-    const egressInfo = event.egressInfo as Record<string, unknown> | undefined;
     const fileResults = Array.isArray(egressInfo?.fileResults) ? egressInfo.fileResults as Array<Record<string, unknown>> : [];
     const firstFile = fileResults[0];
     const fileName = typeof firstFile?.filename === "string" ? firstFile.filename : null;
