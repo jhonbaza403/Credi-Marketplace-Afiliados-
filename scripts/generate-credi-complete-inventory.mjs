@@ -8,7 +8,7 @@ const compareText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const CHECK_ONLY = process.argv.includes("--check");
 const REPORT = path.join(ROOT, "docs", "CREDI-COMPLETE-ECOSYSTEM-INVENTORY.md");
 const MANIFEST = path.join(ROOT, "docs", "CREDI-REPOSITORY-FILE-MANIFEST.json");
-const compareText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
 const IGNORED = new Set([
   ".git", "node_modules", ".next", ".vercel", ".turbo", "coverage",
   "playwright-report", "test-results", "dist", "build", "out"
