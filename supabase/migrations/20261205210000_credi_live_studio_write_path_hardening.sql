@@ -114,5 +114,7 @@ with check (
 
 -- Studio API routes use the authenticated Supabase client for these writes.
 -- RLS policies remain the row-level authorization boundary.
-grant insert, update on public.chat_live_recordings to authenticated;
+grant insert on public.chat_live_recordings to authenticated;
+revoke update on public.chat_live_recordings from authenticated;
+drop policy if exists live_recordings_host_update on public.chat_live_recordings;
 grant insert on public.chat_live_metric_events to authenticated;
