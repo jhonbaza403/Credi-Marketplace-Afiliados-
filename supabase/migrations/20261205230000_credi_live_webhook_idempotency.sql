@@ -98,6 +98,31 @@ begin
 end;
 $$;
 
+create or replace function public.release_livekit_webhook_event(
+  p_event_id text,
+  p_claim_token uuid
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $
+begin
+  if p_event_id is null or p_claim_token is null then
+    raise exception 'invalid_livekit_webhook_release' using errcode = '22023';
+  end if;
+
+  update private.livekit_webhook_events
+     set lease_expires_at = now(),
+         updated_at = now()
+   where event_id = p_event_id
+     and claim_token = p_claim_token
+     and status = 'processing';
+
+  return found;
+end;
+$;
+
 create or replace function public.complete_livekit_webhook_event(
   p_event_id text,
   p_claim_token uuid
@@ -131,9 +156,13 @@ $$;
 
 revoke all on function public.claim_livekit_webhook_event(uuid, text, text, timestamptz)
   from public, anon, authenticated;
+revoke all on function public.release_livekit_webhook_event(text, uuid)
+  from public, anon, authenticated;
 revoke all on function public.complete_livekit_webhook_event(text, uuid)
   from public, anon, authenticated;
 grant execute on function public.claim_livekit_webhook_event(uuid, text, text, timestamptz)
+  to service_role;
+grant execute on function public.release_livekit_webhook_event(text, uuid)
   to service_role;
 grant execute on function public.complete_livekit_webhook_event(text, uuid)
   to service_role;
