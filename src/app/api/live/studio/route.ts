@@ -363,7 +363,7 @@ export async function POST(request: Request) {
           metadata: { keyword: input.keyword ?? null },
         }).select("id,action,created_at").single();
         if (auditError) throw new Error("MODERATION_AUDIT_FAILED");
-        result = { ...(result && typeof result === "object" ? result : { value: result }), audit };
+        result = { ...(result as Record<string, unknown>), audit };
         break;
       }
       case "moderation.audit": {

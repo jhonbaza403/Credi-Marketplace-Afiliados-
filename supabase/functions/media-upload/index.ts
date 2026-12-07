@@ -108,7 +108,7 @@ async function privateStorageUsedBytes(userId: string): Promise<number> {
 
 Deno.serve(async (request) => {
   const origin = request.headers.get("Origin");
-  let stage = "request";
+  let stage = "authenticate";
   let context = "unknown";
 
   if (request.method === "OPTIONS") {
@@ -124,7 +124,6 @@ Deno.serve(async (request) => {
   if (request.method !== "POST") return response({ error: "METHOD_NOT_ALLOWED" }, 405, origin);
 
   try {
-    stage = "authenticate";
     const authorization = request.headers.get("Authorization");
     if (!authorization?.startsWith("Bearer ")) return response({ error: "UNAUTHORIZED" }, 401, origin);
     const token = authorization.slice("Bearer ".length).trim();
