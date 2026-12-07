@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient, createBearerClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { isSameOrigin } from "@/lib/security/csrf";
 import { requireApiAccountAccess } from "@/lib/auth/api-account-access";
 import { distributedRateLimit } from "@/lib/security/rate-limit";
@@ -399,7 +400,16 @@ export async function POST(request: Request) {
         if (readError || !existing) throw new Error("RECORDING_NOT_FOUND");
         if (existing.status === "ready" || existing.status === "failed" || existing.status === "deleted") throw new Error("RECORDING_NOT_ACTIVE");
         const info = await stopLiveKitRecording(input.egressId);
-        const { data, error: updateError } = await supabase.from("chat_live_recordings").update({ status: "processing", metadata: { egress_status: info.status, stop_requested_at: new Date().toISOString() } }).eq("id", existing.id).select("*").single();
+        // The authenticated host was verified by ownedRoom() above. Keep lifecycle
+        // fields server-controlled: authenticated clients must not update them directly.
+        const admin = createAdminClient();
+        const { data, error: updateError } = await admin.from("chat_live_recordings")
+          .update({ status: "processing", metadata: { egress_status: info.status, stop_requested_at: new Date().toISOString() } })
+          .eq("id", existing.id)
+          .eq("room_id", input.roomId)
+          .eq("egress_id", input.egressId)
+          .select("*")
+          .single();
         if (updateError) throw new Error("RECORDING_STOP_PERSISTENCE_FAILED");
         result = data; break;
       }
