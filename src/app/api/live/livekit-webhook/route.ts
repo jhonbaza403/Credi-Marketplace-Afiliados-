@@ -28,6 +28,9 @@ export async function POST(request: Request) {
 
   const eventType = typeof event.event === "string" ? event.event : "unknown";
   const eventId = typeof event.id === "string" ? event.id : null;
+  if (!eventId || eventId.length > 255) {
+    return NextResponse.json({ success: false, error: "El evento LiveKit no contiene un identificador válido." }, { status: 400 });
+  }
   const roomName = event.room?.name;
   const ingressId = event.ingressInfo?.ingressId;
   const egressId = event.egressInfo?.egressId;
@@ -66,13 +69,6 @@ export async function POST(request: Request) {
   const metadata = room.metadata && typeof room.metadata === "object"
     ? room.metadata as Record<string, unknown>
     : {};
-  const recentEventIds = Array.isArray(metadata.livekit_recent_event_ids)
-    ? metadata.livekit_recent_event_ids.filter((value): value is string => typeof value === "string")
-    : [];
-  if (eventId && recentEventIds.includes(eventId)) {
-    console.info("[credi-livekit-webhook] duplicate delivery acknowledged", { eventType, eventId, roomId: room.id });
-    return NextResponse.json({ success: true, duplicate: true });
-  }
   const expectedRoomName = `credi-live-${room.id}`;
   if (metadata.livekit_room_name !== expectedRoomName) return ignored();
   if (roomName && roomName !== expectedRoomName) return ignored();
@@ -88,6 +84,27 @@ export async function POST(request: Request) {
     && metadata.livekit_host_identity === participantIdentity;
 
   const receivedAt = new Date().toISOString();
+  const { data: claimData, error: claimError } = await supabase.rpc("claim_livekit_webhook_event", {
+    p_room_id: room.id,
+    p_event_id: eventId,
+    p_event_type: eventType,
+    p_received_at: receivedAt,
+  });
+  if (claimError) {
+    console.error("[credi-livekit-webhook] event claim failed", { eventType, eventId, roomId: room.id });
+    return NextResponse.json({ success: false, error: "No fue posible reservar el evento LIVE." }, { status: 503 });
+  }
+  const claim = claimData && typeof claimData === "object" ? claimData as Record<string, unknown> : {};
+  if (claim.status === "completed") {
+    return NextResponse.json({ success: true, duplicate: true });
+  }
+  if (claim.status !== "claimed" || typeof claim.claim_token !== "string") {
+    // An event with an active lease is being processed elsewhere. Ask LiveKit
+    // to retry instead of acknowledging a delivery whose outcome is unknown.
+    return NextResponse.json({ success: false, error: "El evento LIVE ya está en procesamiento." }, { status: 503 });
+  }
+  const claimToken = claim.claim_token;
+
   const isParticipantPresenceEvent = ["participant_joined", "participant_left", "participant_connection_aborted"].includes(eventType);
   let viewerStats: { concurrentViewers: number; participants: number } | null = null;
   if (isParticipantPresenceEvent) {
@@ -99,12 +116,6 @@ export async function POST(request: Request) {
     }
   }
   const nextMetadata: Record<string, unknown> = { ...metadata };
-  // Event IDs are committed only after guest, recording, room and metric writes succeed.
-  delete nextMetadata.livekit_last_event;
-  delete nextMetadata.livekit_last_event_id;
-  delete nextMetadata.livekit_last_event_at;
-  delete nextMetadata.livekit_recent_event_ids;
-
   if (eventType === "room_started") nextMetadata.livekit_room_state = "started";
   else if (eventType === "room_finished") nextMetadata.livekit_room_state = "finished";
 
@@ -205,17 +216,26 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: false, error: "No fue posible sincronizar el estado LIVE." }, { status: 500 });
   }
   if (!updatedRoom) {
+    const { error: completionError } = await supabase.rpc("complete_livekit_webhook_event", {
+      p_event_id: eventId,
+      p_claim_token: claimToken,
+    });
+    if (completionError) {
+      console.error("[credi-livekit-webhook] stale event completion failed", { eventType, eventId, roomId: room.id });
+      return NextResponse.json({ success: false, error: "No fue posible confirmar el evento LIVE." }, { status: 503 });
+    }
     console.info("[credi-livekit-webhook] stale event ignored after concurrent room transition", { eventType, eventId, roomId: room.id });
     return ignored();
   }
 
   if (viewerStats) {
-    const { error: snapshotError } = await supabase.from("chat_live_metric_snapshots").insert({
+    const { error: snapshotError } = await supabase.from("chat_live_metric_snapshots").upsert({
       room_id: room.id,
+      event_id: eventId,
       captured_at: receivedAt,
       concurrent_viewers: viewerStats.concurrentViewers,
       viewer_peak: Math.max(Number(room.viewer_peak ?? 0), viewerStats.concurrentViewers),
-    });
+    }, { onConflict: "event_id", ignoreDuplicates: true });
     if (snapshotError) {
       console.error("[credi-livekit-webhook] metric snapshot write failed", { eventType, eventId, roomId: room.id });
       return NextResponse.json({ success: false, error: "No fue posible guardar la métrica LIVE." }, { status: 503 });
@@ -234,14 +254,12 @@ export async function POST(request: Request) {
     }
   }
 
-  const { error: eventMarkerError } = await supabase.rpc("record_livekit_webhook_event", {
-    p_room_id: room.id,
+  const { error: completionError } = await supabase.rpc("complete_livekit_webhook_event", {
     p_event_id: eventId,
-    p_event_type: eventType,
-    p_received_at: receivedAt,
+    p_claim_token: claimToken,
   });
-  if (eventMarkerError) {
-    console.error("[credi-livekit-webhook] event marker write failed", { eventType, eventId, roomId: room.id });
+  if (completionError) {
+    console.error("[credi-livekit-webhook] event completion failed", { eventType, eventId, roomId: room.id });
     return NextResponse.json({ success: false, error: "No fue posible confirmar el evento LIVE." }, { status: 503 });
   }
 
