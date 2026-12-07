@@ -106,7 +106,7 @@ returns boolean
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 begin
   if p_event_id is null or p_claim_token is null then
     raise exception 'invalid_livekit_webhook_release' using errcode = '22023';
@@ -121,7 +121,7 @@ begin
 
   return found;
 end;
-$;
+$$;
 
 create or replace function public.complete_livekit_webhook_event(
   p_event_id text,
