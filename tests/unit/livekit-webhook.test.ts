@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   upsertPayloads: [] as Array<Record<string, unknown>>,
   rpcPayloads: [] as Array<{ functionName: string; args: Record<string, unknown> }>,
   updateMatched: true,
+  claimData: { status: "claimed", claim_token: "claim-token" } as Record<string, unknown>,
 }));
 
 vi.mock("@/lib/supabase/admin", () => ({
@@ -78,7 +79,8 @@ function configureRoom(overrides: Record<string, unknown> = {}) {
     from: vi.fn(() => table),
     rpc: vi.fn(async (functionName: string, args: Record<string, unknown>) => {
       mocks.rpcPayloads.push({ functionName, args });
-      return { error: null };
+      if (functionName === "claim_livekit_webhook_event") return { data: mocks.claimData, error: null };
+      return { data: true, error: null };
     }),
   };
   mocks.createAdminClient.mockReturnValue(supabase);
@@ -111,6 +113,7 @@ describe("LiveKit webhook endpoint", () => {
     mocks.upsertPayloads.length = 0;
     mocks.rpcPayloads.length = 0;
     mocks.updateMatched = true;
+    mocks.claimData = { status: "claimed", claim_token: "claim-token" };
     mocks.getLiveKitViewerStats.mockResolvedValue({ concurrentViewers: 0, participants: 1 });
   });
 
@@ -126,13 +129,9 @@ describe("LiveKit webhook endpoint", () => {
     expect(mocks.createAdminClient).not.toHaveBeenCalled();
   });
 
-  it("acknowledges a duplicate event ID without writing to the room", async () => {
-    configureRoom({
-      metadata: {
-        livekit_room_name: roomName,
-        livekit_recent_event_ids: ["evt-duplicate"],
-      },
-    });
+  it("acknowledges a completed duplicate event without writing to the room", async () => {
+    configureRoom();
+    mocks.claimData = { status: "completed" };
     mocks.verifyLiveKitWebhook.mockResolvedValue(event({ id: "evt-duplicate" }));
 
     const response = await POST(request());
@@ -140,6 +139,28 @@ describe("LiveKit webhook endpoint", () => {
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toMatchObject({ success: true, duplicate: true });
     expect(mocks.updatePayloads).toHaveLength(0);
+    expect(mocks.rpcPayloads[0].functionName).toBe("claim_livekit_webhook_event");
+  });
+
+  it("asks the provider to retry while another delivery holds the processing lease", async () => {
+    configureRoom();
+    mocks.claimData = { status: "in_progress", lease_expires_at: "2026-12-07T12:00:00Z" };
+    mocks.verifyLiveKitWebhook.mockResolvedValue(event({ id: "evt-in-progress" }));
+
+    const response = await POST(request());
+
+    expect(response.status).toBe(503);
+    expect(mocks.updatePayloads).toHaveLength(0);
+    expect(mocks.rpcPayloads).toHaveLength(1);
+  });
+
+  it("rejects a signed event without an ID before database access", async () => {
+    mocks.verifyLiveKitWebhook.mockResolvedValue(event({ id: undefined }));
+
+    const response = await POST(request());
+
+    expect(response.status).toBe(400);
+    expect(mocks.createAdminClient).not.toHaveBeenCalled();
   });
 
   it("records room_started but does not activate LIVE by itself", async () => {
@@ -242,8 +263,9 @@ describe("LiveKit webhook endpoint", () => {
     expect(mocks.getLiveKitViewerStats).toHaveBeenCalledWith(roomName);
     expect(mocks.updatePayloads[0].viewer_count).toBe(2);
     expect(mocks.updatePayloads[0].viewer_peak).toBe(2);
-    expect(mocks.insertPayloads).toContainEqual(expect.objectContaining({
+    expect(mocks.upsertPayloads).toContainEqual(expect.objectContaining({
       room_id: roomId,
+      event_id: "evt-viewer-joined",
       concurrent_viewers: 2,
       viewer_peak: 2,
     }));
@@ -253,12 +275,19 @@ describe("LiveKit webhook endpoint", () => {
       event_key: "evt-viewer-joined",
     }));
     expect(mocks.rpcPayloads).toContainEqual({
-      functionName: "record_livekit_webhook_event",
+      functionName: "claim_livekit_webhook_event",
       args: {
         p_room_id: roomId,
         p_event_id: "evt-viewer-joined",
         p_event_type: "participant_joined",
         p_received_at: expect.any(String),
+      },
+    });
+    expect(mocks.rpcPayloads).toContainEqual({
+      functionName: "complete_livekit_webhook_event",
+      args: {
+        p_event_id: "evt-viewer-joined",
+        p_claim_token: "claim-token",
       },
     });
   });
