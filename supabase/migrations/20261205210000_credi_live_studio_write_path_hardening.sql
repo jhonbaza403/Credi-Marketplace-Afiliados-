@@ -10,7 +10,7 @@ with check (
     select 1
     from public.chat_live_polls p
     join public.chat_live_rooms r on r.id = p.room_id
-    where p.id = poll_id
+    where p.id = chat_live_poll_votes.poll_id
       and p.status = 'open'
       and r.status = 'live'
       and not exists (
@@ -28,7 +28,8 @@ with check (
   and exists (
     select 1
     from public.chat_live_poll_options o
-    where o.id = option_id and o.poll_id = poll_id
+    where o.id = chat_live_poll_votes.option_id
+      and o.poll_id = chat_live_poll_votes.poll_id
   )
 );
 
