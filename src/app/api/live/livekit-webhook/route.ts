@@ -104,6 +104,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: false, error: "El evento LIVE ya está en procesamiento." }, { status: 503 });
   }
   const claimToken = claim.claim_token;
+  const releaseClaim = async () => {
+    const { error: releaseError } = await supabase.rpc("release_livekit_webhook_event", {
+      p_event_id: eventId,
+      p_claim_token: claimToken,
+    });
+    if (releaseError) {
+      console.error("[credi-livekit-webhook] event lease release failed", { eventType, eventId, roomId: room.id });
+    }
+  };
 
   const isParticipantPresenceEvent = ["participant_joined", "participant_left", "participant_connection_aborted"].includes(eventType);
   let viewerStats: { concurrentViewers: number; participants: number } | null = null;
@@ -112,6 +121,7 @@ export async function POST(request: Request) {
       viewerStats = await getLiveKitViewerStats(expectedRoomName);
     } catch {
       console.error("[credi-livekit-webhook] participant telemetry unavailable", { eventType, eventId, roomId: room.id });
+      await releaseClaim();
       return NextResponse.json({ success: false, error: "No fue posible consultar la telemetría de participantes." }, { status: 503 });
     }
   }
@@ -141,6 +151,7 @@ export async function POST(request: Request) {
       .in("stage_status", ["admitted", "on_stage"]);
     if (guestPresenceError) {
       console.error("[credi-livekit-webhook] guest presence sync failed", { eventType, eventId, roomId: room.id });
+      await releaseClaim();
       return NextResponse.json({ success: false, error: "No fue posible sincronizar el estado del invitado." }, { status: 503 });
     }
   }
@@ -172,6 +183,7 @@ export async function POST(request: Request) {
     const { error: recordingError } = await supabase.from("chat_live_recordings").update(recordingUpdate).eq("room_id", room.id).eq("egress_id", egressId);
     if (recordingError) {
       console.error("[credi-livekit-webhook] recording sync failed", { eventType, egressId, roomId: room.id });
+      await releaseClaim();
       return NextResponse.json({ success: false, error: "No fue posible sincronizar la grabación." }, { status: 500 });
     }
   }
@@ -213,6 +225,7 @@ export async function POST(request: Request) {
 
   if (updateError) {
     console.error("[credi-livekit-webhook] room update failed", { eventType, eventId, roomId: room.id });
+    await releaseClaim();
     return NextResponse.json({ success: false, error: "No fue posible sincronizar el estado LIVE." }, { status: 500 });
   }
   if (!updatedRoom) {
@@ -222,6 +235,7 @@ export async function POST(request: Request) {
     });
     if (completionError) {
       console.error("[credi-livekit-webhook] stale event completion failed", { eventType, eventId, roomId: room.id });
+      await releaseClaim();
       return NextResponse.json({ success: false, error: "No fue posible confirmar el evento LIVE." }, { status: 503 });
     }
     console.info("[credi-livekit-webhook] stale event ignored after concurrent room transition", { eventType, eventId, roomId: room.id });
@@ -238,6 +252,7 @@ export async function POST(request: Request) {
     }, { onConflict: "event_id", ignoreDuplicates: true });
     if (snapshotError) {
       console.error("[credi-livekit-webhook] metric snapshot write failed", { eventType, eventId, roomId: room.id });
+      await releaseClaim();
       return NextResponse.json({ success: false, error: "No fue posible guardar la métrica LIVE." }, { status: 503 });
     }
     if (eventId && participantIdentity?.startsWith("credi-viewer-")) {
@@ -249,6 +264,7 @@ export async function POST(request: Request) {
       }, { onConflict: "room_id,event_key", ignoreDuplicates: true });
       if (metricEventError) {
         console.error("[credi-livekit-webhook] metric event write failed", { eventType, eventId, roomId: room.id });
+        await releaseClaim();
         return NextResponse.json({ success: false, error: "No fue posible guardar el evento de audiencia." }, { status: 503 });
       }
     }
@@ -260,6 +276,7 @@ export async function POST(request: Request) {
   });
   if (completionError) {
     console.error("[credi-livekit-webhook] event completion failed", { eventType, eventId, roomId: room.id });
+    await releaseClaim();
     return NextResponse.json({ success: false, error: "No fue posible confirmar el evento LIVE." }, { status: 503 });
   }
 
