@@ -150,7 +150,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          node <<'NODE'
+          node --input-type=module <<'NODE'
           const target = new URL(process.env.PLAYWRIGHT_BASE_URL);
           const expectedRef = process.env.E2E_STAGING_SUPABASE_PROJECT_REF;
           if (target.origin !== "https://credi-marketplace-afilia-git-6ec9d9-credi-marketplace-afiliados.vercel.app") {
