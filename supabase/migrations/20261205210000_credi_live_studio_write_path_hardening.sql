@@ -112,8 +112,8 @@ with check (
   )
 );
 
--- Studio API routes use the authenticated Supabase client for these writes.
--- RLS policies remain the row-level authorization boundary.
+-- Studio hosts remain authenticated for reads and inserts. Recording lifecycle updates
+-- are performed only by the server after ownedRoom() verifies the host identity.
 grant insert on public.chat_live_recordings to authenticated;
 revoke update on public.chat_live_recordings from authenticated;
 drop policy if exists live_recordings_host_update on public.chat_live_recordings;
