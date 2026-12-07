@@ -144,7 +144,6 @@ alter table public.chat_live_metric_snapshots
   add column if not exists event_id text;
 
 create unique index if not exists chat_live_metric_snapshots_event_id_uidx
-  on public.chat_live_metric_snapshots(event_id)
-  where event_id is not null;
+  on public.chat_live_metric_snapshots(event_id);
 
 commit;
