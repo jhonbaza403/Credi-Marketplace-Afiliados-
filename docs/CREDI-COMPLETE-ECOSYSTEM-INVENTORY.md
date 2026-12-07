@@ -19,8 +19,8 @@ Este informe se genera desde el árbol físico completo del repositorio; no se l
 
 | Área | Archivos | Directorios | Entradas |
 |---|---:|---:|---:|
-| .github | 11 | 1 | 12 |
 | (root) | 21 | 9 | 30 |
+| .github | 11 | 1 | 12 |
 | config | 3 | 0 | 3 |
 | docs | 51 | 5 | 56 |
 | public | 8 | 2 | 10 |
@@ -75,7 +75,7 @@ Los recuentos se calculan por coincidencia de rutas/archivos y pueden solaparse.
 
 | Dominio | Archivos coincidentes | Algunas superficies encontradas |
 |---|---:|---|
-| CREDI IDENTITY & ACCESS | 113 | .github/workflows/security.yml, docs/MODULE-READINESS-REGISTER-2026-12-05.md, docs/security.md, docs/security.svg, public/.well-known/security.txt, public/security.txt, scripts/audit-api-security.mjs, scripts/security-audit.mjs |
+| CREDI IDENTITY & ACCESS | 113 | .github/workflows/security.yml, SECURITY.md, docs/MODULE-READINESS-REGISTER-2026-12-05.md, docs/security.md, docs/security.svg, public/.well-known/security.txt, public/security.txt, scripts/audit-api-security.mjs |
 | CREDI SOCIAL | 34 | docs/CREDI_SOCIAL_AUDIT_2026.md, docs/social-publishing.md, docs/supabase/migration-archive, postcss.config.mjs, public/visuals/credi-social-network.svg, src/app/(public), src/app/api, src/app/historias |
 | CREDI MARKETPLACE & COMMERCE | 165 | .github/workflows/production-e2e.yml, docs/supabase/production-preview-promotion-audit-2026-11-06.md, public/visuals/marketplace-01.svg, public/visuals/marketplace-02.svg, public/visuals/marketplace-03.svg, src/app/(public), src/app/api, src/app/catalog |
 | CREDI AFFILIATE | 37 | docs/audits/2026-12-01-affiliate-growth-closure.md, src/app/(public), src/app/api, src/app/dashboard, src/components/affiliate, src/config/affiliate.config.ts, src/features/affiliate, src/features/payments |
@@ -85,7 +85,7 @@ Los recuentos se calculan por coincidencia de rutas/archivos y pueden solaparse.
 | CREDI PAY / WALLET / ESCROW / TAX | 98 | src/app/(public), src/app/api, src/app/escrow, src/app/wallet, src/components/checkout, src/components/payments, src/config/payment.config.ts, src/features/payments |
 | TRUST / KYC / KYB / REPUTATION | 43 | docs/BUILD-VERIFICATION.md, docs/compliance.md, src/app/admin, src/app/api, src/app/dashboard, src/components/admin, src/components/compliance, src/components/reputation |
 | SUPPLY / INVENTORY / FLEX / LOCKER | 15 | docs/CREDI-COMPLETE-ECOSYSTEM-INVENTORY.md, docs/REPOSITORY-INVENTORY-2026-12-05.md, scripts/generate-credi-complete-inventory.mjs, scripts/generate-repository-inventory.mjs, src/app/api, src/app/credi-flex, src/app/locker, src/services/inventory |
-| CREDI INTELLIGENCE / AI | 46 | AGENTS.md, config/credi-intelligence-domains.json, docs/CREDI-AI-ARCHITECTURE.md, docs/credi-intelligence-architecture.md, docs/CREDI-INTELLIGENCE-CONTROL-CENTER.md, docs/CREDI-INTELLIGENCE-GRAPH.md, docs/CREDI-TRACEABILITY-MODEL.md, scripts/build-credi-intelligence-graph.mjs |
+| CREDI INTELLIGENCE / AI | 46 | AGENTS.md, config/credi-intelligence-domains.json, docs/CREDI-AI-ARCHITECTURE.md, docs/CREDI-INTELLIGENCE-CONTROL-CENTER.md, docs/CREDI-INTELLIGENCE-GRAPH.md, docs/CREDI-TRACEABILITY-MODEL.md, docs/credi-intelligence-architecture.md, scripts/build-credi-intelligence-graph.mjs |
 | AUTOMATION | 15 | .github/workflows/ci.yml, .github/workflows/codeql.yml, .github/workflows/dependency-review.yml, .github/workflows/deploy.yml, .github/workflows/preview-gate.yml, .github/workflows/production-e2e.yml, .github/workflows/secrets.yml, .github/workflows/security.yml |
 | GROWTH / MARKETING / NOTIFICATIONS | 19 | docs/audits/2026-12-01-affiliate-growth-closure.md, src/app/api, src/app/marketing, src/components/notifications, src/features/marketing, src/services/notifications, supabase/migrations/013_marketplace_growth.sql, supabase/migrations/015_marketplace_growth.sql |
 | DEVELOPER PLATFORM / SDK / API | 32 | sdk/javascript/index.js, sdk/python/credi_client.py, sdk/typescript/src, src/app/api, src/app/developer, src/lib/oauth, src/lib/payments, src/lib/security |
@@ -171,8 +171,6 @@ sdk/typescript/
 sdk/typescript/src/
 src/
 src/app/
-src/app/.well-known/
-src/app/.well-known/credi-agent/
 src/app/(auth)/
 src/app/(auth)/auth/
 src/app/(auth)/auth/callback/
@@ -216,6 +214,8 @@ src/app/(public)/servicios/
 src/app/(public)/soporte/
 src/app/(public)/vender/
 src/app/(public)/videos/
+src/app/.well-known/
+src/app/.well-known/credi-agent/
 src/app/abastecimiento/
 src/app/abastecimiento/[id]/
 src/app/account/

@@ -4,6 +4,7 @@ import path from "node:path";
 import process from "node:process";
 
 const ROOT = process.cwd();
+const compareText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const CHECK_ONLY = process.argv.includes("--check");
 const REPORT = path.join(ROOT, "docs", "CREDI-COMPLETE-ECOSYSTEM-INVENTORY.md");
 const MANIFEST = path.join(ROOT, "docs", "CREDI-REPOSITORY-FILE-MANIFEST.json");
