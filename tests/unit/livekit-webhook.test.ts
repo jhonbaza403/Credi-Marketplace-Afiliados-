@@ -320,7 +320,9 @@ describe("LiveKit webhook endpoint", () => {
     mocks.verifyLiveKitWebhook.mockResolvedValue(event({
       id: "evt-egress-ended-after-room-finished",
       event: "egress_ended",
+      room: undefined,
       egressInfo: {
+        roomName,
         egressId: "EG_credi_test_1234",
         status: "EGRESS_COMPLETE",
         fileResults: [{
