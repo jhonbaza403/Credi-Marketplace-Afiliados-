@@ -1,4 +1,5 @@
 -- Credi LIVE Studio: close direct-write moderation bypasses and align grants with API handlers.
+begin;
 -- Additive follow-up migration. Do not apply to Production without backup and Preview validation.
 
 -- A viewer cannot write a poll vote while timed out or banned, even by calling PostgREST directly.
@@ -108,7 +109,7 @@ with check (
   and pinned = false
   and exists (
     select 1 from public.chat_live_rooms r
-    where r.id = room_id and r.status = 'live'
+    where r.id = chat_live_questions.room_id and r.status = 'live'
   )
 );
 
@@ -118,3 +119,5 @@ grant insert on public.chat_live_recordings to authenticated;
 revoke update on public.chat_live_recordings from authenticated;
 drop policy if exists live_recordings_host_update on public.chat_live_recordings;
 grant insert on public.chat_live_metric_events to authenticated;
+
+commit;
