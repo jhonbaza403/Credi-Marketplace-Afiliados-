@@ -8,13 +8,13 @@
     "entries": 1264
   },
   "roots": {
-    ".github": {
-      "files": 11,
-      "directories": 1
-    },
     "(root)": {
       "files": 21,
       "directories": 9
+    },
+    ".github": {
+      "files": 11,
+      "directories": 1
     },
     "config": {
       "files": 3,
@@ -93,8 +93,6 @@
     "sdk/typescript/src",
     "src",
     "src/app",
-    "src/app/.well-known",
-    "src/app/.well-known/credi-agent",
     "src/app/(auth)",
     "src/app/(auth)/auth",
     "src/app/(auth)/auth/callback",
@@ -138,6 +136,8 @@
     "src/app/(public)/soporte",
     "src/app/(public)/vender",
     "src/app/(public)/videos",
+    "src/app/.well-known",
+    "src/app/.well-known/credi-agent",
     "src/app/abastecimiento",
     "src/app/abastecimiento/[id]",
     "src/app/account",
@@ -544,6 +544,30 @@
       "surface": "repository-governance-or-build-config"
     },
     {
+      "path": "LICENSE",
+      "root": "(root)",
+      "extension": "[no-extension]",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "README.md",
+      "root": "(root)",
+      "extension": ".md",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "ROUTE_REGISTRY.md",
+      "root": "(root)",
+      "extension": ".md",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "SECURITY.md",
+      "root": "(root)",
+      "extension": ".md",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
       "path": "config/credi-intelligence-domains.json",
       "root": "config",
       "extension": ".json",
@@ -562,33 +586,9 @@
       "surface": "domain-contract-or-configuration"
     },
     {
-      "path": "docs/api.md",
-      "root": "docs",
-      "extension": ".md",
-      "surface": "documentation-or-audit"
-    },
-    {
-      "path": "docs/api.svg",
-      "root": "docs",
-      "extension": ".svg",
-      "surface": "documentation-or-audit"
-    },
-    {
       "path": "docs/ARCHITECTURE-CONSTITUTION.md",
       "root": "docs",
       "extension": ".md",
-      "surface": "documentation-or-audit"
-    },
-    {
-      "path": "docs/architecture.md",
-      "root": "docs",
-      "extension": ".md",
-      "surface": "documentation-or-audit"
-    },
-    {
-      "path": "docs/architecture.svg",
-      "root": "docs",
-      "extension": ".svg",
       "surface": "documentation-or-audit"
     },
     {
@@ -616,12 +616,6 @@
       "surface": "documentation-or-audit"
     },
     {
-      "path": "docs/audits/2026-12-01-affiliate-growth-closure.md",
-      "root": "docs",
-      "extension": ".md",
-      "surface": "documentation-or-audit"
-    },
-    {
       "path": "docs/BUILD-INSTRUCTIONS.md",
       "root": "docs",
       "extension": ".md",
@@ -629,18 +623,6 @@
     },
     {
       "path": "docs/BUILD-VERIFICATION.md",
-      "root": "docs",
-      "extension": ".md",
-      "surface": "documentation-or-audit"
-    },
-    {
-      "path": "docs/compliance.md",
-      "root": "docs",
-      "extension": ".md",
-      "surface": "documentation-or-audit"
-    },
-    {
-      "path": "docs/CREDI_SOCIAL_AUDIT_2026.md",
       "root": "docs",
       "extension": ".md",
       "surface": "documentation-or-audit"
@@ -659,12 +641,6 @@
     },
     {
       "path": "docs/CREDI-COMPLETE-ECOSYSTEM-INVENTORY.md",
-      "root": "docs",
-      "extension": ".md",
-      "surface": "documentation-or-audit"
-    },
-    {
-      "path": "docs/credi-intelligence-architecture.md",
       "root": "docs",
       "extension": ".md",
       "surface": "documentation-or-audit"
@@ -712,27 +688,9 @@
       "surface": "documentation-or-audit"
     },
     {
-      "path": "docs/database.md",
+      "path": "docs/CREDI_SOCIAL_AUDIT_2026.md",
       "root": "docs",
       "extension": ".md",
-      "surface": "documentation-or-audit"
-    },
-    {
-      "path": "docs/database.svg",
-      "root": "docs",
-      "extension": ".svg",
-      "surface": "documentation-or-audit"
-    },
-    {
-      "path": "docs/deployment.md",
-      "root": "docs",
-      "extension": ".md",
-      "surface": "documentation-or-audit"
-    },
-    {
-      "path": "docs/deployment.svg",
-      "root": "docs",
-      "extension": ".svg",
       "surface": "documentation-or-audit"
     },
     {
@@ -760,31 +718,7 @@
       "surface": "documentation-or-audit"
     },
     {
-      "path": "docs/legal/jurisdiction-matrix.md",
-      "root": "docs",
-      "extension": ".md",
-      "surface": "documentation-or-audit"
-    },
-    {
-      "path": "docs/live/credi-live-studio-implementation-blueprint.md",
-      "root": "docs",
-      "extension": ".md",
-      "surface": "documentation-or-audit"
-    },
-    {
-      "path": "docs/live/credi-live-studio-ultra-premium.md",
-      "root": "docs",
-      "extension": ".md",
-      "surface": "documentation-or-audit"
-    },
-    {
       "path": "docs/MODULE-READINESS-REGISTER-2026-12-05.md",
-      "root": "docs",
-      "extension": ".md",
-      "surface": "documentation-or-audit"
-    },
-    {
-      "path": "docs/platform-github-vercel.md",
       "root": "docs",
       "extension": ".md",
       "surface": "documentation-or-audit"
@@ -808,6 +742,102 @@
       "surface": "documentation-or-audit"
     },
     {
+      "path": "docs/SUPABASE_MIGRATIONS_GOVERNANCE.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/api.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/api.svg",
+      "root": "docs",
+      "extension": ".svg",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/architecture.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/architecture.svg",
+      "root": "docs",
+      "extension": ".svg",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/audits/2026-12-01-affiliate-growth-closure.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/compliance.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/credi-intelligence-architecture.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/database.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/database.svg",
+      "root": "docs",
+      "extension": ".svg",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/deployment.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/deployment.svg",
+      "root": "docs",
+      "extension": ".svg",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/legal/jurisdiction-matrix.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/live/credi-live-studio-implementation-blueprint.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/live/credi-live-studio-ultra-premium.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
+      "path": "docs/platform-github-vercel.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
       "path": "docs/security.md",
       "root": "docs",
       "extension": ".md",
@@ -821,18 +851,6 @@
     },
     {
       "path": "docs/social-publishing.md",
-      "root": "docs",
-      "extension": ".md",
-      "surface": "documentation-or-audit"
-    },
-    {
-      "path": "docs/SUPABASE_MIGRATIONS_GOVERNANCE.md",
-      "root": "docs",
-      "extension": ".md",
-      "surface": "documentation-or-audit"
-    },
-    {
-      "path": "docs/supabase-migrations-audit.md",
       "root": "docs",
       "extension": ".md",
       "surface": "documentation-or-audit"
@@ -868,15 +886,15 @@
       "surface": "documentation-or-audit"
     },
     {
+      "path": "docs/supabase-migrations-audit.md",
+      "root": "docs",
+      "extension": ".md",
+      "surface": "documentation-or-audit"
+    },
+    {
       "path": "eslint.config.mjs",
       "root": "(root)",
       "extension": ".mjs",
-      "surface": "repository-governance-or-build-config"
-    },
-    {
-      "path": "LICENSE",
-      "root": "(root)",
-      "extension": "[no-extension]",
       "surface": "repository-governance-or-build-config"
     },
     {
@@ -962,24 +980,6 @@
       "root": "public",
       "extension": ".svg",
       "surface": "public-asset-or-well-known"
-    },
-    {
-      "path": "README.md",
-      "root": "(root)",
-      "extension": ".md",
-      "surface": "repository-governance-or-build-config"
-    },
-    {
-      "path": "ROUTE_REGISTRY.md",
-      "root": "(root)",
-      "extension": ".md",
-      "surface": "repository-governance-or-build-config"
-    },
-    {
-      "path": "scripts-verify.mjs",
-      "root": "(root)",
-      "extension": ".mjs",
-      "surface": "engineering-tooling"
     },
     {
       "path": "scripts/audit-api-security.mjs",
@@ -1072,6 +1072,12 @@
       "surface": "engineering-tooling"
     },
     {
+      "path": "scripts-verify.mjs",
+      "root": "(root)",
+      "extension": ".mjs",
+      "surface": "engineering-tooling"
+    },
+    {
       "path": "sdk/javascript/index.js",
       "root": "sdk",
       "extension": ".js",
@@ -1088,18 +1094,6 @@
       "root": "sdk",
       "extension": ".ts",
       "surface": "developer-sdk"
-    },
-    {
-      "path": "SECURITY.md",
-      "root": "(root)",
-      "extension": ".md",
-      "surface": "repository-governance-or-build-config"
-    },
-    {
-      "path": "src/app/.well-known/credi-agent/route.ts",
-      "root": "src",
-      "extension": ".ts",
-      "surface": "application-route-or-page"
     },
     {
       "path": "src/app/(auth)/auth/callback/route.ts",
@@ -1156,13 +1150,13 @@
       "surface": "application-route-or-page"
     },
     {
-      "path": "src/app/(public)/affiliate-ai/page.tsx",
+      "path": "src/app/(public)/affiliate/page.tsx",
       "root": "src",
       "extension": ".tsx",
       "surface": "application-route-or-page"
     },
     {
-      "path": "src/app/(public)/affiliate/page.tsx",
+      "path": "src/app/(public)/affiliate-ai/page.tsx",
       "root": "src",
       "extension": ".tsx",
       "surface": "application-route-or-page"
@@ -1327,6 +1321,12 @@
       "path": "src/app/(public)/videos/page.tsx",
       "root": "src",
       "extension": ".tsx",
+      "surface": "application-route-or-page"
+    },
+    {
+      "path": "src/app/.well-known/credi-agent/route.ts",
+      "root": "src",
+      "extension": ".ts",
       "surface": "application-route-or-page"
     },
     {
@@ -2338,6 +2338,12 @@
       "surface": "application-route-or-page"
     },
     {
+      "path": "src/components/Hero.tsx",
+      "root": "src",
+      "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
       "path": "src/components/admin/AdminDashboard.tsx",
       "root": "src",
       "extension": ".tsx",
@@ -2531,12 +2537,6 @@
     },
     {
       "path": "src/components/dashboard/DashboardPage.tsx",
-      "root": "src",
-      "extension": ".tsx",
-      "surface": "ui-component"
-    },
-    {
-      "path": "src/components/Hero.tsx",
       "root": "src",
       "extension": ".tsx",
       "surface": "ui-component"
@@ -2758,12 +2758,6 @@
       "surface": "ui-component"
     },
     {
-      "path": "src/components/ui/index.ts",
-      "root": "src",
-      "extension": ".ts",
-      "surface": "ui-component"
-    },
-    {
       "path": "src/components/ui/Input.tsx",
       "root": "src",
       "extension": ".tsx",
@@ -2779,6 +2773,12 @@
       "path": "src/components/ui/Spinner.tsx",
       "root": "src",
       "extension": ".tsx",
+      "surface": "ui-component"
+    },
+    {
+      "path": "src/components/ui/index.ts",
+      "root": "src",
+      "extension": ".ts",
       "surface": "ui-component"
     },
     {
@@ -2908,12 +2908,6 @@
       "surface": "application-context"
     },
     {
-      "path": "src/context/index.ts",
-      "root": "src",
-      "extension": ".ts",
-      "surface": "application-context"
-    },
-    {
       "path": "src/context/LanguageContext.tsx",
       "root": "src",
       "extension": ".tsx",
@@ -2923,6 +2917,12 @@
       "path": "src/context/RegionContext.tsx",
       "root": "src",
       "extension": ".tsx",
+      "surface": "application-context"
+    },
+    {
+      "path": "src/context/index.ts",
+      "root": "src",
+      "extension": ".ts",
       "surface": "application-context"
     },
     {
@@ -3184,15 +3184,15 @@
       "surface": "shared-library"
     },
     {
-      "path": "src/lib/cache/index.ts",
-      "root": "src",
-      "extension": ".ts",
-      "surface": "shared-library"
-    },
-    {
       "path": "src/lib/cache/README.md",
       "root": "src",
       "extension": ".md",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/cache/index.ts",
+      "root": "src",
+      "extension": ".ts",
       "surface": "shared-library"
     },
     {
@@ -3256,15 +3256,15 @@
       "surface": "shared-library"
     },
     {
-      "path": "src/lib/logging/index.ts",
-      "root": "src",
-      "extension": ".ts",
-      "surface": "shared-library"
-    },
-    {
       "path": "src/lib/logging/README.md",
       "root": "src",
       "extension": ".md",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/logging/index.ts",
+      "root": "src",
+      "extension": ".ts",
       "surface": "shared-library"
     },
     {
@@ -3406,12 +3406,6 @@
       "surface": "shared-library"
     },
     {
-      "path": "src/lib/security.ts",
-      "root": "src",
-      "extension": ".ts",
-      "surface": "shared-library"
-    },
-    {
       "path": "src/lib/security/audit.ts",
       "root": "src",
       "extension": ".ts",
@@ -3460,9 +3454,21 @@
       "surface": "shared-library"
     },
     {
+      "path": "src/lib/security.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
       "path": "src/lib/social/publishing.ts",
       "root": "src",
       "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/storage/README.md",
+      "root": "src",
+      "extension": ".md",
       "surface": "shared-library"
     },
     {
@@ -3481,12 +3487,6 @@
       "path": "src/lib/storage/marketplace-media.ts",
       "root": "src",
       "extension": ".ts",
-      "surface": "shared-library"
-    },
-    {
-      "path": "src/lib/storage/README.md",
-      "root": "src",
-      "extension": ".md",
       "surface": "shared-library"
     },
     {
@@ -3517,6 +3517,12 @@
       "path": "src/lib/taxation/engine.ts",
       "root": "src",
       "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/utils/README.md",
+      "root": "src",
+      "extension": ".md",
       "surface": "shared-library"
     },
     {
@@ -3580,12 +3586,6 @@
       "surface": "shared-library"
     },
     {
-      "path": "src/lib/utils/README.md",
-      "root": "src",
-      "extension": ".md",
-      "surface": "shared-library"
-    },
-    {
       "path": "src/lib/utils/response.ts",
       "root": "src",
       "extension": ".ts",
@@ -3616,12 +3616,6 @@
       "surface": "shared-library"
     },
     {
-      "path": "src/lib/validation.ts",
-      "root": "src",
-      "extension": ".ts",
-      "surface": "shared-library"
-    },
-    {
       "path": "src/lib/validation/auth.ts",
       "root": "src",
       "extension": ".ts",
@@ -3647,6 +3641,12 @@
     },
     {
       "path": "src/lib/validation/product.ts",
+      "root": "src",
+      "extension": ".ts",
+      "surface": "shared-library"
+    },
+    {
+      "path": "src/lib/validation.ts",
       "root": "src",
       "extension": ".ts",
       "surface": "shared-library"
@@ -4132,13 +4132,13 @@
       "surface": "database-migration"
     },
     {
-      "path": "supabase/migrations/025_credichat_live_and_catalog_video.sql",
+      "path": "supabase/migrations/0251_stripe_live_catalog.sql",
       "root": "supabase",
       "extension": ".sql",
       "surface": "database-migration"
     },
     {
-      "path": "supabase/migrations/0251_stripe_live_catalog.sql",
+      "path": "supabase/migrations/025_credichat_live_and_catalog_video.sql",
       "root": "supabase",
       "extension": ".sql",
       "surface": "database-migration"
@@ -5536,15 +5536,15 @@
       "surface": "database-migration"
     },
     {
-      "path": "supabase/seed.sql",
-      "root": "supabase",
-      "extension": ".sql",
-      "surface": "repository-governance-or-build-config"
-    },
-    {
       "path": "supabase/seed/README.md",
       "root": "supabase",
       "extension": ".md",
+      "surface": "repository-governance-or-build-config"
+    },
+    {
+      "path": "supabase/seed.sql",
+      "root": "supabase",
+      "extension": ".sql",
       "surface": "repository-governance-or-build-config"
     },
     {

@@ -7,6 +7,7 @@ const ROOT = process.cwd();
 const CHECK_ONLY = process.argv.includes("--check");
 const REPORT = path.join(ROOT, "docs", "CREDI-COMPLETE-ECOSYSTEM-INVENTORY.md");
 const MANIFEST = path.join(ROOT, "docs", "CREDI-REPOSITORY-FILE-MANIFEST.json");
+const compareText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const IGNORED = new Set([
   ".git", "node_modules", ".next", ".vercel", ".turbo", "coverage",
   "playwright-report", "test-results", "dist", "build", "out"
@@ -15,7 +16,7 @@ const IGNORED = new Set([
 function walk(directory, result = { files: [], directories: [] }) {
   if (!fs.existsSync(directory)) return result;
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })
-    .sort((a, b) => a.name.localeCompare(b.name))) {
+    .sort((a, b) => compareText(a.name, b.name))) {
     if (entry.isDirectory() && IGNORED.has(entry.name)) continue;
     const absolute = path.join(directory, entry.name);
     const relative = path.relative(ROOT, absolute).split(path.sep).join("/");
@@ -114,8 +115,8 @@ function buildManifest(scan) {
       directories: scan.directories.length,
       entries: scan.files.length + scan.directories.length
     },
-    roots: Object.fromEntries(Object.entries(roots).sort(([a], [b]) => a.localeCompare(b))),
-    extensions: Object.fromEntries(Object.entries(extensions).sort(([a], [b]) => a.localeCompare(b))),
+    roots: Object.fromEntries(Object.entries(roots).sort(([a], [b]) => compareText(a, b))),
+    extensions: Object.fromEntries(Object.entries(extensions).sort(([a], [b]) => compareText(a, b))),
     directories: scan.directories,
     files: scan.files.map(file => ({
       path: file,
@@ -141,7 +142,7 @@ function buildReport(scan) {
     roots[root] ??= { files: 0, directories: 0 };
     roots[root].directories += 1;
   }
-  const rootRows = Object.entries(roots).sort(([a], [b]) => a.localeCompare(b))
+  const rootRows = Object.entries(roots).sort(([a], [b]) => compareText(a, b))
     .map(([name, value]) => "| " + name + " | " + value.files + " | " + value.directories + " | " + (value.files + value.directories) + " |");
   const layers = [
     ["App Router (páginas, handlers y convenciones)", "src/app/"],
