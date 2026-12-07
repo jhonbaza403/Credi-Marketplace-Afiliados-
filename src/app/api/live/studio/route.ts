@@ -141,7 +141,24 @@ export async function GET(request: Request) {
       ? await supabase.from("chat_live_scene_sources").select("*").in("scene_id", sceneIds).order("position")
       : { data: [], error: null };
     if (sourceError) return fail("No fue posible cargar las fuentes de producción.", 503, "SCENE_SOURCES_UNAVAILABLE");
-    return NextResponse.json({ success: true, room, invites, guests, polls, pollResults, questions, scenes, sources: sources ?? [], recordings, metrics, moderation, chatMessages: chatMessages ?? [], blockedKeywords: blockedKeywords ?? [], restrictions: restrictions ?? [] }, { headers: { "Cache-Control": "private, no-store" } });
+    return NextResponse.json({
+      success: true,
+      room,
+      recordingEnabled: process.env.CREDI_LIVE_R2_RECORDING_ENABLED === "true",
+      invites,
+      guests,
+      polls,
+      pollResults,
+      questions,
+      scenes,
+      sources: sources ?? [],
+      recordings,
+      metrics,
+      moderation,
+      chatMessages: chatMessages ?? [],
+      blockedKeywords: blockedKeywords ?? [],
+      restrictions: restrictions ?? [],
+    }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     const code = error instanceof Error ? error.message : "STUDIO_LOAD_FAILED";
     return fail(code === "LIVE_ROOM_FORBIDDEN" ? "No tienes acceso de anfitrión a esta sala." : "No fue posible cargar Credi LIVE Studio.", code === "LIVE_ROOM_FORBIDDEN" ? 403 : 500, code);
