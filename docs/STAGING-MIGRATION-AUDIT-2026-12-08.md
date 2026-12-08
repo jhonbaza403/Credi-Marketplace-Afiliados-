@@ -4,7 +4,7 @@
 
 - Repository: `jhonbaza403/Credi-Marketplace-Afiliados-`
 - Branch: `integration/credi-livekit-mainline-20261208`
-- Commit inspected: `82f75216837883d54dcf0d0eafcd6023995c61d4`
+- Commit inspected for current code/config: `e814362d6570042f641d6dd7e0e422741fb03028` (migration directory unchanged from the earlier ledger comparison at `82f75216837883d54dcf0d0eafcd6023995c61d4`)
 - Supabase Staging project: `yjxybhpubxhblfyfzlmk` (`credi-preview-isolated`, `ACTIVE_HEALTHY`, PostgreSQL 17.11.0.011)
 - This audit used read-only GitHub, Vercel, Supabase project/migration-list and Cloudflare GET requests.
 - No database migration, SQL, repair, seed, user creation, media upload, Cloudflare resource creation or Production change was performed.
@@ -171,3 +171,23 @@ A direct catalog query of the 19 warning functions confirmed:
 For each of `advertisements`, `feed_posts`, `reels` and `stories`, the catalog has a separate `*_admin_select` policy for `authenticated` and a `*_owner_write` policy with command `ALL` whose USING expression already includes `is_admin()`. The public/owner SELECT policy is separate and retains the public visibility predicate. The admin-only SELECT policy therefore appears logically redundant with the admin branch of the ALL policy; do not delete it until the policy expression, grants and behavior have been checked in a disposable Staging branch.
 
 **Recommended eventual cleanup, after migration reconciliation:** remove one duplicate index from each pair and remove the four redundant `*_admin_select` policies only after regression tests confirm that admins retain access and anonymous/public visibility remains unchanged. Put this in one reviewed, idempotent migration on the isolated branch. Do not edit historical migration files or apply DDL to the current Staging database while its migration ledger is divergent.
+
+## 10. Recovered SQL provenance for the eight Staging-only ledger versions
+
+The eight remote-only version prefixes above are **not orphaned without source**. Their historical SQL sources are preserved as non-active files ending in `.sql.disabled` under `docs/supabase/migration-archive/`, outside `supabase/migrations/`. The archive README records exact recovered filenames, Git blob SHA and Staging/Production version mapping.
+
+| Staging version | Archived SQL source | Git blob SHA | Production version |
+|---|---|---|---|
+| `20261126224643` | `20261126224643_align_client_table_privileges.sql.disabled` | `1ff9b13ae79cac4be4d0f5a8ca3245e88a9c2e0a` | `20261126224654` |
+| `20261126224746` | `20261126224746_provision_compliance_and_marketplace_storage_buckets.sql.disabled` | `53c843fef37aa1873aa3cbc368ab00686aa8100f` | Staging-only |
+| `20261126225456` | `20261126225456_align_social_advertising_rls_contract.sql.disabled` | `35f6318a3364673196841eac367c51232360da08` | `20261126225508` |
+| `20261126225518` | `20261126225518_fix_wallet_refund_rpc_security_parity.sql.disabled` | `9c73411d3614f1b9df99bbbc52462f44840b7e74` | `20261126225519` |
+| `20261126225547` | `20261126225547_align_checkout_legacy_rpc.sql.disabled` | `e19e12aae1b563d0fc69e1dc5cdb0952dd70630f` | `20261126225548` |
+| `20261126225557` | `20261126225557_fix_kyc_private_storage_contract.sql.disabled` | `3a3ffacb8022a572c2622ac516a8bbaa6d9ee91a` | `20261126225559` |
+| `20261126225704` | `20261126225704_fix_kyc_case_variable_ambiguity.sql.disabled` | `477b3b19d5977bfdeaea0aa740b5a3c1f63c6b49` | `20261126225706` |
+| `20261130123250` | `20261130123250_credi_spatial_assets.sql.disabled` | `003356a40261d72fc987ac5ad30209474704781e` | Staging-only |
+
+**Interpretation:** this closes source recovery/provenance for the eight versions, but not migration-ledger parity. A Git blob SHA proves the archived recovered file's identity and, for the six environment pairs, that the two recovered sources are byte-identical. It does **not** prove those exact bytes were executed remotely; `supabase_migrations.schema_migrations` stores version/name, not a SQL checksum. The eight entries remain absent from the active `supabase/migrations/` directory intentionally so tooling cannot replay them.
+
+Do not move or rename these files into the active migration directory, create empty placeholders, or use `migration repair` based on their presence. The next safe step is to compare each archived SQL source against the disposable Staging schema/catalog, its Production counterpart where present, and the actual grants/policies/storage effects after a verified restore.
+

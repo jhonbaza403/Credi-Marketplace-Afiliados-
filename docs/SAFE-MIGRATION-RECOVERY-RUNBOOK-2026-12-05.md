@@ -1,6 +1,9 @@
 # CREDI — procedimiento seguro de recuperación de drift (2026-12-05)
 
-**Estado: procedimiento preparado; respaldos/restauración NO ejecutados.** La recuperación de las fuentes SQL históricas sí está completa y archivada; ver `docs/recovered-sql-history/README.md`. No ejecutar `db push`, `migration repair`, `db pull`, `apply_migration` ni E2E hasta cerrar las puertas de recuperación.
+**Estado: procedimiento preparado; respaldos/restauración NO ejecutados.** Las ocho fuentes SQL históricas recuperadas están archivadas como `.sql.disabled` en `docs/supabase/migration-archive/README.md`, fuera de `supabase/migrations/`. El mapa de versiones y SHA se mantiene en ese README y en `docs/STAGING-MIGRATION-AUDIT-2026-12-08.md`. No ejecutar `db push`, `migration repair`, `db pull`, `apply_migration` ni E2E de datos hasta cerrar las puertas de recuperación.
+
+
+> **Actualización de ubicación (2026-12-08):** La ruta canónica del archivo de SQL históricos recuperados es `docs/supabase/migration-archive/`, con manifiesto `README.md`. Los archivos permanecen como `.sql.disabled` y no están en el flujo de migraciones activas. Este runbook conserva el corte original del 5 de diciembre; usa `docs/STAGING-MIGRATION-AUDIT-2026-12-08.md` para los recuentos de la rama de integración actual.
 
 ## 0. Entornos autorizados
 
@@ -29,7 +32,7 @@ La fuente de verdad debe triangular:
 
 ## 1A. Recuperación histórica del SQL — completada
 
-La recuperación original de los 14 registros remotos sin archivo exacto en la rama está cerrada a nivel de procedencia: 8 SQL únicos fueron recuperados desde ramas históricas y archivados en `docs/recovered-sql-history/`, fuera de `supabase/migrations/`. Los seis pares Production/Staging tienen el mismo Git blob SHA y contenido byte a byte; los otros dos archivos son las fuentes Staging-only de Storage y Spatial Assets. La tabla de correspondencia está en `docs/recovered-sql-history/README.md`.
+La recuperación original de los 14 registros remotos sin archivo exacto en la rama está cerrada a nivel de procedencia: 8 SQL únicos fueron recuperados desde ramas históricas y archivados en `docs/supabase/migration-archive/`, fuera de `supabase/migrations/`. Los seis pares Production/Staging tienen el mismo Git blob SHA y contenido byte a byte; los otros dos archivos son las fuentes Staging-only de Storage y Spatial Assets. La tabla de correspondencia está en `docs/supabase/migration-archive/README.md`.
 
 Esto prueba el origen del SQL, no que todos sus efectos sigan aplicados ni que deban repetirse. No mover los archivos al directorio activo ni ejecutarlos directamente. La comparación de efectos debe ocurrir sobre las restauraciones locales.
 

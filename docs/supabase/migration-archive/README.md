@@ -15,3 +15,10 @@ Recovered sources:
 - `20261130123250_credi_spatial_assets.sql.disabled` — blob `003356a40261d72fc987ac5ad30209474704781e`; Staging `20261130123250`; no matching Production version.
 
 The six Staging/Production pairs share the same Git blob SHA in the historical source branch. The two Staging-only sources remain archived pending a Production object/schema comparison. See `docs/supabase/migration-ledger-reconciliation-2026-12-07.md`.
+## Current integration branch disposition — 2026-12-08
+
+- The eight sources listed above remain archived and inactive. Their current Staging-only version prefixes are still counted as eight remote-only ledger entries because none is an active file in `supabase/migrations/`.
+- Six sources have recovered Production counterparts under different applied version prefixes; two are Staging-only (Storage buckets and spatial assets).
+- These Git blob SHA values identify recovered Git files. Supabase's remote migration ledger does not store SQL checksums, so the SHAs do not prove byte-for-byte execution in the remote database.
+- Do not use archive presence alone to run `migration repair`, copy files to the active migrations directory, or infer full schema parity. Preserve this archive until backup/restore and disposable-branch catalog comparison are complete.
+
