@@ -51,6 +51,8 @@ Do not commit the signing secret. Rotate it through the deployment secret manage
 
 The envelope carries stable event identity, domain/type/schema, actor and tenant references, service/API route, operation and journey references, correlation/causation identifiers, release SHA, severity, outcome, duration, and agent identity/version. The fields support linking a single operation across APIs, services, agents, data dependencies and a user journey without copying entire user records into the control plane.
 
+The current validator treats `actorRef`, `tenantRef`, `journeyRef`, `correlationId` and `causationId` as opaque pseudonymous tokens only: bounded alphanumeric identifiers with a small safe punctuation set; it rejects common email, phone, credential, IP and long numeric formats. `apiRoute` must be a relative route template such as `/api/orders/[id]/checkout`; query strings, fragments, absolute URLs and raw numeric/UUID path identifiers are rejected. These checks are defensive filters, not proof that an arbitrary token cannot identify a person. Producers must use non-reversible references and must never place names, emails, phone numbers, access tokens, query parameters or raw database/customer IDs in event references.
+
 Agent telemetry uses `actorType: "agent"`, `agentId`, and `agentVersion`; CREDI Intelligence, CREDI Credit AI and CREDI Supply AI should publish lifecycle, tool, evaluation and outcome events through the same envelope. Tool arguments and prompts must not be copied into `attributes`; use approved references and minimized evaluation metadata.
 
 ## Security and operations
