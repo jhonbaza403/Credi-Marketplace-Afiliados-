@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { ArrowLeft, Radio, ShoppingBag, Video } from "lucide-react";
 import { CrediLiveChat } from "@/components/live/CrediLiveChat";
 import { LiveKitViewer } from "@/components/live/LiveKitViewer";
+import { formatNumber } from "@/lib/utils/format";
 
 type LiveRoom = {
   id: string;
@@ -159,7 +160,7 @@ export default function LiveViewerPage() {
                           )}
                           <div className="min-w-0">
                             <p className="truncate text-sm font-bold">{product.title}</p>
-                            <p className="mt-1 text-xs text-[var(--muted)]">{String(product.price)}</p>
+                            <p className="mt-1 text-xs text-[var(--muted)]">{formatNumber(product.price, "es-VE", 2)}</p>
                             {item.is_pinned && <span className="mt-1 inline-block text-[10px] font-black uppercase text-[var(--primary)]">Producto destacado</span>}
                           </div>
                         </article>
