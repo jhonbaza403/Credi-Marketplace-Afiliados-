@@ -106,3 +106,10 @@ The isolated Staging scan reports no critical findings. The 19 authenticated-cal
 A fresh read-only comparison found 231 Production ledger rows against 256 active local SQL files: 31 local-only versions and six Production-only version IDs. The six Production-only entries map to six SQL files recovered in `docs/supabase/migration-archive/` with different Staging timestamps. The Production public table inventory has 165 tables, all present in Staging, while Staging has 14 additional spatial/LIVE tables; every listed table in both environments reports RLS enabled.
 
 Production advisor warnings: six authenticated-callable SECURITY DEFINER RPCs, four multiple-permissive-policy findings, and leaked-password protection disabled. No ACL, policy, Auth setting, migration, data, or Production deployment was changed. Details and docs links are in `docs/STAGING-MIGRATION-AUDIT-2026-12-08.md`.
+
+## Viewer route evidence — 2026-12-08
+
+- `/live/[roomId]` is linked from the discovery cards in `/live`.
+- The Vercel Preview returns the login page when requesting a room without an authenticated session. The feed and Studio APIs return HTTP 401 without a session.
+- This is a negative auth-wall check only. An authenticated viewer token, role/RLS behavior for a real user and actual media playback have not yet been exercised.
+- `ROUTE_REGISTRY.md` is generated from the repository tree and remains untouched by hand; this evidence is intentionally recorded here rather than overriding the deterministic registry output.
