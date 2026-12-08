@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "1.0.0",
+  "purpose": "Explicit traceability contracts linking source code, security/data evidence, and end-to-end user journeys. Paths and patterns are candidates for review, not certification.",
+  "journeys": [
+    {
+      "id": "IDENTITY-001",
+      "name": "Registro e inicio de sesión",
+      "domain": "IDENTITY",
+      "ui": [
+        "src/app/(auth)/register/page.tsx",
+        "src/app/(auth)/login/page.tsx"
+      ],
+      "api": [
+        "src/app/(auth)/auth/callback/route.ts"
+      ],
+      "tests": [
+        "tests/unit/account-access.test.ts",
+        "tests/unit/register-phone.test.ts",
+        "tests/e2e/security.spec.ts"
+      ],
+      "dataPatterns": [
+        "account_access",
+        "auth.users",
+        "profiles"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "getUser",
+        "requireAuth",
+        "rls",
+        "create policy"
+      ]
+    },
+    {
+      "id": "SOCIAL-001",
+      "name": "Publicar contenido social",
+      "domain": "CREDI_SOCIAL",
+      "ui": [
+        "src/app/social/page.tsx",
+        "src/app/publish/page.tsx"
+      ],
+      "api": [
+        "src/app/api/social/publish/route.ts"
+      ],
+      "tests": [
+        "tests/unit/social-publishing.test.ts",
+        "tests/e2e/production-journey.spec.ts"
+      ],
+      "dataPatterns": [
+        "social_feed",
+        "social_posts",
+        "posts",
+        "media"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "getUser",
+        "requireAuth",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "COMMERCE-001",
+      "name": "Descubrir producto y completar compra",
+      "domain": "MARKETPLACE",
+      "ui": [
+        "src/app/(public)/marketplace/page.tsx",
+        "src/app/(public)/cart/page.tsx",
+        "src/app/(public)/checkout/page.tsx"
+      ],
+      "api": [
+        "src/app/api/products/route.ts",
+        "src/app/api/checkout/route.ts",
+        "src/app/api/orders/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/production-journey.spec.ts",
+        "tests/e2e/api-method-contract.spec.ts"
+      ],
+      "dataPatterns": [
+        "products",
+        "orders",
+        "order_items",
+        "inventory"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "getUser",
+        "requireAuth",
+        "idempotency",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "PAYMENTS-001",
+      "name": "Pago, confirmación y conciliación",
+      "domain": "FINANCIAL",
+      "ui": [
+        "src/app/(public)/checkout/payment/page.tsx",
+        "src/app/pagos/page.tsx"
+      ],
+      "api": [
+        "src/app/api/payments/route.ts",
+        "src/app/api/payments/webhook/route.ts",
+        "src/app/api/billing/webhook/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/production-journey.spec.ts",
+        "tests/e2e/security.spec.ts",
+        "tests/e2e/api-method-contract.spec.ts"
+      ],
+      "dataPatterns": [
+        "payment",
+        "ledger",
+        "idempotency",
+        "webhook",
+        "stripe"
+      ],
+      "securitySignals": [
+        "signature",
+        "webhook",
+        "idempotency",
+        "auth.getUser",
+        "requireAuth",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "B2B-001",
+      "name": "Solicitud de cotización y selección de oferta",
+      "domain": "CREDI_B2B",
+      "ui": [
+        "src/app/(public)/b2b/page.tsx",
+        "src/app/dashboard/b2b/page.tsx"
+      ],
+      "api": [
+        "src/app/api/b2b/rfqs/route.ts",
+        "src/app/api/b2b/rfqs/[id]/quotes/route.ts",
+        "src/app/api/b2b/rfqs/[id]/quotes/select/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/connector-matrix.spec.ts",
+        "tests/e2e/production-journey.spec.ts"
+      ],
+      "dataPatterns": [
+        "b2b",
+        "rfq",
+        "quote",
+        "buyer",
+        "seller"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "getUser",
+        "requireAuth",
+        "role",
+        "permission",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "LIVE-001",
+      "name": "Publicar y consumir comercio LIVE",
+      "domain": "CREDI_LIVE",
+      "ui": [
+        "src/app/live/page.tsx",
+        "src/app/catalogo-video/page.tsx"
+      ],
+      "api": [
+        "src/app/api/live/route.ts",
+        "src/app/api/live/stream/route.ts",
+        "src/app/api/live/products/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/marketing-live-api.spec.ts",
+        "tests/e2e/connector-matrix.spec.ts"
+      ],
+      "dataPatterns": [
+        "live",
+        "stream",
+        "cloudflare",
+        "product"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "requireAuth",
+        "webhook",
+        "signature",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "CHAT-001",
+      "name": "Conversación y envío de contenido multimedia",
+      "domain": "CREDI_CHAT",
+      "ui": [
+        "src/app/chat/page.tsx"
+      ],
+      "api": [
+        "src/app/api/chat/turn/route.ts",
+        "src/app/api/chat/media/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/real-chat-media.spec.ts",
+        "tests/e2e/security.spec.ts"
+      ],
+      "dataPatterns": [
+        "credichat",
+        "conversation",
+        "message",
+        "media"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "getUser",
+        "requireAuth",
+        "ownership",
+        "create policy",
+        "row level security"
+      ]
+    }
+  ]
+}
