@@ -1,0 +1,72 @@
+# CREDI — Inventario integral del repositorio
+
+Este informe se genera de forma determinista desde el árbol de archivos del checkout actual mediante scripts/generate-repository-inventory.mjs.
+Los totales describen presencia de archivos; no certifican funcionamiento, permisos, seguridad, integraciones ni preparación para producción.
+
+## 1. Estructura
+
+- Archivos: **902**.
+- Directorios: **366**.
+- Entradas: **1268**.
+- Archivos de src/: **478**.
+- Archivos de docs/: **57**.
+- Archivos de scripts/: **13**.
+- Archivos de supabase/: **286**.
+- Archivos de tests/: **22**.
+- Archivos de public/: **8**.
+
+| Área raíz | Archivos |
+|---|---:|
+| .github | 12 |
+| (root) | 21 |
+| config | 2 |
+| docs | 57 |
+| public | 8 |
+| scripts | 13 |
+| sdk | 3 |
+| src | 478 |
+| supabase | 286 |
+| tests | 22 |
+
+## 2. Aplicación y rutas
+
+- Páginas App Router: **105**.
+- Route Handlers: **93**.
+- Convenciones App Router: **5**.
+- Entradas de página y API: **198**.
+
+El registro detallado se mantiene en ROUTE_REGISTRY.md. DISCOVERED significa únicamente que el archivo existe.
+
+## 3. Dominios y módulos
+
+Directorios detectados bajo src/features/: account, affiliate, ai, auth, marketing, marketplace, payments, recommendation, social, subscriptions.
+
+La clasificación por ruta es orientativa y requiere revisión humana. No demuestra que un dominio esté implementado ni conectado de extremo a extremo.
+
+## 4. Supabase y pruebas
+
+- Migraciones SQL activas: **251**.
+- Migraciones SQL históricas: **4**.
+- Archivos de pruebas SQL: **23**.
+- Prefijos de migración duplicados por nombre: **0**.
+- Pruebas E2E: **12**.
+- Pruebas unitarias: **8**.
+- Pruebas de integración: **1**.
+
+La presencia de una migración local no demuestra que esté aplicada remotamente. La comparación de ledgers, backups y pruebas de restauración son procesos separados.
+
+## 5. Automatización
+
+- Workflows GitHub Actions: **10**.
+- Scripts en scripts/: **13**.
+- Documentos en docs/: **57**.
+
+Los scripts de gobierno e inteligencia incluidos en este repositorio realizan análisis estático de solo lectura. No escriben en Supabase, Stripe, Vercel, Cloudflare ni LiveKit.
+
+## 6. Límites de certificación
+
+- El inventario no comprueba runtime, autorización efectiva, aislamiento de tenant ni políticas RLS aplicadas.
+- Los conteos de pruebas no demuestran que se hayan ejecutado o que cubran cada recorrido.
+- Ninguna ruta se promueve automáticamente a TESTED, PREVIEW-VERIFIED o PRODUCTION-READY.
+- La certificación de pagos, afiliados, LIVE, webhooks, datos y despliegues requiere evidencia específica del entorno y del SHA.
+- No se afirma capacidad de 20 millones simultáneos ni 100 millones sin pruebas de carga reproducibles, perfiles y métricas p95/p99.
