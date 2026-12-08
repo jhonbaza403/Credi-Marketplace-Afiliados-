@@ -18,10 +18,15 @@ const nodeMajor = Number(process.versions.node.split(".")[0]);
 const npmVersion = process.env.npm_config_user_agent?.match(/npm\/(\d+\.\d+\.\d+)/)?.[1] ?? "";
 
 if (nodeMajor !== 26) throw new Error(`Node.js 26.x required; found ${process.versions.node}`);
+for (const file of [".nvmrc", ".node-version"]) {
+  const pinned = fs.readFileSync(path.join(ROOT, file), "utf8").trim().replace(/^v/, "");
+  if (pinned !== "26.14.0") throw new Error(`${file} must pin Node.js 26.14.0; found ${pinned}`);
+}
 if (pkg.packageManager !== "npm@11.19.1") throw new Error("packageManager must be npm@11.19.1");
 if (pkg.engines?.node !== ">=26.0.0 <27.0.0") throw new Error("engines.node contract mismatch");
 if (pkg.engines?.npm !== ">=11.0.0 <12.0.0") throw new Error("engines.npm contract mismatch");
 if (lock.lockfileVersion !== 3) throw new Error("package-lock.json must use lockfileVersion 3");
+if (lock.packages?.[""]?.engines?.node !== pkg.engines?.node) throw new Error("package-lock.json Node.js engine metadata mismatch");
 if (lock.name !== pkg.name || lock.version !== pkg.version) throw new Error("package-lock.json metadata mismatch");
 if (!fs.existsSync(path.join(ROOT,"src","app"))) throw new Error("src/app is missing");
 if (fs.existsSync(path.join(ROOT,"src","middleware.ts"))) throw new Error("middleware.ts is forbidden; Next.js 16 uses proxy.ts");
