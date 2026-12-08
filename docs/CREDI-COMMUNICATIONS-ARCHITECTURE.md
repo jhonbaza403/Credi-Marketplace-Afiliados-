@@ -11,6 +11,8 @@ Aprovechar las capacidades de Twilio que aporten valor a todo Credi Marketplace 
 
 La meta no es instalar todos los productos indiscriminadamente. Cada producto se incorpora cuando resuelve una necesidad concreta y supera pruebas, habilitación comercial, cobertura geográfica y controles de privacidad.
 
+CREDI Communications es una capacidad de la arquitectura más amplia **CREDI Provider Gateway**: una capa común para todos los proveedores externos ya configurados en Vercel (IA, pagos, comunicaciones, identidad, tiempo real y medios). El inventario no secreto y el mapa de capacidades se mantienen en [CREDI-PROVIDER-CAPABILITY-INVENTORY.md](./CREDI-PROVIDER-CAPABILITY-INVENTORY.md). Ningún módulo de negocio debe leer secretos de proveedores directamente ni inferir que una clave configurada acredita una integración operativa.
+
 ## 2. Principios de arquitectura
 
 1. **Una sola identidad:** Supabase Auth continúa siendo la autoridad de cuentas, sesiones, perfiles y permisos de Credi. Twilio Verify añade verificación de canales o factores; no reemplaza el sistema de identidad.
