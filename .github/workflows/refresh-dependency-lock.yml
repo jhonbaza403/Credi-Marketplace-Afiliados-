@@ -41,8 +41,11 @@ jobs:
           hash -r
           test "$(npm --version)" = "12.2.3"
 
-      - name: Regenerate package-lock.json with npm 12
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Regenerate package-lock.json with a real npm 12 install
+        # npm 12's package-lock-only path currently trips EALLOWREMOTE for
+        # Tailwind's optional platform WASM package. A normal install regenerates
+        # the lockfile without relaxing npm's remote-package security policy.
+        run: npm install --ignore-scripts --no-audit --no-fund
 
       - name: Clean install
         run: npm ci --ignore-scripts --no-audit --no-fund
