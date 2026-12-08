@@ -5,9 +5,9 @@ Los totales describen presencia de archivos; no certifican funcionamiento, permi
 
 ## 1. Estructura
 
-- Archivos: **902**.
+- Archivos: **901**.
 - Directorios: **366**.
-- Entradas: **1268**.
+- Entradas: **1267**.
 - Archivos de src/: **478**.
 - Archivos de docs/: **57**.
 - Archivos de scripts/: **13**.
@@ -17,7 +17,7 @@ Los totales describen presencia de archivos; no certifican funcionamiento, permi
 
 | Área raíz | Archivos |
 |---|---:|
-| .github | 12 |
+| .github | 11 |
 | (root) | 21 |
 | config | 2 |
 | docs | 57 |
@@ -57,7 +57,7 @@ La presencia de una migración local no demuestra que esté aplicada remotamente
 
 ## 5. Automatización
 
-- Workflows GitHub Actions: **10**.
+- Workflows GitHub Actions: **9**.
 - Scripts en scripts/: **13**.
 - Documentos en docs/: **57**.
 
