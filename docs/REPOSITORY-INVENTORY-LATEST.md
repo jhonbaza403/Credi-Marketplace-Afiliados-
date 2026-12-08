@@ -57,7 +57,7 @@ La presencia de una migración local no demuestra que esté aplicada remotamente
 
 ## 5. Automatización
 
-- Workflows GitHub Actions: **12**.
+- Workflows GitHub Actions: **10**.
 - Scripts en scripts/: **13**.
 - Documentos en docs/: **57**.
 
