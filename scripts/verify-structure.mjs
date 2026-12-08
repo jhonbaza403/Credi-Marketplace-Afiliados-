@@ -17,9 +17,9 @@ const lock = JSON.parse(fs.readFileSync(path.join(ROOT,"package-lock.json"),"utf
 const nodeMajor = Number(process.versions.node.split(".")[0]);
 const npmVersion = process.env.npm_config_user_agent?.match(/npm\/(\d+\.\d+\.\d+)/)?.[1] ?? "";
 
-if (nodeMajor !== 24) throw new Error(`Node.js 24.x required; found ${process.versions.node}`);
+if (nodeMajor !== 26) throw new Error(`Node.js 26.x required; found ${process.versions.node}`);
 if (pkg.packageManager !== "npm@11.19.1") throw new Error("packageManager must be npm@11.19.1");
-if (pkg.engines?.node !== ">=24.0.0 <25.0.0") throw new Error("engines.node contract mismatch");
+if (pkg.engines?.node !== ">=26.0.0 <27.0.0") throw new Error("engines.node contract mismatch");
 if (pkg.engines?.npm !== ">=11.0.0 <12.0.0") throw new Error("engines.npm contract mismatch");
 if (lock.lockfileVersion !== 3) throw new Error("package-lock.json must use lockfileVersion 3");
 if (lock.name !== pkg.name || lock.version !== pkg.version) throw new Error("package-lock.json metadata mismatch");
