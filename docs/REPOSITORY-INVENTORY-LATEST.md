@@ -5,35 +5,35 @@ Los totales describen presencia de archivos; no certifican funcionamiento, permi
 
 ## 1. Estructura
 
-- Archivos: **908**.
-- Directorios: **370**.
-- Entradas: **1278**.
-- Archivos de src/: **482**.
-- Archivos de docs/: **58**.
-- Archivos de scripts/: **13**.
-- Archivos de supabase/: **287**.
-- Archivos de tests/: **23**.
+- Archivos: **940**.
+- Directorios: **377**.
+- Entradas: **1317**.
+- Archivos de src/: **494**.
+- Archivos de docs/: **65**.
+- Archivos de scripts/: **15**.
+- Archivos de supabase/: **291**.
+- Archivos de tests/: **28**.
 - Archivos de public/: **8**.
 
 | Área raíz | Archivos |
 |---|---:|
 | .github | 11 |
-| (root) | 21 |
-| config | 2 |
-| docs | 58 |
+| (root) | 22 |
+| config | 3 |
+| docs | 65 |
 | public | 8 |
-| scripts | 13 |
+| scripts | 15 |
 | sdk | 3 |
-| src | 482 |
-| supabase | 287 |
-| tests | 23 |
+| src | 494 |
+| supabase | 291 |
+| tests | 28 |
 
 ## 2. Aplicación y rutas
 
-- Páginas App Router: **105**.
-- Route Handlers: **95**.
+- Páginas App Router: **107**.
+- Route Handlers: **98**.
 - Convenciones App Router: **5**.
-- Entradas de página y API: **200**.
+- Entradas de página y API: **205**.
 
 El registro detallado se mantiene en ROUTE_REGISTRY.md. DISCOVERED significa únicamente que el archivo existe.
 
@@ -45,12 +45,12 @@ La clasificación por ruta es orientativa y requiere revisión humana. No demues
 
 ## 4. Supabase y pruebas
 
-- Migraciones SQL activas: **252**.
+- Migraciones SQL activas: **256**.
 - Migraciones SQL históricas: **4**.
 - Archivos de pruebas SQL: **23**.
 - Prefijos de migración duplicados por nombre: **0**.
-- Pruebas E2E: **12**.
-- Pruebas unitarias: **9**.
+- Pruebas E2E: **13**.
+- Pruebas unitarias: **13**.
 - Pruebas de integración: **1**.
 
 La presencia de una migración local no demuestra que esté aplicada remotamente. La comparación de ledgers, backups y pruebas de restauración son procesos separados.
@@ -58,8 +58,8 @@ La presencia de una migración local no demuestra que esté aplicada remotamente
 ## 5. Automatización
 
 - Workflows GitHub Actions: **9**.
-- Scripts en scripts/: **13**.
-- Documentos en docs/: **58**.
+- Scripts en scripts/: **15**.
+- Documentos en docs/: **65**.
 
 Los scripts de gobierno e inteligencia incluidos en este repositorio realizan análisis estático de solo lectura. No escriben en Supabase, Stripe, Vercel, Cloudflare ni LiveKit.
 

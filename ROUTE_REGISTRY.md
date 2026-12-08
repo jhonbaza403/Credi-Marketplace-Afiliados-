@@ -8,9 +8,9 @@ Este registro descubre páginas y Route Handlers de Next.js App Router. DISCOVER
 
 ## Resumen detectado
 
-- Páginas: **105**.
-- Route Handlers: **95**.
-- Entradas registradas: **200**.
+- Páginas: **107**.
+- Route Handlers: **98**.
+- Entradas registradas: **205**.
 - Posibles colisiones por ruta y tipo: **0** (requieren revisión; no se resuelven automáticamente).
 
 ## Estados permitidos
@@ -98,8 +98,11 @@ Este registro descubre páginas y Route Handlers de Next.js App Router. DISCOVER
 | /api/live | API / ROUTE HANDLER | CREDI LIVE | src/app/api/live/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /api/live/chat | API / ROUTE HANDLER | CREDI LIVE | src/app/api/live/chat/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /api/live/cloudflare-webhook | API / ROUTE HANDLER | CREDI LIVE | src/app/api/live/cloudflare-webhook/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
+| /api/live/livekit-webhook | API / ROUTE HANDLER | CREDI LIVE | src/app/api/live/livekit-webhook/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /api/live/products | API / ROUTE HANDLER | CREDI LIVE | src/app/api/live/products/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /api/live/stream | API / ROUTE HANDLER | CREDI LIVE | src/app/api/live/stream/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
+| /api/live/studio | API / ROUTE HANDLER | CREDI LIVE | src/app/api/live/studio/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
+| /api/live/transport | API / ROUTE HANDLER | CREDI LIVE | src/app/api/live/transport/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /api/locker | API / ROUTE HANDLER | CREDI LOCKER / LOGISTICS | src/app/api/locker/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /api/marketing/campaigns | API / ROUTE HANDLER | MARKETING / GROWTH | src/app/api/marketing/campaigns/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /api/marketing/campaigns/[id] | API / ROUTE HANDLER | MARKETING / GROWTH | src/app/api/marketing/campaigns/[id]/route.ts | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
@@ -186,6 +189,8 @@ Este registro descubre páginas y Route Handlers de Next.js App Router. DISCOVER
 | /legal/advertising | PAGE | OTHER / REVIEW | src/app/legal/advertising/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /legal/sellers | PAGE | OTHER / REVIEW | src/app/legal/sellers/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /live | PAGE | CREDI LIVE | src/app/live/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
+| /live/guest | PAGE | CREDI LIVE | src/app/live/guest/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
+| /live/studio | PAGE | CREDI LIVE | src/app/live/studio/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /locker | PAGE | CREDI LOCKER / LOGISTICS | src/app/locker/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /login | PAGE | OTHER / REVIEW | src/app/(auth)/login/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | Route groups: (auth) File presence only; runtime behavior and authorization are not certified. |
 | /magazines | PAGE | OTHER / REVIEW | src/app/(public)/magazines/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | Route groups: (public) File presence only; runtime behavior and authorization are not certified. |
