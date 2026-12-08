@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { distributedRateLimit } from "@/lib/security/rate-limit";
-import { getRequestIp } from "@/lib/security/auth";
 import { isSameOrigin } from "@/lib/security/csrf";
 import { socialLikeStateSchema } from "@/lib/social/interactions";
 
@@ -103,7 +102,7 @@ export async function POST(request: Request) {
 
     const limit = await distributedRateLimit(
       supabase,
-      "social-like:" + user.id + ":" + getRequestIp(request),
+      "social-like:" + user.id,
       { limit: 60, windowMs: 60_000 },
     );
     if (!limit.success) {
