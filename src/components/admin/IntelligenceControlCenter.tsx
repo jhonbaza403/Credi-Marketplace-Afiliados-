@@ -1,4 +1,5 @@
 import Link from "next/link";
+import IntelligenceLiveOverview from "@/components/admin/IntelligenceLiveOverview";
 
 type Domain = {
   id: string;
@@ -53,8 +54,7 @@ export default function IntelligenceControlCenter({ domains }: { domains: Domain
             <p className="text-xs font-bold uppercase tracking-[.18em] text-blue-100">Estado de esta base</p>
             <p className="mt-2 text-2xl font-black">Arquitectura registrada</p>
             <p className="mt-2 text-sm leading-6 text-blue-100">
-              La interfaz presenta el catálogo y los espacios de trabajo disponibles. Las conexiones operativas
-              y evidencias de ejecución se incorporarán conforme se verifiquen.
+              La interfaz presenta el catálogo y un panel operativo de solo lectura. Su actividad depende de la migración de la timeline y de que cada dominio conecte sus productores; no se declara que todo el ecosistema esté conectado.
             </p>
           </div>
         </div>
@@ -65,7 +65,7 @@ export default function IntelligenceControlCenter({ domains }: { domains: Domain
             <p className="mt-1 text-xs text-muted-foreground">Catálogo extensible</p>
           </div>
           <div className="rounded-2xl bg-muted/50 p-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Dimensiones conectadas</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Dimensiones trazables</p>
             <p className="mt-2 text-3xl font-black">3</p>
             <p className="mt-1 text-xs text-muted-foreground">Código · Datos y seguridad · Recorridos</p>
           </div>
@@ -76,6 +76,8 @@ export default function IntelligenceControlCenter({ domains }: { domains: Domain
           </div>
         </div>
       </header>
+
+      <IntelligenceLiveOverview />
 
       <section className="mt-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -100,7 +102,7 @@ export default function IntelligenceControlCenter({ domains }: { domains: Domain
                   <h3 className="mt-2 text-lg font-black">{domain.name}</h3>
                 </div>
                 <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-[10px] font-bold text-muted-foreground">
-                  {domain.enabled ? "Habilitado" : "No activado"}
+                  {domain.enabled ? "Conectado al centro" : "Pendiente de conexión al centro"}
                 </span>
               </div>
               <div className="mt-4 flex flex-wrap gap-1.5">

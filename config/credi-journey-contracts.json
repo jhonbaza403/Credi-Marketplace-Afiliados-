@@ -223,6 +223,553 @@
         "create policy",
         "row level security"
       ]
+    },
+    {
+      "id": "SELLER-001",
+      "name": "Crear y publicar un producto para vender",
+      "domain": "MARKETPLACE_SELLER",
+      "ui": [
+        "src/app/products/create/page.tsx",
+        "src/app/(public)/vender/page.tsx"
+      ],
+      "api": [
+        "src/app/api/products/route.ts",
+        "src/app/api/ai/product-publisher/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/production-journey.spec.ts",
+        "tests/e2e/api-method-contract.spec.ts"
+      ],
+      "dataPatterns": [
+        "products",
+        "stores",
+        "inventory",
+        "media",
+        "product"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "getUser",
+        "requireAuth",
+        "ownership",
+        "idempotency",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "AFFILIATE-001",
+      "name": "Atribuir una venta y calcular una comisión de afiliado",
+      "domain": "CREDI_AFFILIATE",
+      "ui": [
+        "src/app/(public)/affiliate/page.tsx",
+        "src/app/dashboard/affiliate/links/page.tsx"
+      ],
+      "api": [
+        "src/app/api/affiliate/route.ts",
+        "src/app/api/affiliate/analytics/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/production-journey.spec.ts",
+        "tests/e2e/operation-observability.spec.ts"
+      ],
+      "dataPatterns": [
+        "affiliate",
+        "referral",
+        "commission",
+        "attribution",
+        "ledger",
+        "operation_events"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "requireAuth",
+        "idempotency",
+        "operation_id",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "WALLET-001",
+      "name": "Consultar Wallet y gestionar una operación de Escrow",
+      "domain": "FINANCIAL_WALLET_ESCROW",
+      "ui": [
+        "src/app/wallet/page.tsx",
+        "src/app/escrow/page.tsx"
+      ],
+      "api": [
+        "src/app/api/wallet/route.ts",
+        "src/app/api/escrow/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/operation-observability.spec.ts",
+        "tests/e2e/security.spec.ts"
+      ],
+      "dataPatterns": [
+        "wallet",
+        "journal",
+        "escrow",
+        "settlement",
+        "operation_events"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "requireAuth",
+        "idempotency",
+        "ownership",
+        "ledger",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "TRUST-001",
+      "name": "Verificar identidad y empresa (KYC/KYB)",
+      "domain": "TRUST_COMPLIANCE",
+      "ui": [
+        "src/app/account/verificacion/page.tsx",
+        "src/app/dashboard/compliance/page.tsx"
+      ],
+      "api": [
+        "src/app/api/compliance/kyc/route.ts",
+        "src/app/api/compliance/kyb/route.ts",
+        "src/app/api/compliance/upload/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/security.spec.ts",
+        "tests/e2e/production-journey.spec.ts"
+      ],
+      "dataPatterns": [
+        "kyc",
+        "kyb",
+        "compliance",
+        "profiles",
+        "documents"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "getUser",
+        "requireAuth",
+        "ownership",
+        "consent",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "B2B-002",
+      "name": "Negociar una oferta y convertirla en orden B2B",
+      "domain": "CREDI_B2B",
+      "ui": [
+        "src/app/negociaciones/page.tsx",
+        "src/app/dashboard/b2b/orders/page.tsx"
+      ],
+      "api": [
+        "src/app/api/negotiations/route.ts",
+        "src/app/api/negotiations/[id]/accept/route.ts",
+        "src/app/api/b2b/awards/[id]/order/route.ts",
+        "src/app/api/b2b/rfqs/[id]/quotes/select/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/connector-matrix.spec.ts",
+        "tests/e2e/production-journey.spec.ts"
+      ],
+      "dataPatterns": [
+        "rfq",
+        "quote",
+        "negotiation",
+        "award",
+        "business",
+        "orders"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "getUser",
+        "requireAuth",
+        "role",
+        "permission",
+        "ownership",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "INVENTORY-001",
+      "name": "Consultar previsión, inventario y disponibilidad logística",
+      "domain": "SUPPLY_INVENTORY",
+      "ui": [
+        "src/app/inventario/page.tsx",
+        "src/app/abastecimiento/page.tsx"
+      ],
+      "api": [
+        "src/app/api/inventory/forecast/route.ts",
+        "src/app/api/locker/route.ts",
+        "src/app/api/credi-flex/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/connector-matrix.spec.ts",
+        "tests/e2e/production-journey.spec.ts"
+      ],
+      "dataPatterns": [
+        "inventory_forecasts",
+        "supplier_performance_daily",
+        "inventory",
+        "supplier",
+        "locker",
+        "credi_flex"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "getUser",
+        "requireAuth",
+        "role",
+        "idempotency",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "DISPUTES-001",
+      "name": "Abrir una disputa, adjuntar evidencia y resolverla",
+      "domain": "TRUST_DISPUTES",
+      "ui": [
+        "src/app/disputas/page.tsx",
+        "src/app/consumer-rights/page.tsx"
+      ],
+      "api": [
+        "src/app/api/disputes/route.ts",
+        "src/app/api/disputes/[id]/evidence/route.ts",
+        "src/app/api/disputes/[id]/resolve/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/security.spec.ts",
+        "tests/e2e/production-journey.spec.ts"
+      ],
+      "dataPatterns": [
+        "disputes",
+        "dispute_events",
+        "dispute_evidence",
+        "operation_events",
+        "refund"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "requireAuth",
+        "ownership",
+        "role",
+        "audit",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "DEVELOPER-001",
+      "name": "Registrar una aplicación, conceder OAuth y configurar webhooks",
+      "domain": "DEVELOPER_PLATFORM",
+      "ui": [
+        "src/app/developer/page.tsx",
+        "src/app/apps/page.tsx"
+      ],
+      "api": [
+        "src/app/api/developer/apps/route.ts",
+        "src/app/api/developer/oauth/authorize/route.ts",
+        "src/app/api/developer/oauth/token/route.ts",
+        "src/app/api/developer/webhooks/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/api-method-contract.spec.ts",
+        "tests/e2e/connector-matrix.spec.ts"
+      ],
+      "dataPatterns": [
+        "developer_apps",
+        "oauth",
+        "api_keys",
+        "webhook",
+        "usage",
+        "scopes"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "oauth",
+        "pkce",
+        "scope",
+        "secret",
+        "signature",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "AUTOMATION-001",
+      "name": "Supervisar un agente y ejecutar una automatización gobernada",
+      "domain": "CREDI_INTELLIGENCE_AUTOMATION",
+      "ui": [
+        "src/app/automation/page.tsx",
+        "src/app/intelligence/page.tsx"
+      ],
+      "api": [
+        "src/app/api/automation/run/route.ts",
+        "src/app/api/agents/identity/route.ts",
+        "src/app/api/ai/agent/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/ai-api.spec.ts",
+        "tests/e2e/security.spec.ts"
+      ],
+      "dataPatterns": [
+        "business_automation_rules",
+        "agent_action_audit",
+        "credi_intelligence_modules",
+        "credi_intelligence_events",
+        "credi_intelligence_decisions"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "requireAdmin",
+        "permission",
+        "approval",
+        "audit",
+        "idempotency",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "MARKETING-001",
+      "name": "Crear una campaña y publicar creatividades comerciales",
+      "domain": "GROWTH_MARKETING",
+      "ui": [
+        "src/app/marketing/page.tsx",
+        "src/app/social/page.tsx"
+      ],
+      "api": [
+        "src/app/api/marketing/campaigns/route.ts",
+        "src/app/api/marketing/campaigns/[id]/creatives/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/marketing-live-api.spec.ts",
+        "tests/e2e/connector-matrix.spec.ts"
+      ],
+      "dataPatterns": [
+        "campaign",
+        "creative",
+        "audience",
+        "marketing",
+        "consent"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "requireAuth",
+        "role",
+        "permission",
+        "rate limit",
+        "consent",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "REPUTATION-001",
+      "name": "Consultar reputación y registrar una valoración",
+      "domain": "TRUST_REPUTATION",
+      "ui": [
+        "src/app/dashboard/reputation/page.tsx",
+        "src/app/proveedores-verificados/page.tsx"
+      ],
+      "api": [
+        "src/app/api/ratings/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/production-journey.spec.ts",
+        "tests/e2e/public-routes.spec.ts"
+      ],
+      "dataPatterns": [
+        "ratings",
+        "reviews",
+        "reputation",
+        "seller",
+        "orders"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "requireAuth",
+        "ownership",
+        "moderation",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "GLOBAL-001",
+      "name": "Descubrir mercados y aplicar contexto internacional",
+      "domain": "GLOBAL_COMMERCE",
+      "ui": [
+        "src/app/internacional/page.tsx",
+        "src/app/mercados-conectados/page.tsx"
+      ],
+      "api": [
+        "src/app/api/markets/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/portal-unification.spec.ts",
+        "tests/e2e/public-routes.spec.ts"
+      ],
+      "dataPatterns": [
+        "markets",
+        "countries",
+        "currency",
+        "locale",
+        "tax",
+        "shipping"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "role",
+        "permission",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "DISCOVERY-001",
+      "name": "Buscar y descubrir productos y servicios",
+      "domain": "MARKETPLACE_DISCOVERY",
+      "ui": [
+        "src/app/(public)/search/page.tsx",
+        "src/app/(public)/marketplace/page.tsx"
+      ],
+      "api": [
+        "src/app/api/catalog/route.ts",
+        "src/app/api/products/route.ts",
+        "src/app/api/v1/catalog/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/public-routes.spec.ts",
+        "tests/e2e/public-navigation.spec.ts",
+        "tests/e2e/production-journey.spec.ts"
+      ],
+      "dataPatterns": [
+        "search",
+        "products",
+        "catalog",
+        "categories",
+        "inventory"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "rate limit",
+        "ownership",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "FULFILLMENT-001",
+      "name": "Gestionar una orden desde venta hasta seguimiento",
+      "domain": "ORDER_FULFILLMENT",
+      "ui": [
+        "src/app/dashboard/orders/page.tsx",
+        "src/app/(public)/orders/page.tsx",
+        "src/app/dashboard/seller/page.tsx"
+      ],
+      "api": [
+        "src/app/api/orders/route.ts",
+        "src/app/api/operations/[operation_id]/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/operation-observability.spec.ts",
+        "tests/e2e/production-journey.spec.ts"
+      ],
+      "dataPatterns": [
+        "orders",
+        "order_items",
+        "shipping",
+        "inventory",
+        "operation_events",
+        "order_status_history"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "requireAuth",
+        "ownership",
+        "idempotency",
+        "operation_id",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "CREDIT-AI-001",
+      "name": "Consultar señales de riesgo y decisiones asistidas de crédito",
+      "domain": "CREDI_CREDIT_AI",
+      "ui": [
+        "src/app/intelligence/page.tsx",
+        "src/app/analytics/page.tsx"
+      ],
+      "api": [
+        "src/app/api/intelligence/overview/route.ts",
+        "src/app/api/risk/signal/route.ts",
+        "src/app/api/ai/agent/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/ai-api.spec.ts",
+        "tests/e2e/security.spec.ts"
+      ],
+      "dataPatterns": [
+        "credi_intelligence_modules",
+        "credi_intelligence_events",
+        "credi_intelligence_decisions",
+        "credit",
+        "risk",
+        "agent_action_audit"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "requireAdmin",
+        "tenant",
+        "permission",
+        "audit",
+        "approval",
+        "create policy",
+        "row level security"
+      ]
+    },
+    {
+      "id": "SUPPLY-AI-001",
+      "name": "Pronosticar demanda y emparejar proveedores",
+      "domain": "CREDI_SUPPLY_AI",
+      "ui": [
+        "src/app/abastecimiento/page.tsx",
+        "src/app/inventario/page.tsx"
+      ],
+      "api": [
+        "src/app/api/inventory/forecast/route.ts",
+        "src/app/api/b2b/products/route.ts",
+        "src/app/api/ai/agent/route.ts"
+      ],
+      "tests": [
+        "tests/e2e/connector-matrix.spec.ts",
+        "tests/e2e/ai-api.spec.ts"
+      ],
+      "dataPatterns": [
+        "inventory_forecasts",
+        "supplier_performance_daily",
+        "supplier",
+        "rfq",
+        "products",
+        "credi_intelligence_events"
+      ],
+      "securitySignals": [
+        "auth.getUser",
+        "requireAuth",
+        "role",
+        "ownership",
+        "tenant",
+        "audit",
+        "create policy",
+        "row level security"
+      ]
     }
   ]
 }
