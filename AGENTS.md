@@ -26,18 +26,18 @@ Las integraciones externas deben encapsularse como adaptadores. Credi conserva l
 
 ## Stack canónico
 
-- Next.js 16.5.0 App Router
+- Next.js 16.5.1 App Router
 - React 19
 - TypeScript
 - Tailwind CSS 4
 - Node.js 26.x LTS
-- npm 11.x
+- npm 12.x
 - Supabase PostgreSQL/Auth/Storage
 - `@supabase/ssr` y `@supabase/supabase-js`
 - Vercel
 - Vitest + Playwright
 
-Node.js 26.14.0 LTS y npm 11.19.1 son las versiones canónicas. No introducir runtimes ni gestores de paquetes alternativos sin una decisión arquitectónica.
+Node.js 26.14.0 LTS y npm 12.2.3 son las versiones canónicas. No introducir runtimes ni gestores de paquetes alternativos sin una decisión arquitectónica.
 No migrar a Next.js Pages Router, Tailwind 3, Redux, microservicios, Kubernetes, Elasticsearch u OpenNext sin una decisión arquitectónica explícita.
 
 ## Supabase: reglas obligatorias
