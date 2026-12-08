@@ -12,6 +12,8 @@ on:
       - src/config/security/csp.ts
       - tests/unit/config/security/csp.test.ts
       - .github/workflows/refresh-dependency-lock.yml
+      - .github/workflows/ci.yml
+      - .github/workflows/security.yml
 
 permissions:
   contents: write
@@ -96,6 +98,9 @@ jobs:
             exit 0
           fi
           git commit -m "chore(deps): regenerate lockfile with npm 12.2.3"
+          # Discard only uncommitted build artifacts from this ephemeral runner.
+          # The generated lockfile is already committed above.
+          git reset --hard HEAD
           # Rebase the generated lockfile commit on top of concurrent PR updates.
           git fetch origin fix/livekit-csp-and-stack-docs-20261207
           git rebase origin/fix/livekit-csp-and-stack-docs-20261207
