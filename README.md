@@ -54,11 +54,11 @@ El producto, catálogo, relación comercial, oferta, afiliación, reputación y 
 
 ## Stack canónico
 
-- **Next.js 16.5.0 App Router**
+- **Next.js 16.5.1 App Router**
 - **React 19**
 - **TypeScript**
 - **Tailwind CSS 4**
-- **Node.js 26.x LTS / npm 11.x**
+- **Node.js 26.x LTS / npm 12.x**
 - **Supabase**: PostgreSQL, Auth, RLS, Storage y funciones
 - **Vercel**
 - **Stripe** para pagos cuando corresponda, sujeto a configuración de entorno y webhooks verificados
