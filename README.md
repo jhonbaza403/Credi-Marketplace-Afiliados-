@@ -58,13 +58,13 @@ El producto, catálogo, relación comercial, oferta, afiliación, reputación y 
 - **React 19**
 - **TypeScript**
 - **Tailwind CSS 4**
-- **Node.js 24.x LTS / npm 11.x**
+- **Node.js 26.x LTS / npm 11.x**
 - **Supabase**: PostgreSQL, Auth, RLS, Storage y funciones
 - **Vercel**
 - **Stripe** para pagos cuando corresponda, sujeto a configuración de entorno y webhooks verificados
 - **Vitest + Playwright**
 
-Node.js 24 es el runtime objetivo del proyecto. Next.js 16 usa Turbopack de forma predeterminada para desarrollo y build, por lo que no se mantiene un script duplicado para activar Turbopack manualmente.
+Node.js 26 es el runtime objetivo del proyecto. Next.js 16 usa Turbopack de forma predeterminada para desarrollo y build, por lo que no se mantiene un script duplicado para activar Turbopack manualmente.
 
 No se utiliza Pages Router ni un backend .NET como parte de la aplicación principal. OpenNext no forma parte del despliegue de Vercel.
 
