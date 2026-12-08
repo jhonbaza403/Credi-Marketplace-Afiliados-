@@ -10,11 +10,11 @@ Este documento registra los criterios de verificación para la configuración y 
 
 | Componente | Objetivo |
 |---|---|
-| Node.js | 24.x LTS |
-| npm | 11.x |
-| Next.js | 16.3.4 |
-| React | 19.0.0 |
-| TypeScript | 5.6.x |
+| Node.js | 26.14.0 LTS |
+| npm | 11.19.1 |
+| Next.js | 16.5.0 |
+| React | 19.2.8 |
+| TypeScript | 6.0.3 |
 | Tailwind CSS | 4.x |
 | Backend/Auth | Supabase |
 | Deployment | Vercel |
