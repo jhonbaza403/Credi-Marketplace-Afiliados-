@@ -20,7 +20,7 @@ Los totales describen presencia de archivos; no certifican funcionamiento, permi
 | .github | 11 |
 | (root) | 22 |
 | config | 3 |
-| docs | 65 |
+| docs | 66 |
 | public | 8 |
 | scripts | 15 |
 | sdk | 3 |
