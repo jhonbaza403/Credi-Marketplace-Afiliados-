@@ -116,3 +116,7 @@ These results validate committed source and the preview build, not a real LiveKi
 5. Complete a verified Staging backup and restore rehearsal before considering any database change. Production remains out of scope.
 
 **Current disposition: CODE/CI GREEN, INITIAL ISOLATED PREVIEW BUILD READY, PROVIDER AND STAGING DATA ACCEPTANCE NOT COMPLETE. NO-GO for merge and Production release.**
+
+## Preview host isolation correction — 2026-12-08
+
+A live read-only request to the isolated Preview hostname exposed a canonical-host redirect: `src/proxy.ts` redirected Preview requests to the Production canonical hostname because it checked only `NODE_ENV`. The proxy now skips canonical-host redirects whenever `VERCEL_ENV=preview`, while preserving the redirect for non-canonical Production hosts. Unit coverage was added for Preview, canonical Production, non-canonical Production and local development. This avoids testing a Preview link by accidentally sending the request to the Production hostname.

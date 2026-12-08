@@ -5,14 +5,14 @@ Los totales describen presencia de archivos; no certifican funcionamiento, permi
 
 ## 1. Estructura
 
-- Archivos: **941**.
+- Archivos: **942**.
 - Directorios: **378**.
-- Entradas: **1319**.
+- Entradas: **1320**.
 - Archivos de src/: **495**.
 - Archivos de docs/: **66**.
 - Archivos de scripts/: **15**.
 - Archivos de supabase/: **291**.
-- Archivos de tests/: **27**.
+- Archivos de tests/: **28**.
 - Archivos de public/: **8**.
 
 | Área raíz | Archivos |
@@ -26,7 +26,7 @@ Los totales describen presencia de archivos; no certifican funcionamiento, permi
 | sdk | 3 |
 | src | 495 |
 | supabase | 291 |
-| tests | 27 |
+| tests | 28 |
 
 ## 2. Aplicación y rutas
 
@@ -50,7 +50,7 @@ La clasificación por ruta es orientativa y requiere revisión humana. No demues
 - Archivos de pruebas SQL: **23**.
 - Prefijos de migración duplicados por nombre: **0**.
 - Pruebas E2E: **13**.
-- Pruebas unitarias: **12**.
+- Pruebas unitarias: **13**.
 - Pruebas de integración: **1**.
 
 La presencia de una migración local no demuestra que esté aplicada remotamente. La comparación de ledgers, backups y pruebas de restauración son procesos separados.
@@ -59,7 +59,7 @@ La presencia de una migración local no demuestra que esté aplicada remotamente
 
 - Workflows GitHub Actions: **9**.
 - Scripts en scripts/: **15**.
-- Documentos en docs/: **65**.
+- Documentos en docs/: **66**.
 
 Los scripts de gobierno e inteligencia incluidos en este repositorio realizan análisis estático de solo lectura. No escriben en Supabase, Stripe, Vercel, Cloudflare ni LiveKit.
 
