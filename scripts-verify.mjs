@@ -93,7 +93,7 @@ if (packageJson.packageManager !== "npm@11.19.1") {
 }
 
 if (packageJson.engines?.node !== ">=26.0.0 <27.0.0") {
-  errors.push("package.json debe declarar engines.node >=24.0.0 <25.0.0");
+  errors.push("package.json debe declarar engines.node >=26.0.0 <27.0.0");
 }
 
 if (packageJson.engines?.npm !== ">=11.0.0 <12.0.0") {
