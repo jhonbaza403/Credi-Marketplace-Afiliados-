@@ -8,6 +8,10 @@ describe("Content Security Policy", () => {
     expect(policy).toContain("https://*.r2.cloudflarestorage.com");
     expect(policy).toContain("media-src 'self' blob:");
     expect(policy).toContain("https://*.supabase.co");
+    expect(policy).toContain("https://*.cloudflarestream.com");
+    expect(policy).toContain("https://videodelivery.net");
+    expect(policy).toContain("https://*.videodelivery.net");
+    expect(policy).toContain("frame-src 'self' https://*.supabase.co https://videodelivery.net https://*.cloudflarestream.com");
   });
 
   it("does not enable unsafe-eval in production", () => {
