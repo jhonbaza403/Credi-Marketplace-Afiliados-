@@ -1,11 +1,13 @@
+import { env } from "@/env";
+
 const API_BASE='https://api.cloudflare.com/client/v4'
 
 type CloudflareResponse<T>= {success:boolean;errors?:Array<{code:number;message:string}>;result:T}
 export type LiveInput={uid:string;enabled:boolean;status?:string|null;rtmps?:{url:string;streamKey:string};playback?:{hls?:string;dash?:string};webRTC?:{url:string};webRTCPlayback?:{url:string}}
 
 function config(){
-  const accountId=process.env.CLOUDFLARE_ACCOUNT_ID
-  const token=process.env.CLOUDFLARE_API_TOKEN
+  const accountId=env.CLOUDFLARE_ACCOUNT_ID
+  const token=env.CLOUDFLARE_API_TOKEN
   if(!accountId||!token) throw new Error('CLOUDFLARE_STREAM_NOT_CONFIGURED')
   return {accountId,token}
 }
@@ -53,4 +55,4 @@ export async function listInputVideos(inputId:string){
   return cf<Array<{uid:string;readyToStream?:boolean;status?:{state?:string};thumbnail?:string}>>(`/stream/live_inputs/${encodeURIComponent(inputId)}/videos`)
 }
 
-export function isCloudflareConfigured(){return Boolean(process.env.CLOUDFLARE_ACCOUNT_ID&&process.env.CLOUDFLARE_API_TOKEN)}
+export function isCloudflareConfigured(){return Boolean(env.CLOUDFLARE_ACCOUNT_ID&&env.CLOUDFLARE_API_TOKEN)}
