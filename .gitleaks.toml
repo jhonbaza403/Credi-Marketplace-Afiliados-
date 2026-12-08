@@ -1,0 +1,3 @@
+[allowlist]
+description = "Historical Supabase publishable (client-side) key in deployment target config; not a secret credential"
+commits = ["7958a642b4ae7793b46296e8f694e642bd3f2777"]

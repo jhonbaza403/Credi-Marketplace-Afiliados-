@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import type { CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-import { CANONICAL_APP_URL } from "@/lib/app-url";
+import { CANONICAL_APP_URL, shouldRedirectToCanonicalHost } from "@/lib/app-url";
 import { getAccountAccessState, nextRequiredSecurityStep } from "@/lib/auth/account-access";
 
 const PUBLIC_PREFIXES = [
@@ -60,18 +60,15 @@ function isSetupPath(pathname: string): boolean {
   return SETUP_PREFIXES.some((prefix) => prefix !== "/security" && matchesPrefix(pathname, [prefix]));
 }
 
-function isDevelopmentHost(hostname: string): boolean {
-  return hostname === "localhost" || hostname === "127.0.0.1";
-}
-
 function redirectToCanonicalHost(request: NextRequest): NextResponse | null {
-  if (process.env.NODE_ENV !== "production") return null;
-
-  const requestHost = request.nextUrl.hostname.toLowerCase();
-  const canonicalHost = new URL(CANONICAL_APP_URL).hostname.toLowerCase();
-  if (isDevelopmentHost(requestHost) || requestHost === canonicalHost) return null;
-
   const canonicalUrl = new URL(CANONICAL_APP_URL);
+  if (!shouldRedirectToCanonicalHost({
+    nodeEnv: process.env.NODE_ENV,
+    vercelEnv: process.env.VERCEL_ENV,
+    requestHostname: request.nextUrl.hostname,
+    canonicalHostname: canonicalUrl.hostname,
+  })) return null;
+
   canonicalUrl.pathname = request.nextUrl.pathname;
   canonicalUrl.search = request.nextUrl.search;
   return NextResponse.redirect(canonicalUrl, 308);

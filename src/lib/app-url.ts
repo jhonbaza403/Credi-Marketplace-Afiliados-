@@ -21,4 +21,19 @@ export function getAppUrl(): string {
   return "http://localhost:3000";
 }
 
+export function shouldRedirectToCanonicalHost(input: {
+  nodeEnv: string | undefined;
+  vercelEnv: string | undefined;
+  requestHostname: string;
+  canonicalHostname: string;
+}): boolean {
+  if (input.nodeEnv !== "production" || input.vercelEnv === "preview") return false;
+
+  const requestHostname = input.requestHostname.toLowerCase();
+  const canonicalHostname = input.canonicalHostname.toLowerCase();
+  return requestHostname !== "localhost"
+    && requestHostname !== "127.0.0.1"
+    && requestHostname !== canonicalHostname;
+}
+
 export { CANONICAL_APP_URL };
