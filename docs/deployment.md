@@ -8,15 +8,15 @@
 |---|---|
 | Framework | Next.js 16.5.1 + App Router |
 | UI | React 19.x |
-| Runtime | Node.js 26.x LTS |
-| npm | 11.x |
+| Runtime | Node.js 26.14.0 LTS |
+| npm | 12.2.3 |
 | CSS | Tailwind CSS 4 |
 | Backend | Supabase |
 | Database | PostgreSQL |
 | Auth | Supabase Auth / SSR |
 | Deploy | Vercel |
 
-El proyecto declara Node.js 26.x y npm 12.x en `package.json`, y `.nvmrc` contiene `26.14.0`.
+El proyecto fija Node.js 26.14.0 en `.nvmrc` y `.node-version`, y npm 12.2.3 mediante `packageManager` y el contrato `engines` de `package.json`. `package-lock.json` se genera con esa versión de npm y se valida en CI.
 
 ## 2. Pipeline obligatorio
 
@@ -41,10 +41,11 @@ El CI valida estructura, dependencias, ESLint, TypeScript, pruebas unitarias, E2
 Usar el lockfile como fuente de resolución:
 
 ```bash
+npm install --global npm@12.2.3
 npm ci
 ```
 
-No reemplazar `npm ci` por `npm install` en CI.
+La instalación global de npm fija el gestor exacto; la instalación del proyecto siempre usa `npm ci` con el lockfile comprometido. No reemplazar `npm ci` por `npm install` para instalar dependencias en CI.
 
 ## 4. Validación local previa
 
@@ -69,7 +70,7 @@ La configuración de Vercel debe respetar:
 
 ```text
 Node.js 26.x LTS
-npm 12.x
+npm 12.2.3
 Next.js App Router
 ```
 
@@ -161,8 +162,8 @@ No introducir en el pipeline de despliegue:
 Cloudflare como plataforma principal
 OpenNext
 Pages Router
-Node.js 22.x
-npm 10.x
+Node.js fuera de 26.x
+npm fuera de 12.2.3
 credenciales en el repositorio
 secretos NEXT_PUBLIC_*
 ```
