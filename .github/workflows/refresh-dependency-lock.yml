@@ -6,6 +6,11 @@ on:
       - fix/livekit-csp-and-stack-docs-20261207
     paths:
       - package.json
+      - vercel.json
+      - scripts/audit-platform-config.mjs
+      - scripts/verify-structure.mjs
+      - src/config/security/csp.ts
+      - tests/unit/config/security/csp.test.ts
       - .github/workflows/refresh-dependency-lock.yml
 
 permissions:
