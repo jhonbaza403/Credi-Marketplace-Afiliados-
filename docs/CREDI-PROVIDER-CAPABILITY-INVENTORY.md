@@ -13,6 +13,8 @@ The queried Vercel project returned **58 environment-variable records**, represe
 
 A configured variable proves only that a Vercel environment record exists. It does not prove that its value is valid, its provider account is active, a product is enabled, or the application uses it successfully.
 
+The CREDI Communications branch also expands `src/env.ts` as the central Zod server-only registry and refactors the OpenAI, Gemini, Stripe, Coinbase Business, Cloudflare Stream and Twilio NTS adapters to consume typed server-side getters. LiveKit and R2 names are registered for the reviewed media integration; their presence in the central schema does not add product behavior or prove that their code is deployed. This consolidation is branch-only until CI and review pass.
+
 ## 2. Provider inventory
 
 | Provider / capability | Variable names found | Vercel target(s) observed | Code evidence / status | Next action |
