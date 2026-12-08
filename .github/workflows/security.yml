@@ -34,7 +34,7 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Setup Node.js 24
+      - name: Setup Node.js 26
         uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
@@ -61,8 +61,8 @@ jobs:
           echo "Node.js: ${NODE_VERSION}"
           echo "npm:     ${NPM_VERSION}"
 
-          if [ "${NODE_MAJOR}" != "24" ]; then
-            echo "::error::Expected Node.js 24.x but found ${NODE_VERSION}"
+          if [ "${NODE_MAJOR}" != "26" ]; then
+            echo "::error::Expected Node.js 26.x but found ${NODE_VERSION}"
             exit 1
           fi
 
