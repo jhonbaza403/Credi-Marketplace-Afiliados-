@@ -15,7 +15,7 @@ La aplicación no debe depender de Netlify para compilar, desplegar o validar un
 
 | Flujo / archivo | Propósito | Dependencias y criterio |
 | --- | --- | --- |
-| `.github/workflows/ci.yml` | Validación de contrato, dependencias, estructura, rutas, variables, seguridad, lint, TypeScript, pruebas unitarias, Playwright y build | Node 24, npm 11.19.1, lockfile versionado y checks de proyecto |
+| `.github/workflows/ci.yml` | Validación de contrato, dependencias, estructura, rutas, variables, seguridad, lint, TypeScript, pruebas unitarias, Playwright y build | Node 26, npm 11.19.1, lockfile versionado y checks de proyecto |
 | `.github/workflows/preview-gate.yml` | Verificar el estado de la vista previa asociada a un PR | Estado canónico de Vercel; puede usarse como check requerido para el merge |
 | `.github/workflows/deploy.yml` | Verificación posterior al CI de la señal de Vercel del mismo commit | Es observabilidad/atestación post-CI; por sí sola **no** inicia ni bloquea un despliegue Vercel |
 | `.github/workflows/security.yml` | Auditoría de dependencias y política de seguridad | Push a `main`/`develop`, PR contra `main` y ejecución programada |
