@@ -75,11 +75,20 @@ Run only in an isolated Staging environment with synthetic test users and no rea
 
 ## Current blockers — keep these tasks open
 
-- R2 is not enabled and no R2 bucket/credentials are provisioned.
+- R2 is not enabled in either Cloudflare account visible to the connected session; the read-only API returned HTTP 403 / error `10042`: `Please enable R2 through the Cloudflare Dashboard`. No bucket or credentials were provisioned. Cloudflare Stream is also not enabled in either visible account (`Cloudflare Stream not enabled`). No Cloudflare account resources were created or changed.
 - The independent authenticated spectator page `/live/[roomId]` is implemented and linked from discovery cards; a real LiveKit host/viewer/OBS session has not been performed.
 - A real provider webhook delivery/retry has not been observed.
 - Egress upload, recording completion, signed playback and replay recovery have not been demonstrated.
-- Exact Staging migration-history parity still has historical differences (9 local-only versions and 8 remote-only versions); do not hide these with `migration repair` or bypass the parity gate.
+- The latest read-only comparison at commit `82f75216837883d54dcf0d0eafcd6023995c61d4` found 256 local SQL files and 254 Staging migration rows: 10 local-only versions and 8 remote-only versions. See `docs/STAGING-MIGRATION-AUDIT-2026-12-08.md` for the exact sets and the remote name-label mismatch. Do not hide these with `migration repair` or bypass the parity gate.
 - Production migrations have not been applied. Production remains unchanged pending verified database + Storage backups and a restore rehearsal.
 
 The LIVE implementation must not be marked fully production-certified until these blockers are closed with real-provider evidence.
+
+## Branch-isolated Preview configuration — 2026-12-08
+
+- The Vercel Preview deployment for commit `82f75216837883d54dcf0d0eafcd6023995c61d4` reached `READY` at `https://credi-marketplace-afiliados-e7f9q6az1.vercel.app`.
+- The Preview project initially scoped the Supabase Staging URL and publishable key only to `feat/credi-livekit-multitransport-mainline-20261205`. Two new copies were added with target `preview` and Git branch `integration/credi-livekit-mainline-20261208`; no Production target was changed.
+- `CREDI_LIVE_R2_RECORDING_ENABLED=false` was explicitly set for that Preview branch. This is a fail-closed guard, not R2 provisioning.
+- The next deployment of this branch is required before the newly scoped variables take effect. The earlier `READY` deployment predates these environment updates.
+- Vercel contains LiveKit environment variable records targeting Preview and Production, but no real LiveKit host/viewer/OBS session, signed webhook delivery, or provider retry has been observed. Cloudflare Stream and R2 are not enabled in either visible Cloudflare account.
+- The GitHub `Supabase Preview` check remains `skipped`; this work did not apply or repair migrations, seed rows, create test users, or write database data.

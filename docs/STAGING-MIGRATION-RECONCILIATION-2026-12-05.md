@@ -1,4 +1,5 @@
 # CREDI — Migration and Database Drift Snapshot (2026-12-05)
+> **Superseded snapshot notice (2026-12-08):** This file preserves the historical 2026-12-05 comparison. Its repository counts and Staging drift totals are no longer current. The latest read-only comparison was run against `integration/credi-livekit-mainline-20261208` at commit `82f75216837883d54dcf0d0eafcd6023995c61d4`; see `STAGING-MIGRATION-AUDIT-2026-12-08.md` for the current exact version sets. Do not use the historical counts below as the current migration gate.
 
 ## Executive status
 

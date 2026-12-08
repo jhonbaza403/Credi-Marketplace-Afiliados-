@@ -5,9 +5,9 @@ Los totales describen presencia de archivos; no certifican funcionamiento, permi
 
 ## 1. Estructura
 
-- Archivos: **940**.
+- Archivos: **941**.
 - Directorios: **378**.
-- Entradas: **1318**.
+- Entradas: **1319**.
 - Archivos de src/: **495**.
 - Archivos de docs/: **65**.
 - Archivos de scripts/: **15**.

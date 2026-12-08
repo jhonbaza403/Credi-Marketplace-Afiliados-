@@ -1,0 +1,118 @@
+# CREDI — read-only Staging migration and provider audit (2026-12-08)
+
+## Scope and safety
+
+- Repository: `jhonbaza403/Credi-Marketplace-Afiliados-`
+- Branch: `integration/credi-livekit-mainline-20261208`
+- Commit inspected: `82f75216837883d54dcf0d0eafcd6023995c61d4`
+- Supabase Staging project: `yjxybhpubxhblfyfzlmk` (`credi-preview-isolated`, `ACTIVE_HEALTHY`, PostgreSQL 17.11.0.011)
+- This audit used read-only GitHub, Vercel, Supabase project/migration-list and Cloudflare GET requests.
+- No database migration, SQL, repair, seed, user creation, media upload, Cloudflare resource creation or Production change was performed.
+
+## 1. Exact migration ledger comparison
+
+The current Git tree contains **256** SQL files under `supabase/migrations/`. The Staging migration ledger returned **254** rows.
+
+| Comparison | Count |
+|---|---:|
+| Repository SQL files | 256 |
+| Staging migration rows | 254 |
+| Local versions not recorded in Staging | 10 |
+| Staging versions with no exact local version prefix | 8 |
+| Duplicate local version prefixes | 0 |
+| Duplicate Staging migration rows | 0 |
+
+### Local-only versions (not recorded in Staging)
+
+| Version | Local SQL file |
+|---|---|
+| `20261106123959` | `production_professional_network_and_feed_preferences.sql` |
+| `20261106130450` | `credi_secure_chat_groups_reconciliation.sql` |
+| `20261106130552` | `index_uncovered_foreign_keys_reconciliation.sql` |
+| `20261106130607` | `restrict_private_operational_tables.sql` |
+| `20261106131032` | `fix_order_status_history_trigger_schema.sql` |
+| `20261106131148` | `align_live_room_description_not_null.sql` |
+| `20261201120000` | `credi_affiliate_referral_events.sql` |
+| `20261201130000` | `credi_affiliate_commission_override_guard.sql` |
+| `20261205220000` | `credi_affiliate_commission_override_insert_guard.sql` |
+| `20261205230000` | `credi_operational_event_ledger.sql` |
+
+### Staging-only versions (no exact local version prefix)
+
+| Version | Staging migration name |
+|---|---|
+| `20261126224643` | `align_client_table_privileges` |
+| `20261126224746` | `provision_compliance_and_marketplace_storage_buckets` |
+| `20261126225456` | `align_social_advertising_rls_contract` |
+| `20261126225518` | `fix_wallet_refund_rpc_security_parity` |
+| `20261126225547` | `align_checkout_legacy_rpc` |
+| `20261126225557` | `fix_kyc_private_storage_contract` |
+| `20261126225704` | `fix_kyc_case_variable_ambiguity` |
+| `20261130123250` | `credi_spatial_assets` |
+
+### LIVE migration versions found on both sides
+
+The following four version prefixes exist in both this repository tree and the Staging ledger:
+
+- `20261203030943`
+- `20261203031117`
+- `20261207132940`
+- `20261207132955`
+
+The Staging row for `20261203030943` is named `20261202120000_credi_live_studio_modules`, while the local SQL file uses the same version prefix with the name `credi_live_studio_modules`. Preserve the remote history record until SQL provenance and catalog effects have been inspected. Exact version presence does not prove exact SQL equality or schema equivalence.
+
+**Decision:** Staging migration parity remains blocked. Do not run `migration repair`, `db push`, `migration up`, manual ledger inserts or blind replay. The eight Staging-only versions may represent intentional schema changes; the ten local-only versions require a reviewed migration mapping before any application. The 2026-12-05 snapshot is historical and is explicitly superseded by this file.
+
+## 2. Supabase project and branch status
+
+- The isolated Staging project returned `ACTIVE_HEALTHY`.
+- The Staging project's read-only `list_branches` response contained no development branches.
+- Production migration history was not queried in this current comparison and no Production database operation was performed.
+- The repository's GitHub `Supabase Preview` check was `skipped`; this is not a pass for database parity.
+
+## 3. Vercel Preview branch configuration
+
+The Vercel project is `credi-marketplace-afiliados`.
+
+- The Preview deployment for commit `82f75216837883d54dcf0d0eafcd6023995c61d4` reached `READY` at `https://credi-marketplace-afiliados-e7f9q6az1.vercel.app`.
+- Before this audit, the non-secret Supabase Staging URL and publishable key were scoped only to `feat/credi-livekit-multitransport-mainline-20261205`, not to the current integration branch.
+- Two copies of those public Staging values were added with target `preview` and exact Git branch `integration/credi-livekit-mainline-20261208`. The prior branch-scoped settings were preserved. No Production-target variable was created, edited, deleted or upserted.
+- `CREDI_LIVE_R2_RECORDING_ENABLED=false` was added with target `preview` and the same branch scope so recording remains explicitly disabled.
+- These environment changes take effect on a new Preview deployment; the earlier `READY` build predates the new branch-scoped settings.
+- LiveKit environment variable records exist with Preview and Production targets in the Vercel project inventory. Their presence does not establish provider reachability, credential validity or successful webhook delivery.
+- No `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_STREAM_WEBHOOK_SECRET` or `CLOUDFLARE_R2_*` credential/bucket settings were found in the project environment inventory; only the Cloudflare account identifier was present.
+
+## 4. Cloudflare account capability check
+
+Two Cloudflare accounts were visible to the connected account session. Read-only GET requests were attempted against both accounts:
+
+| Product | Read-only API result | Consequence |
+|---|---|---|
+| R2 bucket list | HTTP 403, error `10042`: `Please enable R2 through the Cloudflare Dashboard.` | R2 is not enabled; no bucket could be inspected or used. |
+| Stream live-input list | HTTP 403, error `10002`, message `Cloudflare Stream not enabled`. | Stream is not enabled; no Live Input could be verified through this API. |
+
+No attempt was made to enable either product, create a bucket/input, issue S3 credentials, or change account billing/settings. This must be handled in an explicitly approved isolated Cloudflare account before R2/Egress or Cloudflare Stream acceptance.
+
+## 5. CI and deployment evidence for commit `82f75216837883d54dcf0d0eafcd6023995c61d4`
+
+Automated checks for the implementation commit completed successfully:
+
+- ESLint, TypeScript, runtime/repository/environment/route/API audits: success.
+- Unit tests: **59 passed across 13 files**.
+- Playwright E2E: **69 passed**.
+- Next.js build: success.
+- Dependency security audit, CodeQL, Gitleaks, Security & Vulnerability Audit, Vercel Preview Gate, Vercel preview validation and Workers Builds: success.
+- GitHub `Supabase Preview` check: `skipped`; no migration operation was executed.
+- Vercel Preview deployment: `READY`.
+
+These results validate committed source and the preview build, not a real LiveKit or Cloudflare media session, provider webhook retry, recording upload, playback or backup/restore rehearsal.
+
+## 6. Remaining acceptance blockers
+
+1. Review the SQL files and historical migration correspondence, private helper/function/grant dependencies and catalog differences; only then design a reviewed Staging reconciliation plan. Take and verify backups and restore rehearsal before DDL.
+2. Confirm that a new Vercel Preview deployment receives the branch-scoped Staging environment values; exercise authenticated endpoints using synthetic Staging users only.
+3. Enable/provision LiveKit/Cloudflare capabilities only in an approved isolated environment; prove real host → viewer/OBS, signed webhook delivery, duplicate/retry idempotency and provider telemetry.
+4. Enable R2 only after approval, create a private bucket and least-privilege S3 credentials, then verify Egress upload, signed read, retention/deletion and late-Egress recovery. Keep `CREDI_LIVE_R2_RECORDING_ENABLED=false` until all steps pass.
+5. Complete a verified Staging backup and restore rehearsal before considering any database change. Production remains out of scope.
+
+**Current disposition: CODE/CI GREEN, INITIAL ISOLATED PREVIEW BUILD READY, PROVIDER AND STAGING DATA ACCEPTANCE NOT COMPLETE. NO-GO for merge and Production release.**
