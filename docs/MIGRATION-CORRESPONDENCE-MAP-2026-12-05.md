@@ -1,5 +1,7 @@
 # CREDI — mapa de correspondencia de migraciones (2026-12-05)
 
+> **Historical snapshot — superseded for current counts:** This correspondence map was produced on 2026-12-05 for branch `feat/credi-livekit-multitransport-mainline-20261205` at SHA `4d0240858a0c0baec924d9ebf4b79b5460a06882`. Preserve it as historical provenance only. For the current branch's exact 2026-12-08 migration ledger comparison, use `docs/STAGING-MIGRATION-AUDIT-2026-12-08.md`. The six timestamp pairs listed below are not certified equivalents; SQL and catalog effects still require verification.
+
 **Estado: BLOQUEADO para cambios de base de datos y E2E.** Este documento es un inventario de solo lectura. No autoriza `migration repair`, `db push`, `migration up`, DDL, seed ni provisionamiento.
 
 - Repositorio: `jhonbaza403/Credi-Marketplace-Afiliados-`

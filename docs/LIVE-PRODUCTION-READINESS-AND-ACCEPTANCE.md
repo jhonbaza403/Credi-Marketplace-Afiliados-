@@ -92,3 +92,7 @@ The LIVE implementation must not be marked fully production-certified until thes
 - The next deployment of this branch is required before the newly scoped variables take effect. The earlier `READY` deployment predates these environment updates.
 - Vercel contains LiveKit environment variable records targeting Preview and Production, but no real LiveKit host/viewer/OBS session, signed webhook delivery, or provider retry has been observed. Cloudflare Stream and R2 are not enabled in either visible Cloudflare account.
 - The GitHub `Supabase Preview` check remains `skipped`; this work did not apply or repair migrations, seed rows, create test users, or write database data.
+
+## Supabase Staging warnings reviewed — 2026-12-08
+
+The isolated Staging advisor scan returned no critical findings, but did report 19 authenticated-callable SECURITY DEFINER RPCs, two duplicate index pairs and four tables with multiple permissive SELECT policies. These findings are documented in `docs/STAGING-MIGRATION-AUDIT-2026-12-08.md`. No grants, indexes or policies were changed because migration parity and recoverability remain unverified.

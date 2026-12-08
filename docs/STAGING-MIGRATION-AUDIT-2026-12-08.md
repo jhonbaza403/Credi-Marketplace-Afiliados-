@@ -128,3 +128,22 @@ A live read-only request to the isolated Preview hostname exposed a canonical-ho
 - A LiveKit room is still created in `scheduled` state. The Studio UI instructs the host to publish from the authenticated WebRTC/OBS WHIP panel; the API does not mark it live manually.
 - The LiveKit `track_published` or `ingress_started` signed webhook remains the only path that changes a LiveKit room to `live`. The generic start button is hidden for LiveKit rooms so it cannot invoke Cloudflare-only readiness logic.
 - This validates code selection/fail-closed configuration, not LiveKit credential correctness or an actual media publish. A synthetic authenticated host and a real provider session are still required for provider acceptance.
+
+## 7. Current Staging database advisors (read-only, 2026-12-08)
+
+Supabase `get_issues(type=all, severity=warning)` on the isolated Staging project completed security, performance and health checks and returned no critical findings at the `critical` threshold. It did surface these warnings:
+
+| Advisor | Count | Affected resources / meaning |
+|---|---:|---|
+| `authenticated_security_definer_function_executable` | 19 | Public `SECURITY DEFINER` RPCs are executable by the `authenticated` role. This is an exposure/least-privilege review warning, not proof each function is exploitable; inspect body validation, ownership checks, search_path and grants function by function. |
+| `duplicate_index` | 2 | Duplicate index pairs on `public.idempotency_keys` and `public.order_status_history`. |
+| `multiple_permissive_policies` | 4 | Multiple permissive SELECT policies on `advertisements`, `feed_posts`, `reels` and `stories`. |
+
+The 19 flagged functions include commerce/negotiation, CrediChat, contact lookup, KYC identity submission, wallet refund and wallet transfer RPCs. Because some of these touch financial or identity data, do not apply a blanket revoke or convert all functions to `SECURITY INVOKER`. Review each SQL body and effective ACL first. Likewise, do not drop duplicate indexes or merge RLS policies until query plans, constraints and policy semantics are compared.
+
+**No DDL or privilege changes were applied.** The Staging ledger/catalog drift and the lack of verified backup/restore evidence block safe remediation. Production was not queried for advisor findings or modified in this audit.
+
+## 8. Historical migration correspondence caveat
+
+`docs/MIGRATION-CORRESPONDENCE-MAP-2026-12-05.md` describes another branch and an earlier repository SHA. It records six pairs of similarly named migrations with different Production/Staging timestamps and points out sensitive differences in Checkout, KYC, wallet and settlement. That old map is useful provenance, but it is not a current exact-SQL proof for this branch. The current 10/8 version comparison above remains the source of truth for this branch's present migration gate. Do not infer that a different timestamp pair is interchangeable without comparing the recovered SQL, catalog effects, ACL and dependencies.
+
