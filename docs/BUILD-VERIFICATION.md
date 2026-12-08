@@ -11,9 +11,9 @@ Este documento registra los criterios de verificación para la configuración y 
 | Componente | Objetivo |
 |---|---|
 | Node.js | 26.14.0 LTS |
-| npm | 11.19.1 |
-| Next.js | 16.5.0 |
-| React | 19.2.8 |
+| npm | 12.2.3 |
+| Next.js | 16.5.1 |
+| React | 19.3.1 |
 | TypeScript | 6.0.3 |
 | Tailwind CSS | 4.x |
 | Backend/Auth | Supabase |
