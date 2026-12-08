@@ -5,14 +5,14 @@ Los totales describen presencia de archivos; no certifican funcionamiento, permi
 
 ## 1. Estructura
 
-- Archivos: **901**.
-- Directorios: **366**.
-- Entradas: **1267**.
-- Archivos de src/: **478**.
-- Archivos de docs/: **57**.
+- Archivos: **908**.
+- Directorios: **370**.
+- Entradas: **1278**.
+- Archivos de src/: **482**.
+- Archivos de docs/: **58**.
 - Archivos de scripts/: **13**.
-- Archivos de supabase/: **286**.
-- Archivos de tests/: **22**.
+- Archivos de supabase/: **287**.
+- Archivos de tests/: **23**.
 - Archivos de public/: **8**.
 
 | Área raíz | Archivos |
@@ -20,20 +20,20 @@ Los totales describen presencia de archivos; no certifican funcionamiento, permi
 | .github | 11 |
 | (root) | 21 |
 | config | 2 |
-| docs | 57 |
+| docs | 58 |
 | public | 8 |
 | scripts | 13 |
 | sdk | 3 |
-| src | 478 |
-| supabase | 286 |
-| tests | 22 |
+| src | 482 |
+| supabase | 287 |
+| tests | 23 |
 
 ## 2. Aplicación y rutas
 
 - Páginas App Router: **105**.
-- Route Handlers: **93**.
+- Route Handlers: **95**.
 - Convenciones App Router: **5**.
-- Entradas de página y API: **198**.
+- Entradas de página y API: **200**.
 
 El registro detallado se mantiene en ROUTE_REGISTRY.md. DISCOVERED significa únicamente que el archivo existe.
 
@@ -45,12 +45,12 @@ La clasificación por ruta es orientativa y requiere revisión humana. No demues
 
 ## 4. Supabase y pruebas
 
-- Migraciones SQL activas: **251**.
+- Migraciones SQL activas: **252**.
 - Migraciones SQL históricas: **4**.
 - Archivos de pruebas SQL: **23**.
 - Prefijos de migración duplicados por nombre: **0**.
 - Pruebas E2E: **12**.
-- Pruebas unitarias: **8**.
+- Pruebas unitarias: **9**.
 - Pruebas de integración: **1**.
 
 La presencia de una migración local no demuestra que esté aplicada remotamente. La comparación de ledgers, backups y pruebas de restauración son procesos separados.
@@ -59,7 +59,7 @@ La presencia de una migración local no demuestra que esté aplicada remotamente
 
 - Workflows GitHub Actions: **9**.
 - Scripts en scripts/: **13**.
-- Documentos en docs/: **57**.
+- Documentos en docs/: **58**.
 
 Los scripts de gobierno e inteligencia incluidos en este repositorio realizan análisis estático de solo lectura. No escriben en Supabase, Stripe, Vercel, Cloudflare ni LiveKit.
 
