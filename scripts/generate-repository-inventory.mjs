@@ -250,7 +250,7 @@ function makeRepositoryReport(scan) {
   }
   const pages = routeRows.filter(row => row.type === "PAGE").length;
   const handlers = routeRows.length - pages;
-  const testLike = list => list.filter(file => /\\.(?:test|spec)\\.[cm]?[jt]sx?$/.test(file));
+  const testLike = list => list.filter(file => /\.(?:test|spec)\.[cm]?[jt]sx?$/.test(file));
   const featureDomains = directories
     .filter(dir => dir.startsWith("src/features/") && dir.split("/").length === 3)
     .map(dir => dir.split("/").at(-1))
@@ -272,7 +272,7 @@ function makeRepositoryReport(scan) {
   const migrationPrefixCounts = new Map();
   for (const file of migrationFiles) {
     const name = path.posix.basename(file);
-    const prefix = name.match(/^(\\d{14}|\\d{3,})_/);
+    const prefix = name.match(/^(\d{14}|\d{3,})_/);
     if (prefix) migrationPrefixCounts.set(prefix[1], (migrationPrefixCounts.get(prefix[1]) || 0) + 1);
   }
   const duplicateMigrationPrefixes = [...migrationPrefixCounts.entries()].filter(([, total]) => total > 1);
