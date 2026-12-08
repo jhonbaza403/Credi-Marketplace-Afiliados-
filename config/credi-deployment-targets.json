@@ -18,6 +18,6 @@
     "migrationParityRequired": true,
     "sessionSecretsRequired": true,
     "purpose": "isolated synthetic integration fixtures and multi-account E2E",
-    "supabasePublishableKey": "sb_publishable_FNI8YnN_ThfoDZyeI3q8Vg_LZ5jhK9D"
+    "supabasePublishableKeyEnv": "SUPABASE_STAGING_PUBLISHABLE_KEY"
   }
 }
