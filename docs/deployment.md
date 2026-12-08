@@ -6,9 +6,9 @@
 
 | Componente | Estándar |
 |---|---|
-| Framework | Next.js 16.3.x + App Router |
+| Framework | Next.js 16.5.0 + App Router |
 | UI | React 19.x |
-| Runtime | Node.js 24.x LTS |
+| Runtime | Node.js 26.x LTS |
 | npm | 11.x |
 | CSS | Tailwind CSS 4 |
 | Backend | Supabase |
@@ -16,7 +16,7 @@
 | Auth | Supabase Auth / SSR |
 | Deploy | Vercel |
 
-El proyecto declara Node.js 24.x y npm 11.x en `package.json`, y `.nvmrc` contiene `24`.
+El proyecto declara Node.js 26.x y npm 11.x en `package.json`, y `.nvmrc` contiene `26.14.0`.
 
 ## 2. Pipeline obligatorio
 
@@ -68,7 +68,7 @@ Conectar el repositorio de GitHub con el proyecto de Vercel y mantener producci�
 La configuración de Vercel debe respetar:
 
 ```text
-Node.js 24.x LTS
+Node.js 26.x LTS
 npm 11.x
 Next.js App Router
 ```
@@ -167,7 +167,7 @@ credenciales en el repositorio
 secretos NEXT_PUBLIC_*
 ```
 
-La plataforma oficial documentada es **Vercel + Supabase + Node.js 24.x LTS + npm 11.x**.
+La plataforma oficial documentada es **Vercel + Supabase + Node.js 26.x LTS + npm 11.x**.
 
 ## 17. Diagrama
 
