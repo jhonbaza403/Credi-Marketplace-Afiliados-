@@ -181,6 +181,12 @@ jobs:
       - name: Verify generated repository and route inventory
         run: npm run inventory:check
 
+      - name: Verify complete ecosystem inventory and file manifest
+        run: npm run inventory:complete:check
+
+      - name: Audit CREDI master preparation checklist
+        run: npm run preparation:check
+
       - name: Discover and audit CREDI ecosystem governance
         run: npm run governance:audit
 

@@ -119,6 +119,12 @@ Supabase / infraestructura
 
 Los componentes no acceden directamente a PostgreSQL ni a credenciales privilegiadas.
 
+## Gobierno y preparación
+
+- [Checklist maestro de preparación](docs/CREDI-MASTER-PREPARATION-CHECKLIST.md).
+- [Inventario integral del ecosistema](docs/CREDI-COMPLETE-ECOSYSTEM-INVENTORY.md).
+- [Manifiesto físico del repositorio](docs/CREDI-REPOSITORY-FILE-MANIFEST.json).
+
 ## CREDI Intelligence en Supabase
 
 La base de datos contiene una capa transversal para registrar módulos, eventos de inteligencia y decisiones gobernadas:

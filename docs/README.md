@@ -57,4 +57,6 @@ npm run build
 - [Trazabilidad de recorridos](CREDI-TRACEABILITY-MODEL.md): vínculo entre UI, APIs, seguridad/datos y evidencia.
 - [CREDI Intelligence Control Center](CREDI-INTELLIGENCE-CONTROL-CENTER.md): catálogo de dominios y gobierno humano.
 - [Ingesta de eventos operativos](CREDI-OPERATIONAL-EVENT-INGESTION.md): contrato HMAC, validación, idempotencia y panel operativo; la migración remota requiere respaldo y aprobación.
+- [Checklist maestro de preparación](CREDI-MASTER-PREPARATION-CHECKLIST.md): 36 criterios, tres dimensiones y 23 jornadas; el estado inicial es NO-GO hasta aportar evidencia reproducible.
+- [Inventario integral del ecosistema](CREDI-COMPLETE-ECOSYSTEM-INVENTORY.md) y [manifiesto físico](CREDI-REPOSITORY-FILE-MANIFEST.json): artefactos generados desde el árbol del repositorio.
 - [Snapshot histórico del 5 de diciembre de 2026](REPOSITORY-INVENTORY-2026-12-05.md): conservar como fotografía histórica, no como estado actual.
