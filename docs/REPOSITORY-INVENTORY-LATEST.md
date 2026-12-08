@@ -5,11 +5,11 @@ Los totales describen presencia de archivos; no certifican funcionamiento, permi
 
 ## 1. Estructura
 
-- Archivos: **897**.
+- Archivos: **898**.
 - Directorios: **365**.
-- Entradas: **1262**.
+- Entradas: **1263**.
 - Archivos de src/: **475**.
-- Archivos de docs/: **56**.
+- Archivos de docs/: **57**.
 - Archivos de scripts/: **13**.
 - Archivos de supabase/: **286**.
 - Archivos de tests/: **21**.
@@ -20,7 +20,7 @@ Los totales describen presencia de archivos; no certifican funcionamiento, permi
 | .github | 12 |
 | (root) | 21 |
 | config | 2 |
-| docs | 56 |
+| docs | 57 |
 | public | 8 |
 | scripts | 13 |
 | sdk | 3 |
@@ -59,7 +59,7 @@ La presencia de una migración local no demuestra que esté aplicada remotamente
 
 - Workflows GitHub Actions: **10**.
 - Scripts en scripts/: **13**.
-- Documentos en docs/: **56**.
+- Documentos en docs/: **57**.
 
 Los scripts de gobierno e inteligencia incluidos en este repositorio realizan análisis estático de solo lectura. No escriben en Supabase, Stripe, Vercel, Cloudflare ni LiveKit.
 
