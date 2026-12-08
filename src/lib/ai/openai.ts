@@ -1,6 +1,7 @@
 import "server-only";
 
 import OpenAI from "openai";
+import { env } from "@/env";
 
 export const OPENAI_MODELS = {
   copilot: "gpt-5.6-luna",
@@ -15,24 +16,24 @@ type OpenAIModel = (typeof OPENAI_MODELS)[CrediAiMode];
 const VALID_MODELS = new Set<string>(Object.values(OPENAI_MODELS));
 
 function resolveModel(mode: CrediAiMode): OpenAIModel {
-  const configured = process.env.OPENAI_MODEL?.trim();
+  const configured = env.OPENAI_MODEL?.trim();
   return configured && VALID_MODELS.has(configured)
     ? configured as OpenAIModel
     : OPENAI_MODELS[mode];
 }
 
 function getClient() {
-  const apiKey = process.env.OPENAI_API_KEY?.trim();
+  const apiKey = env.OPENAI_API_KEY?.trim();
   if (!apiKey) throw new Error("OPENAI_API_KEY is not configured");
   return new OpenAI({
     apiKey,
     maxRetries: 2,
-    timeout: Math.max(8_000, Math.min(Number(process.env.AI_REQUEST_TIMEOUT_MS ?? 30_000), 45_000)),
+    timeout: Math.max(8_000, Math.min(env.AI_REQUEST_TIMEOUT_MS ?? 30_000, 45_000)),
   });
 }
 
 export function isOpenAIConfigured(): boolean {
-  return Boolean(process.env.OPENAI_API_KEY?.trim());
+  return Boolean(env.OPENAI_API_KEY?.trim());
 }
 
 export async function generateOpenAIText(input: {
@@ -45,7 +46,7 @@ export async function generateOpenAIText(input: {
   const model = resolveModel(input.mode);
 
   const enableWebSearch =
-    process.env.OPENAI_ENABLE_WEB_SEARCH === "true" &&
+    env.OPENAI_ENABLE_WEB_SEARCH === "true" &&
     ["marketing", "strategy", "intelligence"].includes(input.mode);
 
   const response = await client.responses.create({
@@ -67,7 +68,7 @@ export async function generateOpenAIText(input: {
     previous_response_id: input.previousResponseId ?? undefined,
     safety_identifier: input.safetyIdentifier,
     store: true,
-    max_output_tokens: Number(process.env.AI_MAX_OUTPUT_TOKENS ?? 1800),
+    max_output_tokens: env.AI_MAX_OUTPUT_TOKENS ?? 1800,
   });
 
   const text = response.output_text?.trim() ?? "";
