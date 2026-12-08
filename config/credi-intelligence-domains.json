@@ -1,0 +1,345 @@
+{
+  "schemaVersion": "1.0.0",
+  "product": "CREDI Intelligence Control Center",
+  "status": "architecture_registry",
+  "principles": [
+    "extensible_domains",
+    "control_plane_execution_plane_separation",
+    "event_driven",
+    "api_first",
+    "evidence_first",
+    "security_by_design",
+    "human_oversight",
+    "provider_agnostic",
+    "privacy_minimization"
+  ],
+  "domains": [
+    {
+      "id": "identity",
+      "name": "Identity & Access",
+      "category": "identity",
+      "capabilities": [
+        "accounts",
+        "sessions",
+        "roles",
+        "permissions",
+        "verification"
+      ],
+      "owner": "UNASSIGNED",
+      "contractStatus": "PROPOSED",
+      "evidenceStatus": "NOT_LINKED",
+      "enabled": false
+    },
+    {
+      "id": "social",
+      "name": "CREDI Social",
+      "category": "social",
+      "capabilities": [
+        "profiles",
+        "communities",
+        "posts",
+        "media",
+        "engagement",
+        "moderation"
+      ],
+      "owner": "UNASSIGNED",
+      "contractStatus": "PROPOSED",
+      "evidenceStatus": "NOT_LINKED",
+      "enabled": false
+    },
+    {
+      "id": "marketplace",
+      "name": "CREDI Marketplace",
+      "category": "commerce",
+      "capabilities": [
+        "catalog",
+        "products",
+        "sellers",
+        "buyers",
+        "cart",
+        "orders",
+        "inventory"
+      ],
+      "owner": "UNASSIGNED",
+      "contractStatus": "PROPOSED",
+      "evidenceStatus": "NOT_LINKED",
+      "enabled": false
+    },
+    {
+      "id": "affiliate",
+      "name": "Affiliate Network",
+      "category": "commerce",
+      "capabilities": [
+        "attribution",
+        "commissions",
+        "payouts",
+        "partners"
+      ],
+      "owner": "UNASSIGNED",
+      "contractStatus": "PROPOSED",
+      "evidenceStatus": "NOT_LINKED",
+      "enabled": false
+    },
+    {
+      "id": "live",
+      "name": "CREDI LIVE",
+      "category": "realtime",
+      "capabilities": [
+        "rooms",
+        "streaming",
+        "participants",
+        "recordings",
+        "replay",
+        "moderation"
+      ],
+      "owner": "UNASSIGNED",
+      "contractStatus": "PROPOSED",
+      "evidenceStatus": "NOT_LINKED",
+      "enabled": false
+    },
+    {
+      "id": "b2b",
+      "name": "CREDI Business",
+      "category": "commerce",
+      "capabilities": [
+        "organizations",
+        "rfq",
+        "quotes",
+        "offers",
+        "negotiations",
+        "contracts"
+      ],
+      "owner": "UNASSIGNED",
+      "contractStatus": "PROPOSED",
+      "evidenceStatus": "NOT_LINKED",
+      "enabled": false
+    },
+    {
+      "id": "chat",
+      "name": "CREDI Chat",
+      "category": "realtime",
+      "capabilities": [
+        "conversations",
+        "messages",
+        "groups",
+        "media",
+        "presence"
+      ],
+      "owner": "UNASSIGNED",
+      "contractStatus": "PROPOSED",
+      "evidenceStatus": "NOT_LINKED",
+      "enabled": false
+    },
+    {
+      "id": "payments",
+      "name": "CREDI Payments",
+      "category": "financial",
+      "capabilities": [
+        "checkout",
+        "payments",
+        "wallet",
+        "refunds",
+        "settlement",
+        "reconciliation"
+      ],
+      "owner": "UNASSIGNED",
+      "contractStatus": "PROPOSED",
+      "evidenceStatus": "NOT_LINKED",
+      "enabled": false
+    },
+    {
+      "id": "escrow",
+      "name": "CREDI Escrow",
+      "category": "financial",
+      "capabilities": [
+        "holds",
+        "releases",
+        "disputes",
+        "buyer-protection"
+      ],
+      "owner": "UNASSIGNED",
+      "contractStatus": "PROPOSED",
+      "evidenceStatus": "NOT_LINKED",
+      "enabled": false
+    },
+    {
+      "id": "trust",
+      "name": "Trust & Compliance",
+      "category": "governance",
+      "capabilities": [
+        "kyc",
+        "kyb",
+        "reputation",
+        "risk",
+        "privacy",
+        "compliance"
+      ],
+      "owner": "UNASSIGNED",
+      "contractStatus": "PROPOSED",
+      "evidenceStatus": "NOT_LINKED",
+      "enabled": false
+    },
+    {
+      "id": "logistics",
+      "name": "Logistics & Supply",
+      "category": "commerce",
+      "capabilities": [
+        "fulfillment",
+        "shipping",
+        "tracking",
+        "warehousing"
+      ],
+      "owner": "UNASSIGNED",
+      "contractStatus": "PROPOSED",
+      "evidenceStatus": "NOT_LINKED",
+      "enabled": false
+    },
+    {
+      "id": "intelligence",
+      "name": "CREDI Intelligence",
+      "category": "platform",
+      "capabilities": [
+        "analytics",
+        "insights",
+        "impact-graph",
+        "orchestration"
+      ],
+      "owner": "UNASSIGNED",
+      "contractStatus": "PROPOSED",
+      "evidenceStatus": "NOT_LINKED",
+      "enabled": false
+    },
+    {
+      "id": "credit-ai",
+      "name": "CREDI Credit AI",
+      "category": "ai",
+      "capabilities": [
+        "credit-signals",
+        "risk-assistance",
+        "evaluations"
+      ],
+      "owner": "UNASSIGNED",
+      "contractStatus": "PROPOSED",
+      "evidenceStatus": "NOT_LINKED",
+      "enabled": false
+    },
+    {
+      "id": "supply-ai",
+      "name": "CREDI Supply AI",
+      "category": "ai",
+      "capabilities": [
+        "demand-supply",
+        "matching",
+        "forecasting"
+      ],
+      "owner": "UNASSIGNED",
+      "contractStatus": "PROPOSED",
+      "evidenceStatus": "NOT_LINKED",
+      "enabled": false
+    },
+    {
+      "id": "automation",
+      "name": "Automation Studio",
+      "category": "platform",
+      "capabilities": [
+        "triggers",
+        "workflows",
+        "approvals",
+        "rollback"
+      ],
+      "owner": "UNASSIGNED",
+      "contractStatus": "PROPOSED",
+      "evidenceStatus": "NOT_LINKED",
+      "enabled": false
+    },
+    {
+      "id": "developer",
+      "name": "Developer Platform",
+      "category": "platform",
+      "capabilities": [
+        "apis",
+        "oauth",
+        "webhooks",
+        "apps",
+        "keys"
+      ],
+      "owner": "UNASSIGNED",
+      "contractStatus": "PROPOSED",
+      "evidenceStatus": "NOT_LINKED",
+      "enabled": false
+    },
+    {
+      "id": "globalization",
+      "name": "Global Commerce",
+      "category": "platform",
+      "capabilities": [
+        "countries",
+        "currencies",
+        "languages",
+        "tax",
+        "jurisdictions"
+      ],
+      "owner": "UNASSIGNED",
+      "contractStatus": "PROPOSED",
+      "evidenceStatus": "NOT_LINKED",
+      "enabled": false
+    },
+    {
+      "id": "reliability",
+      "name": "Reliability & Operations",
+      "category": "platform",
+      "capabilities": [
+        "telemetry",
+        "slo",
+        "incidents",
+        "runbooks",
+        "capacity"
+      ],
+      "owner": "UNASSIGNED",
+      "contractStatus": "PROPOSED",
+      "evidenceStatus": "NOT_LINKED",
+      "enabled": false
+    }
+  ],
+  "autonomyLevels": [
+    {
+      "level": 0,
+      "name": "observe",
+      "default": true
+    },
+    {
+      "level": 1,
+      "name": "recommend",
+      "default": true
+    },
+    {
+      "level": 2,
+      "name": "prepare",
+      "default": false
+    },
+    {
+      "level": 3,
+      "name": "execute-approved",
+      "default": false
+    },
+    {
+      "level": 4,
+      "name": "policy-bounded-automation",
+      "default": false
+    }
+  ],
+  "protectedOperations": [
+    "financial_movement",
+    "sensitive_data_access",
+    "permission_changes",
+    "database_migrations",
+    "resource_deletion",
+    "production_release",
+    "regulatory_decisions"
+  ],
+  "notes": [
+    "Registry defines target scope; it does not assert implementation or deployment.",
+    "New domains can be added without changing the core schema.",
+    "All domain activation requires a reviewed contract, owner, policy and evidence."
+  ]
+}
