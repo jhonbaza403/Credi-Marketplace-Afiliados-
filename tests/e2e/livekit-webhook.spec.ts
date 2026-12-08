@@ -49,7 +49,7 @@ test.describe("Credi LIVE — LiveKit webhook HTTP boundary", () => {
         });
         return { status: response.status, body: await response.json() };
       }, payload);
-      expect(result.status, payload.action).toBe(401);
+      expect(result.status, `${payload.action}: HTTP ${result.status} ${JSON.stringify(result.body)}`).toBe(401);
       expect(result.body.success, payload.action).toBe(false);
     }
   });
@@ -74,7 +74,7 @@ test.describe("Credi LIVE — LiveKit webhook HTTP boundary", () => {
       });
       return { status: response.status, body: await response.json() };
     });
-    expect(result.status).toBe(401);
+    expect(result.status, `Transport response: HTTP ${result.status} ${JSON.stringify(result.body)}`).toBe(401);
     expect(result.body).toMatchObject({ success: false, code: "AUTHENTICATION_ERROR" });
     expect(result.body).not.toHaveProperty("token");
   });

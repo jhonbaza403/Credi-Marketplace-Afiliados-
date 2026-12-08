@@ -6,6 +6,9 @@ import { BarChart3, CalendarClock, Camera, CircleStop, Eye, Heart, KeyRound, Mes
 import type { LucideIcon } from 'lucide-react'
 import DomainBridge from '@/components/portal/DomainBridge'
 import { CrediLiveChat } from '@/components/live/CrediLiveChat'
+import Link from 'next/link'
+import { LiveKitTransportPanel } from '@/components/live/LiveKitTransportPanel'
+import { LiveKitViewer } from '@/components/live/LiveKitViewer'
 
 type Room={id:string;host_user_id:string;title:string;status:string;viewer_count:number;started_at:string|null;ended_at?:string|null;description:string;cover_media:unknown;scheduled_at:string|null;replay_url:string|null;playback_url:string|null;stream_provider:string;viewer_peak:number;likes_count:number;shares_count:number;settings:Record<string,unknown>}
 type Product={room_id:string;product_id:string;position:number;is_pinned:boolean;pinned_at:string|null;products?:{id:string;title:string;price:number;image_url:string|null}|null}
@@ -36,7 +39,7 @@ export default function LivePage(){
     if(!response.ok)throw new Error(data.error||'No fue posible cargar Credi LIVE.')
     setRooms(data.rooms||[])
     setDiscovery(data.discovery||[])
-    setSelected((current)=>current||data.rooms?.[0]||null)
+    setSelected((current)=>current ? (data.rooms?.find((room:Room)=>room.id===current.id) || current) : (data.rooms?.[0] || null))
   }
 
   async function loadTransport(roomId:string){
@@ -169,22 +172,31 @@ export default function LivePage(){
         </div>
       </header>
 
+      <div className="flex justify-end">
+        <Link href="/live/studio" className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-xs font-black text-[var(--foreground)] shadow-sm hover:bg-[var(--surface-secondary)]">
+          Abrir Studio LIVE
+        </Link>
+      </div>
+
       {message&&<p role="status" className="rounded-2xl border border-[var(--border)] bg-[var(--surface-secondary)] p-4 text-sm">{message}</p>}
 
       <div className="grid gap-7 lg:grid-cols-[1.35fr_.85fr]">
         <section className="rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-xl sm:p-7">
           <div className="flex items-center justify-between gap-3"><div><p className="text-xs font-black uppercase tracking-[.16em] text-[var(--primary)]">Control Room</p><h2 className="mt-1 text-2xl font-black">{selected?.title||'Selecciona o crea un LIVE'}</h2></div>{selected&&<span className="rounded-full bg-[var(--primary)]/10 px-3 py-1.5 text-xs font-black uppercase text-[var(--primary)]">{selected.status}</span>}</div>
 
-          <div className="mt-5 aspect-video overflow-hidden rounded-[1.5rem] bg-slate-950">
-            {selected?.playback_url?<video src={selected.playback_url} controls playsInline className="h-full w-full object-cover"/>:
-              <div className="relative flex h-full flex-col items-center justify-center p-8 text-center text-white">
-                {cameraOn&&<video ref={previewRef} muted playsInline className="absolute inset-0 h-full w-full object-cover"/>}
-                <div className="relative z-10 max-w-md rounded-2xl bg-slate-950/75 px-5 py-4 backdrop-blur-md">
-                  <Video className="mx-auto size-9 text-cyan-300"/>
-                  <p className="mt-2 font-black">{mediaReady?'Preflight listo':'Transporte LIVE de producción'}</p>
-                  <p className="mt-1 text-xs leading-5 text-slate-300">{mediaReady?'Cámara y micrófono verificados.':'La entrega multipunto requiere conectar el adaptador de streaming de producción; Credi ya conserva la sala, eventos, productos, chat y replay.'}</p>
-                </div>
-              </div>}
+          <div className={`mt-5 ${selected?.stream_provider === 'livekit' && selected.status === 'live' ? '' : 'aspect-video'} overflow-hidden rounded-[1.5rem] bg-slate-950`}>
+            {selected?.stream_provider === 'livekit' && selected.status === 'live'
+              ? <LiveKitViewer roomId={selected.id}/>
+              : selected?.playback_url
+                ? <video src={selected.playback_url} controls playsInline className="h-full w-full object-cover"/>
+                : <div className="relative flex h-full min-h-64 flex-col items-center justify-center p-8 text-center text-white">
+                    {cameraOn&&<video ref={previewRef} muted playsInline className="absolute inset-0 h-full w-full object-cover"/>}
+                    <div className="relative z-10 max-w-md rounded-2xl bg-slate-950/75 px-5 py-4 backdrop-blur-md">
+                      <Video className="mx-auto size-9 text-cyan-300"/>
+                      <p className="mt-2 font-black">{mediaReady?'Preflight listo':'Transporte LIVE de producción'}</p>
+                      <p className="mt-1 text-xs leading-5 text-slate-300">{mediaReady?'Cámara y micrófono verificados.':'Selecciona LiveKit WebRTC/WHIP o Cloudflare Stream RTMPS para publicar la señal de esta sala.'}</p>
+                    </div>
+                  </div>}
           </div>
 
           {selected&&<div className="mt-5 flex flex-wrap gap-2">
@@ -199,6 +211,22 @@ export default function LivePage(){
             {transport?.rtmps&&<div className="mt-4 grid gap-3 sm:grid-cols-2"><label className="text-[10px] font-black uppercase tracking-wide text-[var(--muted)]">Servidor RTMPS<input readOnly value={transport.rtmps.url} className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-mono"/></label><label className="text-[10px] font-black uppercase tracking-wide text-[var(--muted)]">Stream Key<input readOnly value={transport.rtmps.streamKey} className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-mono"/></label></div>}
             <p className="mt-3 text-[10px] text-[var(--muted)]">La clave se obtiene del backend autenticado; no se almacena en Supabase ni se expone al cliente público. Si fue compartida accidentalmente, usa rotación de credenciales.</p>
           </section>}
+
+          {selected && !['ended','cancelled'].includes(selected.status) && (
+            <div className="mt-6 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-[10px] font-black uppercase tracking-[.14em] text-[var(--primary)]">Transporte alternativo</p>
+                  <h3 className="mt-1 font-black">LiveKit Edge · WebRTC / WHIP</h3>
+                  <p className="mt-1 text-xs leading-5 text-[var(--muted)]">Publicación móvil, escritorio o OBS. La sala conserva una sola fuente activa: verifica el proveedor antes de cambiar entre LiveKit y Cloudflare.</p>
+                </div>
+                <span className="rounded-lg bg-[var(--surface-secondary)] px-3 py-2 text-[10px] font-black text-[var(--muted)]">
+                  Proveedor activo: {selected.stream_provider === 'livekit' ? 'LiveKit' : selected.stream_provider === 'cloudflare_stream' ? 'Cloudflare Stream' : 'Sin configurar'}
+                </span>
+              </div>
+              <LiveKitTransportPanel roomId={selected.id}/>
+            </div>
+          )}
 
           {selected&&<div className="mt-6 grid gap-3 sm:grid-cols-4">{([
             [Users,selected.viewer_count,'Espectadores'],

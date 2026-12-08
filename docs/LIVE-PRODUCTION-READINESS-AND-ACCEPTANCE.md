@@ -23,7 +23,6 @@ Configure these separately for Vercel Preview and Production using sensitive env
 | `LIVEKIT_URL` | Yes | LiveKit secure WebSocket/API URL |
 | `LIVEKIT_API_KEY` | Yes | Server-side API key |
 | `LIVEKIT_API_SECRET` | Yes | Server-side API secret |
-| `LIVEKIT_WEBHOOK_SECRET` | Yes | Webhook signature verification secret |
 
 The code requires TLS for Production. Do not put API secrets in `NEXT_PUBLIC_*`, source control, logs or client-side JavaScript.
 
@@ -31,7 +30,7 @@ LiveKit must be configured to deliver signed webhooks to the deployed endpoint:
 
 `https://<credi-preview-host>/api/live/livekit-webhook`
 
-Use the exact endpoint for Production separately. Subscribe to the room, participant, ingress and Egress events used by the application. Verify the configured webhook secret matches `LIVEKIT_WEBHOOK_SECRET` in that environment.
+Use the exact endpoint for Production separately. Subscribe to the room, participant, ingress and Egress events used by the application. The implementation verifies webhook signatures with the same LiveKit API key and API secret configured for that environment; it does not read a separate `LIVEKIT_WEBHOOK_SECRET` variable.
 
 ## Private Cloudflare R2 recording storage
 
