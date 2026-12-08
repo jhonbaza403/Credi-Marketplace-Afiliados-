@@ -6,6 +6,7 @@ import { getRequestIp } from '@/lib/security/auth'
 import { isSameOrigin } from '@/lib/security/csrf'
 import { createLiveInput, isCloudflareConfigured } from '@/lib/cloudflare/stream'
 import { requireApiAccountAccess } from '@/lib/auth/api-account-access'
+import { isLiveKitConfigured } from '@/lib/livekit/server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -70,13 +71,18 @@ export async function POST(request:Request) {
     if(scheduledAt && Number.isNaN(scheduledAt.getTime())) return errorResponse('La fecha LIVE no es válida.',400,'INVALID_SCHEDULE')
     const isScheduled = Boolean(scheduledAt && scheduledAt.getTime()>Date.now())
 
-    // A camera preview is not a broadcast. Immediate LIVE sessions require a real
-    // server-side transport; never publish a room as live without one.
-    if(!isScheduled && !isCloudflareConfigured()) {
+    const cloudflareConfigured=isCloudflareConfigured()
+    const liveKitConfigured=isLiveKitConfigured()
+    const selectedProvider=cloudflareConfigured?'cloudflare_stream':liveKitConfigured?'livekit':'external'
+
+    // A camera preview is not a broadcast. Immediate sessions require at least one
+    // configured server-side transport. Never publish a room as live before a
+    // signed provider event confirms that a source is actually publishing.
+    if(!isScheduled && selectedProvider==='external') {
       return errorResponse(
-        'La transmisión LIVE no está habilitada todavía: configura CLOUDFLARE_ACCOUNT_ID y CLOUDFLARE_API_TOKEN en Vercel. No se creó una sala falsa.',
+        'Credi LIVE no tiene un transporte configurado. Habilita Cloudflare Stream o configura LIVEKIT_URL, LIVEKIT_API_KEY y LIVEKIT_API_SECRET en el entorno Preview.',
         503,
-        'CLOUDFLARE_STREAM_NOT_CONFIGURED'
+        'LIVE_TRANSPORT_NOT_CONFIGURED'
       )
     }
     const status='scheduled'
@@ -84,9 +90,9 @@ export async function POST(request:Request) {
     const {data:room,error}=await supabase.from('chat_live_rooms').insert({
       host_user_id:user.id,title:p.title,description:p.description,status,
       scheduled_at:scheduledAt?.toISOString()??null,started_at:null,
-      cover_media:p.coverMedia,stream_provider:isCloudflareConfigured()?'cloudflare_stream':'external',
+      cover_media:p.coverMedia,stream_provider:selectedProvider,
       settings:{q_and_a:true,comments:true,record_replay:true,product_pinning:true,moderation:true,reactions:true,guest_stage:true},
-      metadata:{module:'CREDI-LIVE',version:'2.3',request_id:requestId,transport_state:isCloudflareConfigured()?'provisioning':'not_configured'}
+      metadata:{module:'CREDI-LIVE',version:'2.4',request_id:requestId,transport_state:cloudflareConfigured?'provisioning':liveKitConfigured?'awaiting-livekit-publisher':'not_configured'}
     }).select('id,host_user_id,title,status,viewer_count,started_at,description,cover_media,scheduled_at,replay_url,playback_url,stream_provider,viewer_peak,likes_count,shares_count,settings,created_at').single()
 
     if(error||!room){console.error('[live:'+requestId+'] create failed',error);return errorResponse('No fue posible crear la sesión LIVE.',500,'LIVE_ROOM_CREATE_FAILED')}
@@ -137,8 +143,18 @@ export async function PATCH(request:Request) {
   } else if(p.action==='start'){
     const {data:transportRoom}=await supabase.from('chat_live_rooms').select('stream_provider,metadata').eq('id',p.roomId).eq('host_user_id',user.id).maybeSingle()
     const metadata=(transportRoom?.metadata&&typeof transportRoom.metadata==='object'?transportRoom.metadata:{}) as Record<string,unknown>
+    if(transportRoom?.stream_provider==='livekit') {
+      const expectedRoomName='credi-live-'+p.roomId
+      if(!isLiveKitConfigured()) {
+        return errorResponse('La configuración LiveKit no está disponible en este entorno. No se puede iniciar la transmisión.',503,'LIVEKIT_NOT_CONFIGURED')
+      }
+      if(metadata.livekit_room_name!==expectedRoomName) {
+        return errorResponse('Sala LiveKit creada. Abre el panel de transporte y conecta WebRTC o prepara OBS WHIP antes de iniciar la señal.',409,'LIVEKIT_TRANSPORT_NOT_PREPARED')
+      }
+      return errorResponse('LiveKit está preparado. Inicia la publicación desde el panel WebRTC u OBS WHIP; Credi marcará EN VIVO únicamente cuando llegue la confirmación firmada del proveedor.',409,'LIVE_WAITING_FOR_PUBLISHER')
+    }
     if(!isCloudflareConfigured() || transportRoom?.stream_provider!=='cloudflare_stream' || typeof metadata.cloudflare_live_input_id!=='string') {
-      return errorResponse('No se puede iniciar LIVE todavía: falta provisionar el transporte de transmisión. Configura Cloudflare Stream en Vercel y vuelve a preparar la sala.',503,'LIVE_TRANSPORT_NOT_READY')
+      return errorResponse('No se puede iniciar LIVE todavía: provisiona LiveKit desde su panel o configura Cloudflare Stream y prepara la sala.',503,'LIVE_TRANSPORT_NOT_READY')
     }
     return errorResponse('La sala está preparada. Inicia la señal desde OBS u otro codificador RTMPS; Credi marcará LIVE cuando Cloudflare confirme la conexión.',409,'LIVE_WAITING_FOR_ENCODER')
   } else if(p.action==='end'){updates.status='ended';updates.ended_at=new Date().toISOString()

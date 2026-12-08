@@ -43,6 +43,15 @@ function getConfig(): LiveKitConfig {
   return { serverUrl, apiHost: apiHost.toString().replace(/\/$/, ""), apiKey, apiSecret };
 }
 
+export function isLiveKitConfigured(): boolean {
+  try {
+    getConfig();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function liveKitServerUrl(): string {
   return getConfig().serverUrl;
 }

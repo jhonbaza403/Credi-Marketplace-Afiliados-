@@ -108,11 +108,15 @@ export default function LivePage(){
       if(response.status===401){window.location.assign('/login?next=%2Flive');return}
       if(!response.ok)throw new Error(data.error||'No fue posible crear el LIVE.')
       setMessage(
-        scheduledAt
-          ? 'LIVE programado. Antes de la hora de inicio, confirma que Cloudflare Stream esté configurado en Vercel y prepara OBS o un codificador RTMPS.'
-          : data.transport
-            ? 'Sala preparada. Todavía no está transmitiendo: inicia OBS u otro codificador con los datos RTMPS; Credi marcará LIVE al confirmar la señal.'
-            : 'No hay transporte de transmisión disponible. Configura Cloudflare Stream en Vercel antes de intentar transmitir.'
+        data.room?.stream_provider === 'livekit'
+          ? scheduledAt
+            ? 'LIVE programado en LiveKit. En la hora de inicio, conecta WebRTC desde móvil/PC o prepara OBS WHIP. La sala pasará a EN VIVO al recibir la confirmación firmada de LiveKit.'
+            : 'Sala LiveKit preparada. Inicia la publicación desde el panel WebRTC móvil/PC o prepara OBS WHIP. Credi marcará EN VIVO únicamente tras confirmar la señal firmada del proveedor.'
+          : scheduledAt
+            ? 'LIVE programado. Antes de la hora, confirma el transporte configurado y prepara OBS o el codificador correspondiente.'
+            : data.transport
+              ? 'Sala preparada. Todavía no está transmitiendo: inicia OBS u otro codificador con los datos RTMPS; Credi marcará LIVE al confirmar la señal.'
+              : 'La sala quedó programada, pero no hay transporte configurado. Configura LiveKit o Cloudflare Stream antes de intentar transmitir.'
       )
       setTitle('Nueva sesión Credi LIVE');setDescription('');setScheduledAt('')
       setSelected(data.room);await load()
@@ -200,7 +204,8 @@ export default function LivePage(){
           </div>
 
           {selected&&<div className="mt-5 flex flex-wrap gap-2">
-            {selected.status==='scheduled'&&<button type="button" onClick={()=>void updateRoom(selected.id,'start')} disabled={busy} className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2.5 text-xs font-black text-white"><Play className="size-4"/> Iniciar LIVE</button>}
+            {selected.status==='scheduled'&&selected.stream_provider!=='livekit'&&<button type="button" onClick={()=>void updateRoom(selected.id,'start')} disabled={busy} className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2.5 text-xs font-black text-white"><Play className="size-4"/> Iniciar LIVE</button>}
+            {selected.status==='scheduled'&&selected.stream_provider==='livekit'&&<p className="rounded-xl border border-cyan-500/20 bg-cyan-500/[.05] px-4 py-2.5 text-xs font-semibold text-[var(--muted)]">Inicia la publicación desde el panel LiveKit. El estado EN VIVO depende de la confirmación firmada del proveedor.</p>}
             {selected.status==='live'&&<button type="button" onClick={()=>void updateRoom(selected.id,'end')} disabled={busy} className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-black text-white"><CircleStop className="size-4"/> Finalizar LIVE</button>}
             {selected.status==='scheduled'&&<button type="button" onClick={()=>void updateRoom(selected.id,'cancel')} disabled={busy} className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] px-4 py-2.5 text-xs font-black">Cancelar</button>}
           </div>}
