@@ -69,7 +69,7 @@ export function createBearerClient(accessToken: string): SupabaseClient {
         detectSessionInUrl: false,
       },
       global: {
-        headers: { Authorization: \`Bearer \${token}\` },
+        headers: { Authorization: `Bearer ${token}` },
       },
     },
   );
