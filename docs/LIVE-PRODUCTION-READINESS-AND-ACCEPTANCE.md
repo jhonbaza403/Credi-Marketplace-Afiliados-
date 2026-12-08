@@ -100,3 +100,9 @@ The isolated Staging advisor scan returned no critical findings, but did report 
 ## Latest read-only Supabase security review — 2026-12-08
 
 The isolated Staging scan reports no critical findings. The 19 authenticated-callable SECURITY DEFINER warnings were cross-checked against `pg_proc`, ACLs and selected function bodies: all use an empty search_path, none allows anon EXECUTE, 17 check `auth.uid()` directly, and the two public KYC/refund wrappers delegate to private functions with caller checks. This remains a warning-level least-privilege review, not an authorization certification. The two exact duplicate-index pairs and four redundant-looking admin SELECT policies are documented in `docs/STAGING-MIGRATION-AUDIT-2026-12-08.md`; they were not changed because migration parity and recoverability are not yet verified.
+
+## Production read-only drift and advisor check — 2026-12-08
+
+A fresh read-only comparison found 231 Production ledger rows against 256 active local SQL files: 31 local-only versions and six Production-only version IDs. The six Production-only entries map to six SQL files recovered in `docs/supabase/migration-archive/` with different Staging timestamps. The Production public table inventory has 165 tables, all present in Staging, while Staging has 14 additional spatial/LIVE tables; every listed table in both environments reports RLS enabled.
+
+Production advisor warnings: six authenticated-callable SECURITY DEFINER RPCs, four multiple-permissive-policy findings, and leaked-password protection disabled. No ACL, policy, Auth setting, migration, data, or Production deployment was changed. Details and docs links are in `docs/STAGING-MIGRATION-AUDIT-2026-12-08.md`.

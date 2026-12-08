@@ -191,3 +191,55 @@ The eight remote-only version prefixes above are **not orphaned without source**
 
 Do not move or rename these files into the active migration directory, create empty placeholders, or use `migration repair` based on their presence. The next safe step is to compare each archived SQL source against the disposable Staging schema/catalog, its Production counterpart where present, and the actual grants/policies/storage effects after a verified restore.
 
+
+## 11. Production ledger, public table and advisor snapshot — read-only 2026-12-08
+
+Supabase Production project `fusnmvmveqdzmzohhlzm` returned `ACTIVE_HEALTHY` (PostgreSQL 17.11.0.003). The current Git tree and Production migration list were compared by exact version prefix:
+
+| Comparison | Count |
+|---|---:|
+| Active repository SQL files | 256 |
+| Production migration-ledger rows | 231 |
+| Local versions not recorded in Production | 31 |
+| Production versions without an exact active local prefix | 6 |
+| Duplicate local version prefixes | 0 |
+| Duplicate Production migration rows | 0 |
+
+The six Production-only prefixes are the Production-side timestamp counterparts of six recovered archive sources:
+
+| Production version | Migration name | Recovered Staging/source version |
+|---|---|---|
+| `20261126224654` | `align_client_table_privileges` | Staging `20261126224643` |
+| `20261126225508` | `align_social_advertising_rls_contract` | Staging `20261126225456` |
+| `20261126225519` | `fix_wallet_refund_rpc_security_parity` | Staging `20261126225518` |
+| `20261126225548` | `align_checkout_legacy_rpc` | Staging `20261126225547` |
+| `20261126225559` | `fix_kyc_private_storage_contract` | Staging `20261126225557` |
+| `20261126225706` | `fix_kyc_case_variable_ambiguity` | Staging `20261126225704` |
+
+Those six SQL sources are preserved as `.sql.disabled` under `docs/supabase/migration-archive/`; their blob IDs and exact filenames are in the archive README. The two remaining Staging-only sources are Storage bucket provisioning and spatial assets. The 31 local-only Production versions include the current LIVE schema/hardening, operational-event and affiliate updates, as well as prior commerce, settlement, marketing, KYC and social migrations. They are **not** a blanket instruction to apply 31 migrations: some are intentionally Preview/Staging-only or are already represented by different historical versions/objects. Each needs its own catalog/provenance and release decision.
+
+### Public table inventory
+
+A fresh read-only `list_tables` comparison found:
+
+| Project | Public tables | Production-only | Staging-only | Tables reported with RLS disabled |
+|---|---:|---:|---:|---:|
+| Production | 165 | 0 | — | 0 |
+| Staging | 179 | — | 14 | 0 |
+
+All 165 Production public table names were also present in Staging. The 14 Staging-only tables are the spatial asset table and 13 LIVE Studio tables listed in the 2026-12-05 historical inventory. Preserve them; do not drop them merely to force table-count parity. The compact table inventory is not a full comparison of columns, constraints, policies, grants, triggers, functions, Storage objects or Realtime configuration.
+
+### Production advisor findings
+
+Supabase `get_issues(type=all,severity=warning)` on Production returned these warning-level findings; no DDL or Auth setting was changed:
+
+| Advisor | Count | Meaning |
+|---|---:|---|
+| `authenticated_security_definer_function_executable` | 6 | Six exposed public SECURITY DEFINER RPCs are callable by `authenticated`; inspect ownership/caller checks and grants individually. |
+| `multiple_permissive_policies` | 4 | Repeated permissive SELECT policies on advertisements, feed_posts, reels and stories. |
+| `auth_leaked_password_protection` | 1 | Supabase leaked-password protection is disabled. See [Supabase password security](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection). |
+
+The six Production SECURITY DEFINER warnings concern CrediChat group conversation creation/invitations and responses, KYC submission, and wallet refunds. No blanket ACL changes are safe: the RPC bodies and their callers must be checked before any decision. Production was queried only for project metadata, migration ledger, table inventory and advisor findings; no Production SQL/data writes, Auth configuration changes, deployment, financial action or migration occurred.
+
+**Release implication:** Production's migration ledger and current catalog are not a mirror of Staging or the active branch. No Production deployment or migration is authorized by this audit. The two existing projects require separately verified PostgreSQL and Storage backups plus restore drills before any schema operation.
+
