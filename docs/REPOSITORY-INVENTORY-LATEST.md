@@ -9,7 +9,7 @@ Los totales describen presencia de archivos; no certifican funcionamiento, permi
 - Directorios: **378**.
 - Entradas: **1319**.
 - Archivos de src/: **495**.
-- Archivos de docs/: **65**.
+- Archivos de docs/: **66**.
 - Archivos de scripts/: **15**.
 - Archivos de supabase/: **291**.
 - Archivos de tests/: **27**.
