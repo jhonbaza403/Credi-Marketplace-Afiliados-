@@ -147,3 +147,27 @@ The 19 flagged functions include commerce/negotiation, CrediChat, contact lookup
 
 `docs/MIGRATION-CORRESPONDENCE-MAP-2026-12-05.md` describes another branch and an earlier repository SHA. It records six pairs of similarly named migrations with different Production/Staging timestamps and points out sensitive differences in Checkout, KYC, wallet and settlement. That old map is useful provenance, but it is not a current exact-SQL proof for this branch. The current 10/8 version comparison above remains the source of truth for this branch's present migration gate. Do not infer that a different timestamp pair is interchangeable without comparing the recovered SQL, catalog effects, ACL and dependencies.
 
+
+## 9. Function ACL, search_path and RLS policy detail — read-only
+
+A direct catalog query of the 19 warning functions confirmed:
+
+- All 19 are owned by `postgres` and have function-level `search_path = ''`.
+- None grants `EXECUTE` to `anon`; all 19 are executable by `authenticated`.
+- Seventeen definitions directly reference `auth.uid()`; the remaining two public wrappers delegate to private functions which were also inspected: `private.submit_kyc_identity` and `private.wallet_refund_order`. Both private functions check `auth.uid()`; the KYC function verifies that each Storage object belongs to the caller, and the refund function additionally requires `profiles.platform_owner = true`.
+- `public.get_credi_operation_timeline` checks `platform_owner` or the `admin` profile role before returning the operational timeline.
+- `public.wallet_transfer` derives the sender from `auth.uid()`, validates recipient/amount/currency/idempotency, uses a transaction advisory lock, and updates the two wallet accounts with matching ledger entries.
+- These checks lower the exposure risk but are not a substitute for a full per-RPC authorization and business-invariant review. No grant was revoked.
+
+### Duplicate index pairs confirmed in the live catalog
+
+| Table | Redundant index | Duplicate index | Identical definition |
+|---|---|---|---|
+| `public.idempotency_keys` | `idx_idempotency_cleanup` | `idx_idempotency_expires_at` | B-tree on `(expires_at)` |
+| `public.order_status_history` | `idx_order_history_recent` | `idx_order_status_history_order` | B-tree on `(order_id, created_at DESC)` |
+
+### Permissive SELECT policies confirmed
+
+For each of `advertisements`, `feed_posts`, `reels` and `stories`, the catalog has a separate `*_admin_select` policy for `authenticated` and a `*_owner_write` policy with command `ALL` whose USING expression already includes `is_admin()`. The public/owner SELECT policy is separate and retains the public visibility predicate. The admin-only SELECT policy therefore appears logically redundant with the admin branch of the ALL policy; do not delete it until the policy expression, grants and behavior have been checked in a disposable Staging branch.
+
+**Recommended eventual cleanup, after migration reconciliation:** remove one duplicate index from each pair and remove the four redundant `*_admin_select` policies only after regression tests confirm that admins retain access and anonymous/public visibility remains unchanged. Put this in one reviewed, idempotent migration on the isolated branch. Do not edit historical migration files or apply DDL to the current Staging database while its migration ledger is divergent.

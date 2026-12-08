@@ -96,3 +96,7 @@ The LIVE implementation must not be marked fully production-certified until thes
 ## Supabase Staging warnings reviewed — 2026-12-08
 
 The isolated Staging advisor scan returned no critical findings, but did report 19 authenticated-callable SECURITY DEFINER RPCs, two duplicate index pairs and four tables with multiple permissive SELECT policies. These findings are documented in `docs/STAGING-MIGRATION-AUDIT-2026-12-08.md`. No grants, indexes or policies were changed because migration parity and recoverability remain unverified.
+
+## Latest read-only Supabase security review — 2026-12-08
+
+The isolated Staging scan reports no critical findings. The 19 authenticated-callable SECURITY DEFINER warnings were cross-checked against `pg_proc`, ACLs and selected function bodies: all use an empty search_path, none allows anon EXECUTE, 17 check `auth.uid()` directly, and the two public KYC/refund wrappers delegate to private functions with caller checks. This remains a warning-level least-privilege review, not an authorization certification. The two exact duplicate-index pairs and four redundant-looking admin SELECT policies are documented in `docs/STAGING-MIGRATION-AUDIT-2026-12-08.md`; they were not changed because migration parity and recoverability are not yet verified.
