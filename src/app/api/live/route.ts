@@ -7,6 +7,7 @@ import { isSameOrigin } from '@/lib/security/csrf'
 import { createLiveInput, isCloudflareConfigured } from '@/lib/cloudflare/stream'
 import { requireApiAccountAccess } from '@/lib/auth/api-account-access'
 import { isLiveKitConfigured } from '@/lib/livekit/server'
+import { isDiscoverableLiveRoom, normalizeHostLiveRoom } from '@/lib/livekit/room-state'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -43,10 +44,8 @@ export async function GET() {
     supabase.from('chat_live_rooms').select('id,host_user_id,title,status,viewer_count,started_at,description,cover_media,scheduled_at,replay_url,playback_url,stream_provider,viewer_peak,likes_count,shares_count,settings,created_at').eq('status','live').in('stream_provider',['cloudflare_stream','livekit']).order('started_at',{ascending:false}).limit(30),
   ])
   if(roomError) return errorResponse('No fue posible cargar las sesiones LIVE.',500,'LIVE_ROOMS_UNAVAILABLE')
-  const safeRooms=(rooms??[]).map(room => room.status==='live' && room.stream_provider!=='cloudflare_stream'
-    ? {...room,status:'scheduled',started_at:null}
-    : room)
-  const safeDiscovery=(liveRooms??[]).filter(room => room.stream_provider==='livekit' || Boolean(room.playback_url))
+  const safeRooms=(rooms??[]).map(normalizeHostLiveRoom)
+  const safeDiscovery=(liveRooms??[]).filter(isDiscoverableLiveRoom)
   return NextResponse.json({ rooms:safeRooms, discovery:safeDiscovery }, { headers:{'Cache-Control':'private, no-store'} })
 }
 

@@ -5,14 +5,14 @@ Los totales describen presencia de archivos; no certifican funcionamiento, permi
 
 ## 1. Estructura
 
-- Archivos: **944**.
+- Archivos: **946**.
 - Directorios: **378**.
-- Entradas: **1322**.
-- Archivos de src/: **496**.
+- Entradas: **1324**.
+- Archivos de src/: **497**.
 - Archivos de docs/: **66**.
 - Archivos de scripts/: **15**.
 - Archivos de supabase/: **291**.
-- Archivos de tests/: **29**.
+- Archivos de tests/: **30**.
 - Archivos de public/: **8**.
 
 | Área raíz | Archivos |
@@ -24,9 +24,9 @@ Los totales describen presencia de archivos; no certifican funcionamiento, permi
 | public | 8 |
 | scripts | 15 |
 | sdk | 3 |
-| src | 496 |
+| src | 497 |
 | supabase | 291 |
-| tests | 29 |
+| tests | 30 |
 
 ## 2. Aplicación y rutas
 
@@ -50,7 +50,7 @@ La clasificación por ruta es orientativa y requiere revisión humana. No demues
 - Archivos de pruebas SQL: **23**.
 - Prefijos de migración duplicados por nombre: **0**.
 - Pruebas E2E: **13**.
-- Pruebas unitarias: **14**.
+- Pruebas unitarias: **15**.
 - Pruebas de integración: **1**.
 
 La presencia de una migración local no demuestra que esté aplicada remotamente. La comparación de ledgers, backups y pruebas de restauración son procesos separados.
