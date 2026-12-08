@@ -70,7 +70,7 @@ The migration also defines `public.get_credi_intelligence_live_overview(window_m
 
 ## CI and release gate
 
-This work is delivered as a stacked pull request over the repository inventory/control-center branch. CI, CodeQL, dependency review, secret detection and the security audit are configured to validate pull requests targeting that integration branch as well as `main`. The Vercel Preview Gate remains an independent provider deployment check.
+This work is delivered as an isolated pull request directly against the current `main` line. CI, CodeQL, dependency review, secret detection and the security audit validate the pull-request commit; the Vercel Preview Gate remains an independent provider deployment check. The event foundation does not depend on the older inventory branch or its historical dependency tree.
 
 ## Next increments
 
