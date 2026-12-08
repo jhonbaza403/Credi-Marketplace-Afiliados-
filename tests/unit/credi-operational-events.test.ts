@@ -48,6 +48,30 @@ describe("CREDI operational event contract", () => {
     expect(operationalEventSchema.safeParse({ ...validEvent, attributes: { details: { raw: "payload" } } }).success).toBe(false);
   });
 
+  it("accepts pseudonymous references and a parameterized relative API route", () => {
+    const result = operationalEventSchema.safeParse({
+      ...validEvent,
+      actorRef: "user:9f1c5f6a-4b9e-4e42-8c43-65db84b68f7c",
+      tenantRef: "tenant:merchant_2048",
+      journeyRef: "checkout.order_authorized",
+      correlationId: "corr:9f1c5f6a-4b9e-4e42-8c43-65db84b68f7c",
+      causationId: "event:7a2a8d99-8541-4d7f-8f24-5a5c43b3a1f9",
+      apiRoute: "/api/orders/[id]/checkout",
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it("rejects personal data in references and query strings or raw IDs in apiRoute", () => {
+    expect(operationalEventSchema.safeParse({ ...validEvent, actorRef: "buyer@example.com" }).success).toBe(false);
+    expect(operationalEventSchema.safeParse({ ...validEvent, tenantRef: "4155550132" }).success).toBe(false);
+    expect(operationalEventSchema.safeParse({ ...validEvent, journeyRef: "Jane Doe" }).success).toBe(false);
+    expect(operationalEventSchema.safeParse({ ...validEvent, correlationId: "Bearer abcdefghijklmnop" }).success).toBe(false);
+    expect(operationalEventSchema.safeParse({ ...validEvent, apiRoute: "/api/orders?email=buyer@example.com" }).success).toBe(false);
+    expect(operationalEventSchema.safeParse({ ...validEvent, apiRoute: "https://credi.example/api/orders" }).success).toBe(false);
+    expect(operationalEventSchema.safeParse({ ...validEvent, apiRoute: "/api/orders/1234567890" }).success).toBe(false);
+    expect(operationalEventSchema.safeParse({ ...validEvent, apiRoute: "/api/orders/9f1c5f6a-4b9e-4e42-8c43-65db84b68f7c" }).success).toBe(false);
+  });
+
   it("requires operation references to be UUIDs when supplied", () => {
     expect(operationalEventSchema.safeParse({ ...validEvent, operationRef: "not-a-uuid" }).success).toBe(false);
   });
