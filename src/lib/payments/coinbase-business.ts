@@ -26,12 +26,6 @@ type CoinbaseCheckout = {
   updatedAt: string
 }
 
-function requiredEnv(name: string) {
-  const value = process.env[name]?.trim()
-  if (!value) throw new Error(`COINBASE_CONFIG_MISSING:${name}`)
-  return value
-}
-
 function base64url(input: string | Buffer) {
   return Buffer.from(input).toString('base64url')
 }
