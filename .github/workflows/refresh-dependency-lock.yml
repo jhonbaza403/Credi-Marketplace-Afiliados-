@@ -91,4 +91,7 @@ jobs:
             exit 0
           fi
           git commit -m "chore(deps): regenerate lockfile with npm 12.2.3"
+          # Rebase the generated lockfile commit on top of concurrent PR updates.
+          git fetch origin fix/livekit-csp-and-stack-docs-20261207
+          git rebase origin/fix/livekit-csp-and-stack-docs-20261207
           git push origin HEAD:fix/livekit-csp-and-stack-docs-20261207
