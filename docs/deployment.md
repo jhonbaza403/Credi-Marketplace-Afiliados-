@@ -6,7 +6,7 @@
 
 | Componente | Estándar |
 |---|---|
-| Framework | Next.js 16.5.0 + App Router |
+| Framework | Next.js 16.5.1 + App Router |
 | UI | React 19.x |
 | Runtime | Node.js 26.x LTS |
 | npm | 11.x |
@@ -16,7 +16,7 @@
 | Auth | Supabase Auth / SSR |
 | Deploy | Vercel |
 
-El proyecto declara Node.js 26.x y npm 11.x en `package.json`, y `.nvmrc` contiene `26.14.0`.
+El proyecto declara Node.js 26.x y npm 12.x en `package.json`, y `.nvmrc` contiene `26.14.0`.
 
 ## 2. Pipeline obligatorio
 
@@ -69,7 +69,7 @@ La configuración de Vercel debe respetar:
 
 ```text
 Node.js 26.x LTS
-npm 11.x
+npm 12.x
 Next.js App Router
 ```
 
@@ -167,7 +167,7 @@ credenciales en el repositorio
 secretos NEXT_PUBLIC_*
 ```
 
-La plataforma oficial documentada es **Vercel + Supabase + Node.js 26.x LTS + npm 11.x**.
+La plataforma oficial documentada es **Vercel + Supabase + Node.js 26.x LTS + npm 12.x**.
 
 ## 17. Diagrama
 
