@@ -1,9 +1,11 @@
 import 'server-only'
 
+import { env } from '@/env'
+
 const STRIPE_API_BASE='https://api.stripe.com'
 const STRIPE_CONNECT_VERSION='2026-08-26.preview'
 
-function secret(){const key=process.env.STRIPE_SECRET_KEY?.trim();if(!key)throw new Error('STRIPE_SECRET_KEY_MISSING');return key}
+function secret(){const key=env.STRIPE_SECRET_KEY?.trim();if(!key)throw new Error('STRIPE_SECRET_KEY_MISSING');return key}
 async function request<T>(path:string,init:RequestInit={}):Promise<T>{
  const response=await fetch(STRIPE_API_BASE+path,{...init,headers:{Authorization:`Bearer ${secret()}`,'Stripe-Version':STRIPE_CONNECT_VERSION,'Content-Type':'application/json',...(init.headers??{})},cache:'no-store'})
  const payload=await response.json().catch(()=>null)

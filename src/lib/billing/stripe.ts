@@ -1,11 +1,12 @@
 import "server-only";
 
 import crypto from "node:crypto";
+import { env } from "@/env";
 
 const STRIPE_API = "https://api.stripe.com/v1";
 
 function requiredStripeKey(): string {
-  const value = process.env.STRIPE_SECRET_KEY?.trim();
+  const value = env.STRIPE_SECRET_KEY?.trim();
   if (!value) throw new Error("Falta STRIPE_SECRET_KEY.");
   return value;
 }
@@ -40,7 +41,7 @@ export async function stripeRequest<T>(path: string, init: RequestInit = {}): Pr
 }
 
 export function verifyStripeWebhookSignature(rawBody: string, signatureHeader: string): boolean {
-  const secret = process.env.STRIPE_WEBHOOK_SECRET?.trim();
+  const secret = env.STRIPE_WEBHOOK_SECRET?.trim();
   if (!secret || !signatureHeader) return false;
 
   const parts = signatureHeader.split(",");

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { env } from '@/env'
 import { createClient } from '@/lib/supabase/server'
 
 export const runtime = 'nodejs'
@@ -15,10 +16,11 @@ export async function POST() {
       return NextResponse.json({ error: 'No autenticado.' }, { status: 401 })
     }
 
-    const accountSid = process.env.TWILIO_ACCOUNT_SID?.trim()
-    const authToken = process.env.TWILIO_AUTH_TOKEN?.trim()
+    const accountSid = env.TWILIO_ACCOUNT_SID?.trim()
+    const apiKeySid = env.TWILIO_API_KEY_SID?.trim()
+    const apiKeySecret = env.TWILIO_API_KEY_SECRET?.trim()
 
-    if (!accountSid || !authToken) {
+    if (!accountSid || !apiKeySid || !apiKeySecret) {
       return NextResponse.json(
         { error: 'El servicio de llamadas no está configurado en el servidor.' },
         { status: 503 },
@@ -30,7 +32,7 @@ export async function POST() {
       {
         method: 'POST',
         headers: {
-          Authorization: `Basic ${Buffer.from(`${accountSid}:${authToken}`).toString('base64')}`,
+          Authorization: `Basic ${Buffer.from(`${apiKeySid}:${apiKeySecret}`).toString('base64')}`,
           Accept: 'application/json',
           'Content-Type': 'application/x-www-form-urlencoded',
         },

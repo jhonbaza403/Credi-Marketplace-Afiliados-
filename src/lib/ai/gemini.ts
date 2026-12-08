@@ -1,21 +1,22 @@
 import "server-only";
 
 import { GoogleGenAI } from "@google/genai";
+import { env } from "@/env";
 
 const DEFAULT_MODEL = "gemini-3.8-flash";
 
 function getApiKey(): string {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = env.GEMINI_API_KEY;
   if (!apiKey) throw new Error("Falta la variable de entorno GEMINI_API_KEY");
   return apiKey;
 }
 
 function getModelName(): string {
-  return process.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL;
+  return env.GEMINI_MODEL?.trim() || DEFAULT_MODEL;
 }
 
 export function isGeminiConfigured(): boolean {
-  return Boolean(process.env.GEMINI_API_KEY?.trim());
+  return Boolean(env.GEMINI_API_KEY?.trim());
 }
 
 export async function generateGeminiText(

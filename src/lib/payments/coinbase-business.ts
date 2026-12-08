@@ -1,6 +1,7 @@
 import 'server-only'
 
 import { createPrivateKey, sign } from 'node:crypto'
+import { env } from '@/env'
 
 const COINBASE_BUSINESS_API = 'https://business.coinbase.com/api/v1'
 
@@ -25,19 +26,14 @@ type CoinbaseCheckout = {
   updatedAt: string
 }
 
-function requiredEnv(name: string) {
-  const value = process.env[name]?.trim()
-  if (!value) throw new Error(`COINBASE_CONFIG_MISSING:${name}`)
-  return value
-}
-
 function base64url(input: string | Buffer) {
   return Buffer.from(input).toString('base64url')
 }
 
 function generateJwt(method: string, path: string) {
-  const keyName = requiredEnv('COINBASE_BUSINESS_API_KEY_NAME')
-  const privateKeyPem = requiredEnv('COINBASE_BUSINESS_API_KEY_SECRET').replace(/\\n/g, '\n')
+  const keyName = env.COINBASE_BUSINESS_API_KEY_NAME?.trim()
+  const privateKeyPem = env.COINBASE_BUSINESS_API_KEY_SECRET?.replace(/\\n/g, '\n')
+  if (!keyName || !privateKeyPem) throw new Error('COINBASE_CONFIG_MISSING')
   const now = Math.floor(Date.now() / 1000)
   const header = {
     typ: 'JWT',
