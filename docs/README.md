@@ -47,3 +47,13 @@ npm run test:e2e
 npm run security:audit
 npm run build
 ```
+
+
+## Gobierno e inventario del ecosistema
+
+- [Inventario actual del repositorio](REPOSITORY-INVENTORY-LATEST.md): informe reproducible de archivos, rutas, pruebas y migraciones locales.
+- [Registro canónico de rutas](../ROUTE_REGISTRY.md): páginas y Route Handlers descubiertos; no es certificación funcional.
+- [Gobierno del ecosistema](ECOSYSTEM-GOVERNANCE.md): análisis estático y clasificación de dominios.
+- [Trazabilidad de recorridos](CREDI-TRACEABILITY-MODEL.md): vínculo entre UI, APIs, seguridad/datos y evidencia.
+- [CREDI Intelligence Control Center](CREDI-INTELLIGENCE-CONTROL-CENTER.md): catálogo de dominios y gobierno humano.
+- [Snapshot histórico del 5 de diciembre de 2026](REPOSITORY-INVENTORY-2026-12-05.md): conservar como fotografía histórica, no como estado actual.
