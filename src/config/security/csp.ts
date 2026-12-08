@@ -9,7 +9,7 @@ const BASE_DIRECTIVES = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com https://*.r2.cloudflarestorage.com https://*.cloudflarestream.com https://*.videodelivery.net",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.r2.cloudflarestorage.com https://*.cloudflarestream.com https://*.videodelivery.net https://*.videodelivery.net https://generativelanguage.googleapis.com https://api.stripe.com https://*.twilio.com https://business.coinbase.com",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.livekit.cloud wss://*.livekit.cloud https://*.r2.cloudflarestorage.com https://*.cloudflarestream.com https://videodelivery.net https://*.videodelivery.net https://generativelanguage.googleapis.com https://api.stripe.com https://*.twilio.com https://business.coinbase.com",
   "media-src 'self' blob: https://*.supabase.co https://*.r2.cloudflarestorage.com https://*.cloudflarestream.com https://*.videodelivery.net",
   "frame-src 'self' https://*.supabase.co https://videodelivery.net https://*.cloudflarestream.com",
   "upgrade-insecure-requests",
