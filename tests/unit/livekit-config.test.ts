@@ -1,31 +1,34 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { isLiveKitConfigured } from "@/lib/livekit/server";
+import { describe, expect, it } from "vitest";
+import { hasValidLiveKitConfiguration } from "@/lib/livekit/config";
 
-afterEach(() => {
-  vi.unstubAllEnvs();
-});
-
-describe("isLiveKitConfigured", () => {
-  it("returns false when the LiveKit credentials are missing", () => {
-    vi.stubEnv("LIVEKIT_URL", "");
-    vi.stubEnv("LIVEKIT_API_KEY", "");
-    vi.stubEnv("LIVEKIT_API_SECRET", "");
-    expect(isLiveKitConfigured()).toBe(false);
+describe("hasValidLiveKitConfiguration", () => {
+  it("returns false when LiveKit credentials are missing", () => {
+    expect(hasValidLiveKitConfiguration({})).toBe(false);
   });
 
-  it("returns true for a complete secure LiveKit configuration", () => {
-    vi.stubEnv("NODE_ENV", "production");
-    vi.stubEnv("LIVEKIT_URL", "wss://credi-test.livekit.cloud");
-    vi.stubEnv("LIVEKIT_API_KEY", "test-api-key");
-    vi.stubEnv("LIVEKIT_API_SECRET", "test-api-secret");
-    expect(isLiveKitConfigured()).toBe(true);
+  it("accepts a complete secure LiveKit configuration", () => {
+    expect(hasValidLiveKitConfiguration({
+      NODE_ENV: "production",
+      LIVEKIT_URL: "wss://credi-test.livekit.cloud",
+      LIVEKIT_API_KEY: "test-api-key",
+      LIVEKIT_API_SECRET: "test-api-secret",
+    })).toBe(true);
   });
 
   it("fails closed for an insecure production URL", () => {
-    vi.stubEnv("NODE_ENV", "production");
-    vi.stubEnv("LIVEKIT_URL", "ws://credi-test.livekit.cloud");
-    vi.stubEnv("LIVEKIT_API_KEY", "test-api-key");
-    vi.stubEnv("LIVEKIT_API_SECRET", "test-api-secret");
-    expect(isLiveKitConfigured()).toBe(false);
+    expect(hasValidLiveKitConfiguration({
+      NODE_ENV: "production",
+      LIVEKIT_URL: "ws://credi-test.livekit.cloud",
+      LIVEKIT_API_KEY: "test-api-key",
+      LIVEKIT_API_SECRET: "test-api-secret",
+    })).toBe(false);
+  });
+
+  it("rejects URLs containing embedded credentials", () => {
+    expect(hasValidLiveKitConfiguration({
+      LIVEKIT_URL: "wss://user:password@credi-test.livekit.cloud",
+      LIVEKIT_API_KEY: "test-api-key",
+      LIVEKIT_API_SECRET: "test-api-secret",
+    })).toBe(false);
   });
 });

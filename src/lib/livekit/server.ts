@@ -2,6 +2,7 @@ import "server-only";
 
 import { IngressClient, AccessToken, RoomServiceClient, WebhookReceiver, EgressClient, EncodedFileType, FileOutput, Output, StartEgressRequest, StorageConfig, S3Upload, TemplateSource } from "livekit-server-sdk";
 import { IngressInput } from "@livekit/protocol";
+import { hasValidLiveKitConfiguration } from "@/lib/livekit/config";
 
 type LiveKitConfig = {
   serverUrl: string;
@@ -44,12 +45,7 @@ function getConfig(): LiveKitConfig {
 }
 
 export function isLiveKitConfigured(): boolean {
-  try {
-    getConfig();
-    return true;
-  } catch {
-    return false;
-  }
+  return hasValidLiveKitConfiguration(process.env);
 }
 
 export function liveKitServerUrl(): string {

@@ -5,10 +5,10 @@ Los totales describen presencia de archivos; no certifican funcionamiento, permi
 
 ## 1. Estructura
 
-- Archivos: **943**.
+- Archivos: **944**.
 - Directorios: **378**.
-- Entradas: **1321**.
-- Archivos de src/: **495**.
+- Entradas: **1322**.
+- Archivos de src/: **496**.
 - Archivos de docs/: **66**.
 - Archivos de scripts/: **15**.
 - Archivos de supabase/: **291**.
@@ -24,7 +24,7 @@ Los totales describen presencia de archivos; no certifican funcionamiento, permi
 | public | 8 |
 | scripts | 15 |
 | sdk | 3 |
-| src | 495 |
+| src | 496 |
 | supabase | 291 |
 | tests | 29 |
 
