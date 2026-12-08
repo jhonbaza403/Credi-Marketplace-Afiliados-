@@ -48,7 +48,12 @@ const requiredWorkflowFiles = [
 for (const file of requiredWorkflowFiles) readRequired(file);
 
 assert(vercel.framework === "nextjs", "Vercel framework must remain nextjs");
-assert(vercel.installCommand === "npm ci", "Vercel install command must use the lockfile via npm ci");
+const vercelInstallCommand = String(vercel.installCommand ?? "");
+assert(
+  /npm install --global npm@12\.2\.3/.test(vercelInstallCommand)
+    && /\bnpm ci\b/.test(vercelInstallCommand),
+  "Vercel must pin npm 12.2.3 and install from the committed lockfile via npm ci",
+);
 assert(vercel.buildCommand === "npm run build", "Vercel build command must call the canonical build script");
 assert(vercel.ignoreCommand === "node scripts/vercel-ignore-build.mjs", "Vercel ignoreCommand must reference the tracked ignore script");
 assert(ignoreBuild.includes('path.startsWith("scripts/")'), "Vercel should skip CI/tooling script-only changes instead of rebuilding the application");

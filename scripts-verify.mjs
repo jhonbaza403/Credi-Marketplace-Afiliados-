@@ -67,18 +67,18 @@ for (const file of requiredFiles) checkFile(file);
 for (const directory of requiredDirectories) checkDirectory(directory);
 
 const nodeMajor = Number.parseInt(process.versions.node.split(".")[0] ?? "0", 10);
-if (nodeMajor !== 24) {
-  errors.push(`Node.js debe ser 24.x; versión detectada: ${process.versions.node}`);
+if (nodeMajor !== 26) {
+  errors.push(`Node.js debe ser 26.x; versión detectada: ${process.versions.node}`);
 } else {
   console.log(`✅ Node.js ${process.versions.node}`);
 }
 
 for (const runtimeFile of [".nvmrc", ".node-version"]) {
   const value = fs.readFileSync(path.resolve(root, runtimeFile), "utf8").trim().replace(/^v/, "");
-  if (value !== "24") {
-    errors.push(`${runtimeFile} debe declarar Node.js 24; valor detectado: ${value || "vacío"}`);
+  if (value !== "26.14.0") {
+    errors.push(`${runtimeFile} debe declarar Node.js 26.14.0; valor detectado: ${value || "vacío"}`);
   } else {
-    console.log(`✅ ${runtimeFile} = 24`);
+    console.log(`✅ ${runtimeFile} = 26.14.0`);
   }
 }
 
@@ -86,35 +86,35 @@ const packageJson = JSON.parse(
   fs.readFileSync(path.resolve(root, "package.json"), "utf8"),
 );
 
-if (packageJson.packageManager !== "npm@11.19.1") {
+if (packageJson.packageManager !== "npm@12.2.3") {
   errors.push(
-    `packageManager esperado: npm@11.19.1; detectado: ${packageJson.packageManager ?? "ausente"}`,
+    `packageManager esperado: npm@12.2.3; detectado: ${packageJson.packageManager ?? "ausente"}`,
   );
 }
 
-if (packageJson.engines?.node !== ">=24.0.0 <25.0.0") {
-  errors.push("package.json debe declarar engines.node >=24.0.0 <25.0.0");
+if (packageJson.engines?.node !== ">=26.0.0 <27.0.0") {
+  errors.push("package.json debe declarar engines.node >=26.0.0 <27.0.0");
 }
 
-if (packageJson.engines?.npm !== ">=11.0.0 <12.0.0") {
-  errors.push("package.json debe declarar engines.npm >=11.0.0 <12.0.0");
+if (packageJson.engines?.npm !== ">=12.0.0 <13.0.0") {
+  errors.push("package.json debe declarar engines.npm >=12.0.0 <13.0.0");
 }
 
-if (packageJson.dependencies?.next !== "16.3.4") {
+if (packageJson.dependencies?.next !== "16.5.1") {
   errors.push(
-    `Next.js esperado: 16.3.4; detectado: ${packageJson.dependencies?.next ?? "ausente"}`,
+    `Next.js esperado: 16.5.1; detectado: ${packageJson.dependencies?.next ?? "ausente"}`,
   );
 }
 
-if (packageJson.dependencies?.react !== "19.2.8") {
+if (packageJson.dependencies?.react !== "19.3.1") {
   errors.push(
-    `React esperado: 19.2.8; detectado: ${packageJson.dependencies?.react ?? "ausente"}`,
+    `React esperado: 19.3.1; detectado: ${packageJson.dependencies?.react ?? "ausente"}`,
   );
 }
 
-if (packageJson.dependencies?.["react-dom"] !== "19.2.8") {
+if (packageJson.dependencies?.["react-dom"] !== "19.3.1") {
   errors.push(
-    `React DOM esperado: 19.2.8; detectado: ${packageJson.dependencies?.["react-dom"] ?? "ausente"}`,
+    `React DOM esperado: 19.3.1; detectado: ${packageJson.dependencies?.["react-dom"] ?? "ausente"}`,
   );
 }
 

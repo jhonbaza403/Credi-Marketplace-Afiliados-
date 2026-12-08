@@ -2,8 +2,8 @@
 
 ## Requisitos
 
-- Node.js 24.x LTS.
-- npm 11.x.
+- Node.js 26.x LTS.
+- npm 12.x.
 - Acceso a las variables de entorno necesarias para Supabase y servicios externos.
 
 La versión de Node debe coincidir con `.nvmrc` y con `engines` de `package.json`.
@@ -57,7 +57,7 @@ Next.js 16 usa Turbopack de forma predeterminada para `next dev` y `next build`;
 
 ## Vercel
 
-El despliegue está alineado con Node.js 24.x, npm 11.x y `package-lock.json`.
+El despliegue está alineado con Node.js 26.x, npm 12.x y `package-lock.json`.
 
 No subas `.env.local`, credenciales, claves privadas ni archivos generados de desarrollo.
 

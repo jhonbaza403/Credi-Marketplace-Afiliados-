@@ -12,13 +12,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
-      - name: Setup Node.js 24
+      - name: Setup Node.js 26
         uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
       - name: Install exact npm version
-        run: npm install --global npm@11.19.1
+        run: npm install --global npm@12.2.3
       - name: Validate committed npm lockfile
         shell: bash
         run: |

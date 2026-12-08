@@ -38,14 +38,14 @@ jobs:
           printf '%s' "${E2E_STORAGE_STATE_JSON}" > "${E2E_STORAGE_STATE_PATH}"
           node -e "JSON.parse(require('fs').readFileSync(process.env.E2E_STORAGE_STATE_PATH, 'utf8'));"
 
-      - name: Setup Node 24
+      - name: Setup Node 26
         uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Install npm
-        run: npm install --global npm@11.19.1
+        run: npm install --global npm@12.2.3
 
       - name: Install dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund

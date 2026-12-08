@@ -6,11 +6,11 @@
 
 | Capa | Tecnología |
 |---|---|
-| Framework | Next.js 16.3.x — App Router |
+| Framework | Next.js 16.5.1 — App Router |
 | UI | React 19.x |
 | Lenguaje | TypeScript |
-| Runtime CI/producción | Node.js 24.x LTS |
-| Gestor de paquetes | npm 11.x |
+| Runtime CI/producción | Node.js 26.x LTS |
+| Gestor de paquetes | npm 12.x |
 | Build/dev | Turbopack mediante `next dev`; `next build` en CI |
 | Estilos | Tailwind CSS 4 |
 | Backend / DB | Supabase + PostgreSQL |
@@ -179,7 +179,7 @@ Los logs deben registrar eventos útiles para diagnóstico sin incluir tokens, c
 
 1. TypeScript como lenguaje del proyecto.
 2. App Router; no Pages Router.
-3. Node.js 24.x LTS y npm 11.x en la línea CI/CD.
+3. Node.js 26.x LTS y npm 12.x en la línea CI/CD.
 4. Tailwind CSS 4.
 5. Supabase como backend/base de datos.
 6. Vercel como plataforma de despliegue.
