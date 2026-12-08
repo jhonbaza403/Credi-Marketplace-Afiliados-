@@ -76,7 +76,7 @@ Run only in an isolated Staging environment with synthetic test users and no rea
 ## Current blockers — keep these tasks open
 
 - R2 is not enabled and no R2 bucket/credentials are provisioned.
-- A real LiveKit host/viewer/OBS session has not been performed.
+- The independent authenticated spectator page `/live/[roomId]` is implemented and linked from discovery cards; a real LiveKit host/viewer/OBS session has not been performed.
 - A real provider webhook delivery/retry has not been observed.
 - Egress upload, recording completion, signed playback and replay recovery have not been demonstrated.
 - Exact Staging migration-history parity still has historical differences (9 local-only versions and 8 remote-only versions); do not hide these with `migration repair` or bypass the parity gate.

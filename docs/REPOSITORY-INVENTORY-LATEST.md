@@ -5,10 +5,10 @@ Los totales describen presencia de archivos; no certifican funcionamiento, permi
 
 ## 1. Estructura
 
-- Archivos: **939**.
-- Directorios: **377**.
-- Entradas: **1316**.
-- Archivos de src/: **494**.
+- Archivos: **940**.
+- Directorios: **378**.
+- Entradas: **1318**.
+- Archivos de src/: **495**.
 - Archivos de docs/: **65**.
 - Archivos de scripts/: **15**.
 - Archivos de supabase/: **291**.
@@ -24,16 +24,16 @@ Los totales describen presencia de archivos; no certifican funcionamiento, permi
 | public | 8 |
 | scripts | 15 |
 | sdk | 3 |
-| src | 494 |
+| src | 495 |
 | supabase | 291 |
 | tests | 27 |
 
 ## 2. Aplicación y rutas
 
-- Páginas App Router: **107**.
+- Páginas App Router: **108**.
 - Route Handlers: **98**.
 - Convenciones App Router: **5**.
-- Entradas de página y API: **205**.
+- Entradas de página y API: **206**.
 
 El registro detallado se mantiene en ROUTE_REGISTRY.md. DISCOVERED significa únicamente que el archivo existe.
 

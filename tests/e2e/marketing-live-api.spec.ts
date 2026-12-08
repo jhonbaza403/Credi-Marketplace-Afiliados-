@@ -34,4 +34,13 @@ test.describe("Credi Marketing and LIVE API contracts", () => {
     const response = await request.get("/api/live/products?roomId=not-a-uuid");
     expect([400, 401]).toContain(response.status());
   });
+  test("independent LIVE viewer redirects unauthenticated visitors to sign-in", async ({ page }) => {
+    const roomId = "11111111-1111-4111-8111-111111111111";
+    await page.goto(`/live/${roomId}`);
+    await expect(page).toHaveURL(
+      (url) => url.pathname === "/login" && url.searchParams.get("next") === "/live/" + roomId,
+      { timeout: 15_000 },
+    );
+  });
+
 });

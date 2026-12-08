@@ -8,9 +8,9 @@ Este registro descubre páginas y Route Handlers de Next.js App Router. DISCOVER
 
 ## Resumen detectado
 
-- Páginas: **107**.
+- Páginas: **108**.
 - Route Handlers: **98**.
-- Entradas registradas: **205**.
+- Entradas registradas: **206**.
 - Posibles colisiones por ruta y tipo: **0** (requieren revisión; no se resuelven automáticamente).
 
 ## Estados permitidos
@@ -189,6 +189,7 @@ Este registro descubre páginas y Route Handlers de Next.js App Router. DISCOVER
 | /legal/advertising | PAGE | OTHER / REVIEW | src/app/legal/advertising/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /legal/sellers | PAGE | OTHER / REVIEW | src/app/legal/sellers/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /live | PAGE | CREDI LIVE | src/app/live/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
+| /live/[roomId] | PAGE | CREDI LIVE | src/app/live/[roomId]/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /live/guest | PAGE | CREDI LIVE | src/app/live/guest/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /live/studio | PAGE | CREDI LIVE | src/app/live/studio/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
 | /locker | PAGE | CREDI LOCKER / LOGISTICS | src/app/locker/page.tsx | REVIEW REQUIRED | REVIEW REQUIRED | REVIEW REQUIRED | DISCOVERED | NOT LINKED | File presence only; runtime behavior and authorization are not certified. |
